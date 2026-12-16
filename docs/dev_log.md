@@ -44,3 +44,15 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   vector-swarm) at their pre-adoption commits, matching the fleet's
   lightweight style.
 - Nothing pushed; the wave waits for the human go.
+
+## 2026-12-16 — the environment split in §7
+
+- Ruling (see `decisions.md`): how work reaches git now depends on where
+  the agent runs. `AGENTS.md` §7 replaces the one blanket
+  "nothing is committed or pushed without a go" with two regimes — a
+  self-contained agent (z.ai and the like) creates a new feature branch
+  for every change and pushes there; an IDE agent (Cline and the like)
+  keeps asking before committing and pushing. §9's first bullet now
+  points at §7 so the two sections cannot be read against each other.
+- This edit is itself the first work under the rule: it rides the branch
+  `self-contained-agent-branches`, not `main`.

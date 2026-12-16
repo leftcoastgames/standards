@@ -109,8 +109,16 @@ Conventions: **rulings** → `docs/decisions.md` (dated, with the why);
 
 ## 7. Working agreements
 
-- Small, scoped diffs; one concern per change. Nothing is committed and
-  nothing is pushed without an explicit human go.
+- Small, scoped diffs; one concern per change.
+- **How work reaches git depends on where the agent runs:**
+  - **Self-contained environments** (z.ai and the like): the agent
+    **creates a new feature branch for every change and pushes to that
+    branch** — never commits straight to `main` or a version branch. The
+    purpose is to keep unsupervised work separate from the rest of the repo,
+    while allowing the model to do its work.
+  - **Coding IDEs** (the Cline plugin and the like): the standard rule
+    applies instead — **ask before committing and pushing**; nothing is
+    committed and nothing is pushed without an explicit human go.
 - Design ambiguities: ask, never assume. The canon docs are the canonical
   vision, updateable by the human at any time.
 - **File edits use the editor tools.** Every create/modify of a text file
@@ -138,8 +146,9 @@ where a deploy exists.
 
 ## 9. Branches, versions, and tags
 
-- `main` is the trunk and stays green. Work happens on branches; nothing
-  commits or pushes straight to `main` without an explicit human go.
+- `main` is the trunk and stays green. Work happens on branches — §7 says
+  how an agent's work reaches one; nothing commits or pushes straight to
+  `main` without an explicit human go.
 - Each new version gets a feature branch named for it — bare `X.Y.Z`
   (e.g. `0.5.0`) — and merges into `main` when the version is complete.
 - Experimental branches are allowed and named descriptively in kebab-case
@@ -154,4 +163,3 @@ where a deploy exists.
 
 *Left Coast Games · Corey Dunaway · corey@dunaway.io*
 *This file is the single source of truth: one edit updates every repo.*
-
