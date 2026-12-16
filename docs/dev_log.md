@@ -20,3 +20,27 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 - Self-repair: dotfiles reconciled to `templates/` (templates win; the
   editorconfig gains `[Makefile]`), `LICENSE` manifest, the `docs/` memory
   set, this repo's own `ci.yml`, and the class-aware `standards-check.yml`.
+
+## 2026-12-16 — phase-4 prep + the per-repo sweep
+
+- Prep: standards-check reads `mode: archive` (archived game/library repos
+  owe the set without the map); deploy-lib gains `itch_push` and
+  `config_get_opt`; the gitattributes template gains the normalize-EOL
+  comment; the ci-python template documents the one-check-verb convention.
+- All 14 project repos committed their conformance work (one commit each;
+  pykrieg's on its in-flight `0.4.0` branch): the class line, decisions.md
+  where missing, dotfiles re-aligned to the canonical template (godot
+  repos keep a tscn/tres/godot/cfg extension section; media-agent keeps
+  its `*.svg text`), the secret-law gitignore gaps closed, toolchain pins
+  + dependabot in the npm/rust repos, space-vector gained its `check`
+  verb, sand-game its `tools/check.sh` + a rust projectmap generator +
+  the canonical LICENSE, chess-the-rts its LICENSE.ASSETS (font + atlas
+  self-made, icon.svg Godot's MIT default) + rust-toolchain, kon-kon its
+  kon-kon identity + one check verb, pykrieg `make check` + ROADMAP →
+  docs/ + the mypy.ini fold, and the three deployers now run lib-backed
+  wrappers (blackjacko's deploy.ts retired; cd50/space-vector
+  lib-converted — `./deploy.sh list` resolves config through the lib).
+- The three missing `pre-standardization` tags cut (kotoralike, pixelgame,
+  vector-swarm) at their pre-adoption commits, matching the fleet's
+  lightweight style.
+- Nothing pushed; the wave waits for the human go.
