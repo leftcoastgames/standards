@@ -2,9 +2,15 @@
 # The leak gate at the door: no staged change may introduce a secret.
 # Wired into every repo via: git config core.hooksPath ../../standards/hooks
 # Install gitleaks (see standards README) — a missing gitleaks is a warning,
-# not an excuse.
+# not an excuse. The shared config (../.gitleaks.toml) carries the fleet's
+# allowlists; fall back to the defaults if it is missing.
 if command -v gitleaks >/dev/null 2>&1; then
-	gitleaks protect --staged --no-banner --redact -v
+	if [ -f "$(dirname "$0")/../.gitleaks.toml" ]; then
+		gitleaks protect --staged --no-banner --redact -v \
+			--config "$(dirname "$0")/../.gitleaks.toml"
+	else
+		gitleaks protect --staged --no-banner --redact -v
+	fi
 else
 	echo "WARNING: gitleaks not installed — pre-commit leak scan skipped." >&2
 	echo "         Install it: https://github.com/gitleaks/gitleaks#installation" >&2

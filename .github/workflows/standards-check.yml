@@ -47,6 +47,12 @@ jobs:
               missing=1
             fi
           done
+          # the README license section — the one README-law clause that is
+          # mechanically checkable (LAYOUT.md's README law)
+          if ! grep -q '^## License' README.md; then
+            echo "MISSING: README '## License' section"
+            missing=1
+          fi
           if [ "$missing" -ne 0 ]; then
             echo "::error::repo does not conform to LAYOUT.md — see leftcoastgames/standards"
             exit 1

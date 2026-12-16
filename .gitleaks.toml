@@ -1,0 +1,13 @@
+# The shared gitleaks config — the canonical allowlist home for the fleet.
+#
+# The pre-commit hook uses it directly (a relative path from standards/hooks).
+# CI's secrets-scan keeps the action's defaults; a repo that needs these
+# rules in CI copies this file to its repo root as .gitleaks.toml — the
+# gitleaks action auto-detects it there.
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "schema placeholders in deploy.local.example.json are documentation, not credentials"
+paths = ['(^|/)deploy\.local\.example\.json$']
