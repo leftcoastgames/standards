@@ -20,12 +20,18 @@ QUIET=0
 FAIL=0
 
 say() { [ "$QUIET" -eq 0 ] && echo "$*"; return 0; }
-bad() { echo "  ✗ $*"; FAIL=1; }
+CUR=""
+LASTHDR=""
+bad() {
+	if [ "$LASTHDR" != "$CUR" ]; then echo "## $CUR"; LASTHDR="$CUR"; fi
+	echo "  ✗ $*"; FAIL=1;
+}
 ok()  { say "  ✓ $*"; }
 
 check_repo() {
 	local d="$1" r
 	r="$(basename "$d")"
+	CUR="$r"
 	say "## $r"
 	[ -d "$d/.git" ] || { bad "not a git repo"; return; }
 
