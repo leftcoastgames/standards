@@ -22,6 +22,11 @@ CI, deploy machinery, licenses, and the leak gate.
 - `templates/` — the universal dotfiles (`.gitignore`, `.gitattributes`,
   `.editorconfig`), the docs-only CI, and the docs stubs; the canonical
   text this repo's own dotfiles mirror.
+- `tools/` — the canonical map generators (`projectmap.ts` for TS,
+  `build_project_map.py` for GDScript with `--project-dir/--skip/--palette`,
+  `projectmap_rs.py` for Rust) and `health.sh`, the tree-wide drift auditor.
+- `.gitleaks.toml` — the shared leak-config home; the pre-commit hook uses
+  it directly (a repo needing it in CI copies it to its root).
 - `licenses/` — license texts and the attribution template.
 
 ## How a repo adopts the standards
