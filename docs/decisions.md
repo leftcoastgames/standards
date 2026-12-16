@@ -10,3 +10,4 @@ Rulings with dates and the why. Append-only; supersessions noted inline.
 | 2026-12-16 | `main` is the trunk; the feature-branch model for all future updates | one branch law; pykrieg's in-flight `0.4.0` rides until it merges |
 | 2026-12-16 | Adopt `deploy-lib.sh` in every repo that deploys | the ritual is a library; bespoke deploy scripts retire |
 | 2026-12-16 | Semver with `vX.Y.Z` tags; each version gets a feature branch merged when complete; experimental branches need no version commitment | versions become milestones, not vibes |
+| 2026-12-16 | Self-contained agents (z.ai and the like) create a new feature branch for every change and push to it; IDE agents (the Cline plugin and the like) keep ask-before-commit-and-push | unsupervised work stays separate from the rest of the repo, while the model still gets to do its work |
