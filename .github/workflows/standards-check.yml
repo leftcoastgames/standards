@@ -21,7 +21,10 @@ jobs:
           set -euo pipefail
           missing=0
           for f in AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig docs/instructions.md docs/current_plan.md docs/dev_log.md; do
-            if [ ! -e "$f" ]; then
+            # AGENTS.md/.clinerules are symlinks into ~/projects/standards/ —
+            # on a fresh clone they are INTENTIONALLY dangling links, so a
+            # link counts as present even when its target is absent.
+            if [ ! -e "$f" ] && [ ! -L "$f" ]; then
               echo "MISSING: $f"
               missing=1
             fi
