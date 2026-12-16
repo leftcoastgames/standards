@@ -15,7 +15,7 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 | `.gitignore` | stack template; always ignores `deploy.local.json`, `.env`, build output |
 | `.gitattributes` | stack template (eol, lfs where used) |
 | `.editorconfig` | the one true whitespace law |
-| `docs/` | `instructions.md` (mode + canon + check command) · `current_plan.md` · `dev_log.md` · `decisions.md` · `PROJECT_MAP.md` (generated) · `archive/` |
+| `docs/` | `instructions.md` (mode + canon + check command) · `current_plan.md` · `dev_log.md` · `decisions.md` · `ROADMAP.md` (optional, long-term) · `PROJECT_MAP.md` (generated) · `archive/` |
 | `.github/workflows/` | `ci.yml` (stack gates + secrets-scan + standards-check) · `release.yml` where releases exist |
 
 ## Stack shapes
@@ -51,7 +51,10 @@ secrets-scan + standards-check
 
 ## Naming law
 
-- Repo directory = remote repo name, exactly (kebab-case; case preserved).
+- Repo directory = remote repo name, exactly (lowercase kebab-case).
 - Code files: snake_case (GDScript/Python/Rust), camelCase (TS/JS).
 - One `check` verb everywhere: `npm run check` / `./tools/check.sh` /
   `make check` — defined in `docs/instructions.md`.
+- Branches & tags (full law: `AGENTS.md` §9): `main` is the trunk; version
+  branches are bare `X.Y.Z`; experimental branches are kebab-case; tags are
+  `vX.Y.Z` and must match the manifest version.

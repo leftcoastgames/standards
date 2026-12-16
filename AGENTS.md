@@ -26,8 +26,10 @@ The mode gates everything below. When in doubt, re-read the mode.
 
 1. `docs/instructions.md` — the repo's canonical rules: mode, canon docs,
    the `check` command, repo laws. It governs; everything else is detail.
-2. `docs/current_plan.md` — the active plan: what is being built next, with
-   its rulings. The only doc describing future work in detail.
+2. `docs/current_plan.md` — the active plan: what the agent is doing this
+   turn and possibly the next, with its rulings. The long-term horizon
+   belongs to `docs/ROADMAP.md` (where one exists — the human-owned
+   roadmap); `current_plan.md` sequences the present, not the future.
 3. `docs/PROJECT_MAP.md` — the generated map of every module and function
    with its docstring. Generated; never hand-edit it.
 4. `docs/dev_log.md` — the development log: session rulings, changelogs,
@@ -73,6 +75,10 @@ gate fails on violation.
 5. Verify the live target (smoke checks, HTTP code, headers).
 6. Purge caches where an edge exists.
 
+Deploying repos ship a **thin `deploy.sh` that sources
+`standards/deploy/deploy-lib.sh`** — the ritual is a library, not a
+copy-paste. 
+
 Targets and secrets live in **git-ignored** config only: `deploy.local.json`
 in the repo root, or the machine-shared `~/projects/shared/deploy.local.json`
 (the repo script falls back to it). `deploy.local.example.json` documents the
@@ -111,6 +117,9 @@ Conventions: **rulings** → `docs/decisions.md` (dated, with the why);
   goes through the editor tool (or a direct IDE edit) — never shell
   heredocs, never `python -c` rewrites, never `sed -i`, never `cat > file`.
   Shell commands read, grep, run, and test; they do not write project files.
+- **Commits carry conventional prefixes** — `feat:`, `fix:`, `docs:`, `ci:`,
+  `standards:`, `fix(scope):` — one concern per commit, subject line kept
+  short and human-readable.
 - Config files that carry machine-specific values (absolute paths, aliases)
   are either generic or git-ignored; repos must build on a fresh clone.
 - Licenses are law: code is GPL-3.0-or-later, self-made assets are
@@ -120,9 +129,26 @@ Conventions: **rulings** → `docs/decisions.md` (dated, with the why);
 ## 8. Repo shape (summary — full law in `LAYOUT.md`)
 
 `AGENTS.md` (this file, symlinked or vendored) · `LICENSE` · `README.md` ·
-`docs/` (instructions, current_plan, dev_log, decisions, PROJECT_MAP,
-archive/) · `.github/workflows/` (ci, release, secrets, standards) · the
-repo's stack directories · `deploy.local.example.json` where a deploy exists.
+`docs/` (instructions, current_plan, dev_log, decisions, ROADMAP where one
+exists, PROJECT_MAP, archive/) · `.github/workflows/` (ci, release, secrets,
+standards) · the repo's stack directories · `deploy.local.example.json`
+where a deploy exists.
+
+---
+
+## 9. Branches, versions, and tags
+
+- `main` is the trunk and stays green. Work happens on branches; nothing
+  commits or pushes straight to `main` without an explicit human go.
+- Each new version gets a feature branch named for it — bare `X.Y.Z`
+  (e.g. `0.5.0`) — and merges into `main` when the version is complete.
+- Experimental branches are allowed and named descriptively in kebab-case
+  (e.g. `expanded-character-customization`); they imply no version
+  commitment.
+- Versions are semantic. Closing a version: bump the manifest
+  (`package.json` / `pyproject.toml` / `Cargo.toml`), tag `vX.Y.Z`
+  (annotated) on `main`, dev_log entry, the plan rewritten.
+- The tag and the manifest must agree.
 
 ---
 
