@@ -1,5 +1,9 @@
 # ci/ci-python.yml — Python project CI template.
 # Copy to the repo as .github/workflows/ci.yml.
+#
+# One check verb: the repo names its gate in docs/instructions.md. Repos
+# with a Makefile / check script run that here; otherwise the steps below
+# ARE the gate — keep them identical to what the verb runs.
 
 name: CI
 

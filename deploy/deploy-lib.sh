@@ -3,7 +3,8 @@
 # Repos source this from their own thin deploy.sh:
 #   . "$(git rev-parse --show-toplevel)/../../standards/deploy/deploy-lib.sh"
 #   config_get blackjacko target        # repo deploy.local.json → shared
-#   ritual && build_step && ship_rsync deploy/ "$TARGET" && verify_url "$URL"
+#   announce && gitleaks_precheck && build && ship_rsync deploy/ "$TARGET" \
+#     && verify_url "$URL" && cf_purge "$TOKEN" "$ZONE"
 #
 # Config resolution (first hit wins):
 #   1. $REPO_ROOT/deploy.local.json           (git-ignored, per machine)
@@ -82,4 +83,17 @@ cf_purge() {
 		*'"success":true'*) echo "    purged" ;;
 		*) echo "    WARN: purge did not report success" >&2 ;;
 	esac
+}
+
+# itch_push <repo> <local-dir> <channel> — butler ships the build to itch.io.
+# itchUser/itchGame/butlerApiKey resolve via config_get; the api key lives
+# in the SHARED config only — never in a repo.
+itch_push() {
+	local repo="$1" dir="$2" channel="$3"
+	local user game key
+	user="$(config_get "$repo" itchUser)"
+	game="$(config_get "$repo" itchGame)"
+	key="$(config_get "$repo" butlerApiKey)"
+	BUTLER_API_KEY="$key" butler push "$dir" "$user/$game:$channel"
+	echo "    shipped to $user/$game:$channel"
 }
