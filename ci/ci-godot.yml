@@ -1,0 +1,38 @@
+# ci/ci-godot.yml — Godot game CI template.
+# Copy to the repo as .github/workflows/ci.yml. Adjust GODOT_VERSION and
+# the smoke step to the repo's runner (see docs/instructions.md).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  check:
+    name: check (comment law, map, headless smoke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Godot ${{ env.GODOT_VERSION }}
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+      - name: Import resources (headless)
+        run: godot --headless --import --path godot
+      - name: Comment law + PROJECT_MAP audit
+        run: python3 tools/build_project_map.py
+      - name: Headless smoke / regression suite
+        run: |
+          # The repo's own gate — keep this identical to docs/instructions.md.
+          godot --headless --path godot -s res://scripts/testing/run_all.gd
+
+  secrets:
+    uses: leftcoastgames/standards/.github/workflows/secrets-scan.yml@main
+
+  standards:
+    uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main

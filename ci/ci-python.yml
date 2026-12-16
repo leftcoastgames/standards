@@ -1,0 +1,37 @@
+# ci/ci-python.yml — Python project CI template.
+# Copy to the repo as .github/workflows/ci.yml.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: check (ruff, mypy, pytest)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]" ruff mypy
+      - name: Lint
+        run: ruff check .
+      - name: Types
+        run: python -m mypy src/
+      - name: Tests
+        run: python -m pytest
+
+  secrets:
+    uses: leftcoastgames/standards/.github/workflows/secrets-scan.yml@main
+
+  standards:
+    uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main

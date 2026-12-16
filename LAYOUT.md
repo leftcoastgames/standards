@@ -1,0 +1,57 @@
+# LAYOUT.md — Repository Layout Law
+
+Every repo follows the shape for its stack. No exceptions, including
+monorepos (the monorepo pattern IS part of the law) and archives.
+
+## Universal root (every repo)
+
+| Entry | Law |
+|:---|:---|
+| `AGENTS.md` | symlink → `../../standards/AGENTS.md` (vendored copy only when a fork leaves the projects tree) |
+| `.clinerules` | symlink → `AGENTS.md` (the Cline entry point) |
+| `LICENSE` | GPL-3.0-or-later (code-bearing repos) or CC-BY-SA-4.0 (docs/asset-only repos) |
+| `LICENSE.ASSETS` | required when the repo ships self-made assets; CC-BY-SA-4.0 + attribution table for third-party |
+| `README.md` | title, one-paragraph pitch, play/use link, build + check commands, license section, credits |
+| `.gitignore` | stack template; always ignores `deploy.local.json`, `.env`, build output |
+| `.gitattributes` | stack template (eol, lfs where used) |
+| `.editorconfig` | the one true whitespace law |
+| `docs/` | `instructions.md` (mode + canon + check command) · `current_plan.md` · `dev_log.md` · `decisions.md` · `PROJECT_MAP.md` (generated) · `archive/` |
+| `.github/workflows/` | `ci.yml` (stack gates + secrets-scan + standards-check) · `release.yml` where releases exist |
+
+## Stack shapes
+
+**TypeScript web game** (`npm` + vite/vitest)
+`src/` · `tests/` · `scripts/` (build, projectmap, deploy) · `public/` ·
+`e2e/` (if Playwright) · `package.json` (`check` script mandatory)
+
+**Godot game** — the Godot project always lives in `godot/`
+`godot/` (project.godot, scenes/, scripts/, assets/, addons/) ·
+`tools/` (projectmap generator, lint scripts) · `docs/` at repo root ·
+`deploy.sh` (Godot export + itch/butler or web push)
+
+**Rust** — single crate: `src/` + `Cargo.toml` at root · workspace:
+`crates/<name>/` + root `Cargo.toml` · `tools/check.sh` is the gate ·
+Godot bridge code (if any) in `godot/`
+
+**Python (library/app)** — src-layout: `src/<package>/` · `tests/` ·
+`docs/` · `pyproject.toml` (ruff + mypy config mandatory)
+
+**Multi-game monorepo**
+`games/<name>/` per game (sources inside; each game follows its stack shape
+within its dir) · `shared/` (shared code) · `tools/` (the build system; the
+ONE table of games) · root `package.json` drives all games
+
+**Infra/media** (compose + automation)
+`infra/` (compose, .env.example — empty values only) · `brand/` · `media/` ·
+`docs/` (runbook, channels, server-notes)
+
+**Docs-only** (design docs, vaults)
+content at root or in `docs/` · CC-BY-SA-4.0 license · no CI beyond
+secrets-scan + standards-check
+
+## Naming law
+
+- Repo directory = remote repo name, exactly (kebab-case; case preserved).
+- Code files: snake_case (GDScript/Python/Rust), camelCase (TS/JS).
+- One `check` verb everywhere: `npm run check` / `./tools/check.sh` /
+  `make check` — defined in `docs/instructions.md`.

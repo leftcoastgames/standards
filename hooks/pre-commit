@@ -1,0 +1,11 @@
+#!/bin/sh
+# The leak gate at the door: no staged change may introduce a secret.
+# Wired into every repo via: git config core.hooksPath ../../standards/hooks
+# Install gitleaks (see standards README) — a missing gitleaks is a warning,
+# not an excuse.
+if command -v gitleaks >/dev/null 2>&1; then
+	gitleaks protect --staged --no-banner --redact -v
+else
+	echo "WARNING: gitleaks not installed — pre-commit leak scan skipped." >&2
+	echo "         Install it: https://github.com/gitleaks/gitleaks#installation" >&2
+fi

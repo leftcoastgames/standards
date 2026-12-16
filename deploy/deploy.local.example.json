@@ -1,0 +1,20 @@
+{
+  "_comment": "SCHEMA ONLY — no real values here, ever. Real values live in ~/projects/shared/deploy.local.json (chmod 600, never committed) or a repo-local git-ignored deploy.local.json. deploy-lib.sh resolves repo-local first, shared second (keyed by repo name).",
+  "<repo-name>": {
+    "target": "your-ssh-alias:/path/on/server/",
+    "verifyUrl": "https://your-site.example/"
+  },
+  "_web-static": {
+    "host": "your-ssh-alias",
+    "remoteWeb": "~/opt/web",
+    "remoteWebAbs": "/home/you/opt/web",
+    "cfApiToken": "optional — Cloudflare token with Zone.Cache Purge permission (shared config ONLY)",
+    "cfZoneId": "optional — the zone id"
+  },
+  "_itch": {
+    "itchUser": "leftcoastgames",
+    "itchGame": "<game>",
+    "itchChannel": "html5",
+    "butlerApiKey": "shared config ONLY — never in a repo"
+  }
+}

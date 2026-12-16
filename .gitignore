@@ -1,0 +1,9 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Secrets (this repo must never carry real values)
+.env
+deploy.local.json

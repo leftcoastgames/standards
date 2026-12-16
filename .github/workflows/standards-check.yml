@@ -1,0 +1,33 @@
+name: Standards
+
+# Reusable: asserts the repo conforms to the layout law.
+#   standards:
+#     uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    name: required files present
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the law's required files
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig docs/instructions.md docs/current_plan.md docs/dev_log.md; do
+            if [ ! -e "$f" ]; then
+              echo "MISSING: $f"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::repo does not conform to LAYOUT.md — see leftcoastgames/standards"
+            exit 1
+          fi
+          echo "standards conformance: OK"

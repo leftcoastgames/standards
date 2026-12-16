@@ -1,0 +1,131 @@
+# AGENTS.md — Universal Agent Conventions
+
+> **The one rules file for every Left Coast Games repository.** Every repo's
+> `.clinerules` points here; repo-specific facts live in that repo's
+> `docs/instructions.md`. When this file and a repo's instructions disagree,
+> the repo's instructions govern *per-repo facts*; this file governs *law*.
+>
+> Maintained in the `standards` repo — edit it there, never in a symlink.
+
+---
+
+## 0. Mode
+
+Every repo declares a mode at the top of `docs/instructions.md`:
+
+- `mode: build` — the agent implements, inside the permission gates below.
+- `mode: learning` — the human is the student and types every line. The
+  agent instructs, reviews, and keeps records. It never writes code, never
+  runs state-changing commands, never hands over copy-paste code, even if
+  asked.
+- `mode: archive` — the repo is inactive. Read-only + housekeeping only.
+
+The mode gates everything below. When in doubt, re-read the mode.
+
+## 1. Boot order (read at session start, in this order)
+
+1. `docs/instructions.md` — the repo's canonical rules: mode, canon docs,
+   the `check` command, repo laws. It governs; everything else is detail.
+2. `docs/current_plan.md` — the active plan: what is being built next, with
+   its rulings. The only doc describing future work in detail.
+3. `docs/PROJECT_MAP.md` — the generated map of every module and function
+   with its docstring. Generated; never hand-edit it.
+4. `docs/dev_log.md` — the development log: session rulings, changelogs,
+   supersessions. Evidence, not law; consult when provenance matters.
+5. The repo's design canon (GDD/spec/world docs — `docs/instructions.md`
+   names them). When behavior and design disagree, the design wins and the
+   code is wrong; surface the conflict, never guess.
+6. `docs/archive/` — long-term verbatim archive. On-demand reference only.
+
+## 2. The comment law (one law, four skins)
+
+Every source module and every function is documented the same way, in the
+language's native syntax. The repo's map generator audits this law; the
+gate fails on violation.
+
+| Language | Module header (exactly 3 lines) | Per function/class | Inside bodies |
+|:---|:---|:---|:---|
+| GDScript | `## name` · `## Produces: …` · `## Consumes: …` | exactly one `##` line directly above | single `#` one-liners only, never 2+ consecutive |
+| TypeScript / JavaScript | `/** name · Produces: … · Consumes: … */` (exactly 3 content lines) | one `/** … */` one-liner directly above; no multi-line docstrings; `constructor` exempt | one-liners only |
+| Rust | 3-line `//!` block (produces / consumes) | one `///` one-liner above every `pub` item (attributes may sit between) | `//` one-liners, one line max; license blocks exempt |
+| Python | 3-line module docstring (name / produces / consumes) | one-line docstring per function/class; full type annotations | comments sparingly; `ruff` + `mypy` are the auditors |
+
+## 3. The gate
+
+- Every repo exposes **one `check` verb** — the exact command lives in
+  `docs/instructions.md` (e.g. `npm run check`, `./tools/check.sh`,
+  `make check`). It runs typecheck, lint, tests, the map/audit pass, and
+  any repo law (purity greps, attribution lints).
+- **Nothing is done until `check` is green.** The gate is the only court;
+  "it works on my machine" is not a verdict.
+- CI runs the same gate on GitHub for every push and PR. A red CI on `main`
+  blocks all other work until fixed.
+- Long deliberate runs (20M-hand sims, full regression batteries) are
+  separate deliberate acts, never part of `check`.
+
+## 4. The deploy ritual
+
+1. `check` is green.
+2. Build. What ships is always built from current sources.
+3. Announce from git: the short rev, and whether the tree is dirty (the log
+   deserves the truth; deploying dirty is allowed, hiding it is not).
+4. Ship (`--dry-run` first when the target changed).
+5. Verify the live target (smoke checks, HTTP code, headers).
+6. Purge caches where an edge exists.
+
+Targets and secrets live in **git-ignored** config only: `deploy.local.json`
+in the repo root, or the machine-shared `~/projects/shared/deploy.local.json`
+(the repo script falls back to it). `deploy.local.example.json` documents the
+schema in-repo. **A credential never enters a repo, a commit, or a log line.**
+
+## 5. Secret law
+
+- No credentials in any repo, ever: no keys in code, no tokens in scripts,
+  no `.env` files committed, no examples containing real values.
+- Secrets live in `~/projects/shared/` (chmod 600) or untracked local files.
+- The pre-commit hook (gitleaks) and CI (`secrets-scan`) enforce this; treat
+  a gitleaks hit as a stop-everything event: revoke, rotate, scrub history,
+  then and only then resume.
+
+## 6. Memory duty
+
+`docs/` is the memory bank. Update it:
+
+- at the end of every working session,
+- whenever the human reports a milestone or ruling,
+- whenever the bank has drifted from reality.
+
+Conventions: **rulings** → `docs/decisions.md` (dated, with the why);
+**state** (what the code IS) → generated `PROJECT_MAP.md` / instructions;
+**activity** (what we're DOING) → `current_plan.md`; **history** →
+`dev_log.md`. Superseded detail compresses: verbatim text moves to
+`docs/archive/`, one-liners stay behind. Deep history lives in git.
+
+## 7. Working agreements
+
+- Small, scoped diffs; one concern per change. Nothing is committed and
+  nothing is pushed without an explicit human go.
+- Design ambiguities: ask, never assume. The canon docs are the canonical
+  vision, updateable by the human at any time.
+- **File edits use the editor tools.** Every create/modify of a text file
+  goes through the editor tool (or a direct IDE edit) — never shell
+  heredocs, never `python -c` rewrites, never `sed -i`, never `cat > file`.
+  Shell commands read, grep, run, and test; they do not write project files.
+- Config files that carry machine-specific values (absolute paths, aliases)
+  are either generic or git-ignored; repos must build on a fresh clone.
+- Licenses are law: code is GPL-3.0-or-later, self-made assets are
+  CC-BY-SA-4.0, third-party assets keep their own license (documented in
+  `LICENSE.ASSETS` / attribution files). Never relicense third-party work.
+
+## 8. Repo shape (summary — full law in `LAYOUT.md`)
+
+`AGENTS.md` (this file, symlinked or vendored) · `LICENSE` · `README.md` ·
+`docs/` (instructions, current_plan, dev_log, decisions, PROJECT_MAP,
+archive/) · `.github/workflows/` (ci, release, secrets, standards) · the
+repo's stack directories · `deploy.local.example.json` where a deploy exists.
+
+---
+
+*Left Coast Games · Corey Dunaway · corey@dunaway.io*
+*This file is the single source of truth: one edit updates every repo.*
+

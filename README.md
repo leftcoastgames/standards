@@ -1,0 +1,38 @@
+# standards — Left Coast Games conventions
+
+The single source of truth for every LCG repository: agent law, layout law,
+CI, deploy machinery, licenses, and the leak gate.
+
+## What lives here
+
+- `AGENTS.md` — the universal agent conventions. **One file, every repo**:
+  each repo's `.clinerules` is a symlink to this file
+  (`../../standards/AGENTS.md`), so an edit here updates everything.
+- `LAYOUT.md` — the folder-layout law (per-stack shapes, naming).
+- `.github/workflows/secrets-scan.yml` — **reusable** gitleaks workflow;
+  every repo calls it. This is the universal leak gate.
+- `.github/workflows/standards-check.yml` — **reusable** conformance check
+  (required files present).
+- `ci/` — per-stack `ci.yml` templates to copy into each repo, plus release
+  templates (itch.io, PyPI, GitHub Releases).
+- `deploy/` — `deploy-lib.sh` (the deploy ritual as a library) and the
+  `deploy.local.json` schema.
+- `hooks/pre-commit` — the gitleaks pre-commit hook; repos set
+  `core.hooksPath` here so one hook guards every repo.
+- `licenses/` — license texts and the attribution template.
+
+## How a repo adopts the standards
+
+1. `.clinerules` → symlink `AGENTS.md`.
+2. Copy the stack's `ci/ci-<stack>.yml` to `.github/workflows/ci.yml`.
+3. `docs/instructions.md` declares the mode, canon docs, and `check` verb.
+4. `git config core.hooksPath ../../standards/hooks`
+5. `LICENSE` + `LICENSE.ASSETS` per the licensing law.
+6. Deploy via `deploy/deploy-lib.sh`; config in `deploy.local.example.json`
+   (committed, empty) + `~/projects/shared/deploy.local.json` (real values,
+   never committed).
+
+## License
+
+Code and workflows: GPL-3.0-or-later. Prose law (AGENTS.md, LAYOUT.md,
+README): CC-BY-SA-4.0 — see `licenses/`.

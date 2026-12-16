@@ -1,0 +1,37 @@
+# ci/release-itch.yml — itch.io release template (Godot web games).
+# Copy to the repo as .github/workflows/release.yml; adjust GODOT_VERSION,
+# the export preset name, and the itch user/game/channel.
+
+name: Release (itch.io)
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up Godot
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+      - name: Export web build
+        run: godot --headless --export-release "Web" build/web --path godot
+      - name: Install butler
+        run: |
+          curl -sL https://itch.io/butler -o butler.zip
+          unzip -qjo butler.zip -d ~/.local/bin/
+          chmod +x ~/.local/bin/butler
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.ITCH_BUTLER_KEY }}
+        run: |
+          butler push build/web leftcoastgames/<game>:html5 --userversion "$(git describe --tags --always)"

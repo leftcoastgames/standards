@@ -1,0 +1,39 @@
+# ci/release-pypi.yml — PyPI release template (Python projects, e.g. pykrieg).
+# Copy to the repo as .github/workflows/release.yml. Requires the PyPI
+# trusted publisher to be configured for this repo + tags, and (fallback)
+# the PYPI_API_TOKEN secret owned by the leftcoastgames PyPI account.
+
+name: Release (PyPI)
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: gate (tests must pass before publish)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install build
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
