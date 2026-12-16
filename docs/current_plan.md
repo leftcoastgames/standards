@@ -2,6 +2,11 @@
 
 ## In flight (2026-12-16)
 
+- The §7 environment split (self-contained agents branch per change; IDE
+  agents ask first) is committed on `self-contained-agent-branches` and
+  waits for review and the merge to `main`. Every repo picks it up
+  through its `AGENTS.md` symlink the moment it lands.
+- Pykrieg 0.4.0 phase 2 rides its own feature branch under the new rule.
 - Phase 4 LANDED (local commits, unpushed): every repo carries the class
   line, the docs/ memory set is whole, the check verb is real everywhere
   (space-vector's new `check`; sand-game's `tools/check.sh`; pykrieg's
