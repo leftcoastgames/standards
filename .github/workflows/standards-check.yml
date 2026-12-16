@@ -3,6 +3,12 @@ name: Standards
 # Reusable: asserts the repo conforms to the layout law.
 #   standards:
 #     uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main
+#
+# Repo class: `docs/instructions.md` may declare a bare `class:` line —
+#   game            ⇒ + docs/PROJECT_MAP.md and LICENSE.ASSETS
+#   library         ⇒ + docs/PROJECT_MAP.md
+#   docs-only | infra ⇒ the universal set only
+#   (no class line)   ⇒ the universal set only (grandfathered repos)
 
 on:
   workflow_call:
@@ -20,7 +26,14 @@ jobs:
         run: |
           set -euo pipefail
           missing=0
-          for f in AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig docs/instructions.md docs/current_plan.md docs/dev_log.md; do
+          universal="AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig docs/instructions.md docs/current_plan.md docs/dev_log.md docs/decisions.md"
+          class="$(grep -m1 -E '^class:' docs/instructions.md 2>/dev/null | awk '{print $2}' || true)"
+          required="$universal"
+          case "$class" in
+            game)    required="$required docs/PROJECT_MAP.md LICENSE.ASSETS" ;;
+            library) required="$required docs/PROJECT_MAP.md" ;;
+          esac
+          for f in $required; do
             # AGENTS.md/.clinerules are symlinks into ~/projects/standards/ —
             # on a fresh clone they are INTENTIONALLY dangling links, so a
             # link counts as present even when its target is absent.
@@ -33,4 +46,4 @@ jobs:
             echo "::error::repo does not conform to LAYOUT.md — see leftcoastgames/standards"
             exit 1
           fi
-          echo "standards conformance: OK"
+          echo "standards conformance: OK (class: ${class:-unset})"

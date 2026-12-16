@@ -4,6 +4,9 @@ Thumbs.db
 *.swp
 *~
 
-# Secrets (this repo must never carry real values)
+# Local-only machine config
+.vscode/settings.json
+
+# Secrets never enter the repo (universal secret law)
 .env
 deploy.local.json

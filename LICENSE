@@ -1,0 +1,14 @@
+# License — the standards repository
+
+This repository is dual-licensed by content type:
+
+- **Code and workflows** (shell scripts, CI YAML, tooling):
+  GPL-3.0-or-later — full text in
+  [`licenses/GPL-3.0.txt`](licenses/GPL-3.0.txt).
+- **Prose law** (`AGENTS.md`, `LAYOUT.md`, `README.md`, `docs/`, template
+  prose): CC-BY-SA-4.0 — full text in
+  [`licenses/CC-BY-SA-4.0.txt`](licenses/CC-BY-SA-4.0.txt).
+
+Every other LCG repository carries a single `LICENSE` per `LAYOUT.md`; this
+repo is the source of both texts and therefore carries this manifest
+instead.

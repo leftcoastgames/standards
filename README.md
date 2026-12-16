@@ -19,18 +19,27 @@ CI, deploy machinery, licenses, and the leak gate.
   `deploy.local.json` schema.
 - `hooks/pre-commit` — the gitleaks pre-commit hook; repos set
   `core.hooksPath` here so one hook guards every repo.
+- `templates/` — the universal dotfiles (`.gitignore`, `.gitattributes`,
+  `.editorconfig`), the docs-only CI, and the docs stubs; the canonical
+  text this repo's own dotfiles mirror.
 - `licenses/` — license texts and the attribution template.
 
 ## How a repo adopts the standards
 
 1. `.clinerules` → symlink `AGENTS.md`.
-2. Copy the stack's `ci/ci-<stack>.yml` to `.github/workflows/ci.yml`.
-3. `docs/instructions.md` declares the mode, canon docs, and `check` verb.
+2. `docs/instructions.md` declares the mode, the **class** (`game`,
+   `library`, `docs-only`, `infra` — it drives the conformance check), the
+   canon docs, and the `check` verb.
+3. Start the dotfiles from `templates/`; copy the stack's
+   `ci/ci-<stack>.yml` to `.github/workflows/ci.yml`.
 4. `git config core.hooksPath ../../standards/hooks`
-5. `LICENSE` + `LICENSE.ASSETS` per the licensing law.
-6. Deploy via `deploy/deploy-lib.sh`; config in `deploy.local.example.json`
-   (committed, empty) + `~/projects/shared/deploy.local.json` (real values,
-   never committed).
+5. `LICENSE` (+ `LICENSE.ASSETS` for game repos) per the licensing law;
+   the `docs/` memory set per `LAYOUT.md`.
+6. Branches & tags per `AGENTS.md` §9 (`main` is the trunk; `X.Y.Z` version
+   branches; `vX.Y.Z` tags matching the manifest).
+7. Deploying repos: a thin `deploy.sh` sourcing `deploy/deploy-lib.sh`;
+   config in `deploy.local.example.json` (committed, empty) +
+   `~/projects/shared/deploy.local.json` (real values, never committed).
 
 ## License
 
