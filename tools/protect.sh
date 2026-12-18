@@ -4,7 +4,8 @@
 #
 #   github (the court): require a PR, enforce for admins, no force pushes.
 #     Required status checks stay OFF until the homelab runner exists —
-#     then set the real check contexts here (see the homelab-CI issue).
+#     (the real check contexts are SET — see the homelab-CI issue for
+#      the flip story; empty them temporarily if the runners are down).
 #   gitea (the mirror): pushes to main whitelisted to the owner only
 #     (the merge verb's ssh identity).
 #
@@ -32,7 +33,7 @@ for repo in "${REPOS[@]}"; do
 	gh api -X PUT "repos/$GH_OWNER/$repo/branches/main/protection" \
 		--input - <<EOF >/dev/null || echo "    github: FAILED (review the error above)"
 {
-  "required_status_checks": {"strict": false, "contexts": []},
+  "required_status_checks": {"strict": false, "contexts": ["check", "gitleaks", "conformance"]},
   "enforce_admins": true,
   "required_pull_request_reviews": null,
   "restrictions": null,
