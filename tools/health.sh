@@ -117,6 +117,7 @@ check_repo() {
 		blackjacko|kon-kon) canon="scripts/projectmap.ts projectmap.ts" ;;
 		streamslop-digging-game|witchgame) canon="tools/build_project_map.py build_project_map.py" ;;
 		sand-game-with-n-body-gravity) canon="tools/projectmap.py projectmap_rs.py" ;;
+		chess-the-rts) canon="tools/projectmap.mjs projectmap_mjs.mjs" ;;
 	esac
 	if [ -n "$canon" ]; then
 		local copy want
