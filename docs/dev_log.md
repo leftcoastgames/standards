@@ -114,3 +114,35 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 - The 14 pending rulings branches merge as the first PR wave under this
   law; the homelab runner (self-hosted github runners on the server)
   follows as its own wave.
+
+## 2026-12-18 — the D-list wave (community files, generators, artifacts)
+
+- **Generated artifacts are universally ignored**: the universal
+  gitignore gains `*.log`, `nohup.out`, `.coverage*`, `coverage.xml`;
+  the node section gains `playwright-report/`, `test-results/`,
+  `axe-report/`. Local regenerable artifacts (reports, caches, aider
+  histories) were purged from the working trees; user-local data
+  (archives, plans, `experimental/`, installed dependencies) was left.
+- **Community files fleet-wide**: `templates/SECURITY.md` (private
+  vulnerability reporting + corey@dunaway.io), `ISSUE_TEMPLATE/`
+  (bug/feature forms), `PULL_REQUEST_TEMPLATE.md` (the gate checklist).
+  Private vulnerability reporting is enabled on all 15 repos via the
+  API. `health.sh` + `standards-check.yml` require the new files.
+- **Generators**: pykrieg's ast-based mapper promoted to
+  `tools/projectmap_py.py` (the Python-codebase generator);
+  `projectmap_rs.py` extended with `--roots/--title/--audit/--check`
+  (byte-identical output for sand-game — verified fresh) so chess's
+  workspace swaps off its bespoke `projectmap.mjs`;
+  `tools/kebab_docs.py` added — the doc rename + wikilink-relink
+  migration tool (kotoralike's 92 files).
+- **The tag-style note (the law's grace):** the lightweight version
+  tags inherited from the pre-standards era (blackjacko v0.2.0–v0.4.0,
+  streamslop v0.0.2, and every `pre-standardization` tag) are
+  grandfathered — §9's annotated-tag rule binds all tags cut from now
+  on. `health.sh` reports them as warnings, not failures.
+- The D-list close-out: `.clineignore` everywhere, blackjacko's
+  evidence consolidated into `docs/evidence/`, crossroads' `scripts/`
+  becomes `tools/`, streamslop's README H1 carries the repo identity,
+  cd50 moves to Godot 4.8, kotoralike's vault sections go kebab with
+  relinked content, pykrieg's zombie workflow registrations disabled
+  and its local venv rebuilt.
