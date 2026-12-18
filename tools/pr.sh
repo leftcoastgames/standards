@@ -30,8 +30,7 @@ create)
 	echo "==> opening the PR"
 	gh pr create --repo "leftcoastgames/$repo" --base main --head "$branch" \
 		--fill-first "$@"
-	gh pr view --repo "leftcoastgames/$repo" --web 2>/dev/null \
-		|| gh pr view --repo "leftcoastgames/$repo"
+	gh pr view "$branch" --repo "leftcoastgames/$repo"
 	;;
 status)
 	gh pr view --repo "leftcoastgames/$repo" --json number,title,state,mergeable,reviewDecision \
