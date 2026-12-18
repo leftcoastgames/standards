@@ -19,24 +19,33 @@ CI, deploy machinery, licenses, and the leak gate.
   `deploy.local.json` schema.
 - `hooks/pre-commit` — the gitleaks pre-commit hook; repos set
   `core.hooksPath` here so one hook guards every repo.
+- `hooks/commit-msg` — the conventional-prefix gate (AGENTS.md §7's
+  closed type list); rides the same shared hooksPath.
 - `templates/` — the universal dotfiles (`.gitignore`, `.gitattributes`,
-  `.editorconfig`), the docs-only CI, and the docs stubs; the canonical
-  text this repo's own dotfiles mirror.
+  `.editorconfig`), the per-stack gitignore/gitattributes sections
+  (`gitignore-node|python|rust|godot`, `gitattributes-godot`),
+  `dependabot.yml` (the update-watcher template), `CONTRIBUTING.md`
+  (the fleet contributor guide repos stub-link), the docs-only CI, and
+  the docs stubs; the canonical text this repo's own dotfiles mirror.
 - `tools/` — the canonical map generators (`projectmap.ts` for TS,
   `build_project_map.py` for GDScript with `--project-dir/--skip/--palette`,
   `projectmap_rs.py` for Rust) and `health.sh`, the tree-wide drift auditor.
-- `.gitleaks.toml` — the shared leak-config home; the pre-commit hook uses
-  it directly (a repo needing it in CI copies it to its root).
+- `.gitleaks.toml` — the shared leak-config home; the pre-commit hook
+  uses it directly, and CI's `secrets-scan` fetches it by URL
+  (`GITLEAKS_CONFIG`) — one rule set for both gates.
 - `licenses/` — license texts and the attribution template.
 
 ## How a repo adopts the standards
 
-1. `.clinerules` → symlink `AGENTS.md`.
+1. `.clinerules` → symlink `AGENTS.md`; carry the `CONTRIBUTING.md`
+   stub linking the fleet guide.
 2. `docs/instructions.md` declares the mode, the **class** (`game`,
    `library`, `docs-only`, `infra` — it drives the conformance check), the
    canon docs, and the `check` verb.
-3. Start the dotfiles from `templates/`; copy the stack's
-   `ci/ci-<stack>.yml` to `.github/workflows/ci.yml`.
+3. Start the dotfiles from `templates/` (plus the stack's gitignore/
+   gitattributes section); copy the stack's `ci/ci-<stack>.yml` to
+   `.github/workflows/ci.yml`; `.github/dependabot.yml` from
+   `templates/dependabot.yml`.
 4. `git config core.hooksPath ../../standards/hooks`
 5. `LICENSE` (+ `LICENSE.ASSETS` for game repos) per the licensing law;
    the `docs/` memory set per `LAYOUT.md`.

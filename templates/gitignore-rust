@@ -1,0 +1,4 @@
+# Rust stack section — append to the repo .gitignore (after the
+# universal block in standards/templates/gitignore).
+/target/
+**/*.rs.bk

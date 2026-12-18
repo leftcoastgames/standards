@@ -56,14 +56,20 @@ gate fails on violation.
 
 - Every repo exposes **one `check` verb** — the exact command lives in
   `docs/instructions.md` (e.g. `npm run check`, `./tools/check.sh`,
-  `make check`). It runs typecheck, lint, tests, the map/audit pass, and
-  any repo law (purity greps, attribution lints).
+  `make check`). It runs typecheck, lint, tests, the build, the
+  map/audit pass, and any repo law (purity greps, attribution lints).
+- **The build belongs in `check` wherever the stack has one** — what
+  ships is always built from current sources, so the gate proves it.
 - **Nothing is done until `check` is green.** The gate is the only court;
   "it works on my machine" is not a verdict.
 - CI runs the same gate on GitHub for every push and PR. A red CI on `main`
   blocks all other work until fixed.
 - Long deliberate runs (20M-hand sims, full regression batteries) are
   separate deliberate acts, never part of `check`.
+- Deferred (ruled 2026-12-18; lands in a future wave, not piecemeal):
+  every repo — every stack — gains a11y linting, credit/license checks,
+  the build map, code-comment linting, and tests, not just the stacks
+  that carry them today.
 
 ## 4. The deploy ritual
 
@@ -77,7 +83,11 @@ gate fails on violation.
 
 Deploying repos ship a **thin `deploy.sh` that sources
 `standards/deploy/deploy-lib.sh`** — the ritual is a library, not a
-copy-paste. 
+copy-paste. Multi-target deploys (several games, sites, or containers
+from one script) are the sanctioned shape: the wrapper owns its
+transport, targeting, and dry-run modes; the library still owns
+announce, the leak precheck, config resolution, ship, verify, and purge
+(the space-vector model — sanctioned 2026-12-18).
 
 Targets and secrets live in **git-ignored** config only: `deploy.local.json`
 in the repo root, or the machine-shared `~/projects/shared/deploy.local.json`
@@ -107,6 +117,17 @@ Conventions: **rulings** → `docs/decisions.md` (dated, with the why);
 `dev_log.md`. Superseded detail compresses: verbatim text moves to
 `docs/archive/`, one-liners stay behind. Deep history lives in git.
 
+Two rulings sharpen the duty (2026-12-18):
+
+- **The bank is written for the bots.** The canonical set
+  (instructions, current_plan, dev_log, decisions, ROADMAP, PROJECT_MAP)
+  exists for the agents working the repo. Any other document is made
+  as needed — a run's notes, a brainstorm, a design spike — is
+  kebab-case `.md` (see `LAYOUT.md`), and is not part of the bank.
+- **There are no CHANGELOG files.** History is `dev_log`'s job; a
+  released library's notes come from its release workflow, not a
+  tracked changelog.
+
 ## 7. Working agreements
 
 - Small, scoped diffs; one concern per change.
@@ -125,9 +146,20 @@ Conventions: **rulings** → `docs/decisions.md` (dated, with the why);
   goes through the editor tool (or a direct IDE edit) — never shell
   heredocs, never `python -c` rewrites, never `sed -i`, never `cat > file`.
   Shell commands read, grep, run, and test; they do not write project files.
-- **Commits carry conventional prefixes** — `feat:`, `fix:`, `docs:`, `ci:`,
-  `standards:`, `fix(scope):` — one concern per commit, subject line kept
-  short and human-readable.
+- **Commits carry conventional prefixes** — one concern per commit,
+  subject line kept short and human-readable. The canonical types are
+  closed and enumerated: `feat`, `fix`, `docs`, `ci`, `standards`,
+  `tools`, `assets`, `style`, `refactor`, `test`, `chore`, `perf`, and
+  `revert`; a scope is optional — `type` or `type(scope)` (e.g.
+  `fix(deploy):`, `feat(sim):`). Per-repo domains ride the scope; they
+  never invent a new top-level type. A shared `commit-msg` hook
+  enforces this fleet-wide.
+- **Dependencies ride carets by default.** `package.json` uses caret
+  ranges (`^`); staying current is the norm and dependabot does the
+  watching — an exact pin needs a documented reason. Anything an end
+  user does not download alongside the package is a **devDependency**;
+  a shipped app keeps its runtime libs out of `dependencies` unless
+  the package itself is published (then `dependencies` is honest).
 - Config files that carry machine-specific values (absolute paths, aliases)
   are either generic or git-ignored; repos must build on a fresh clone.
 - Licenses are law: code is GPL-3.0-or-later, self-made assets are
@@ -137,9 +169,11 @@ Conventions: **rulings** → `docs/decisions.md` (dated, with the why);
 ## 8. Repo shape (summary — full law in `LAYOUT.md`)
 
 `AGENTS.md` (this file, symlinked or vendored) · `LICENSE` · `README.md` ·
+`CONTRIBUTING.md` (a stub linking the fleet guide in `standards/templates/`) ·
 `docs/` (instructions, current_plan, dev_log, decisions, ROADMAP where one
-exists, PROJECT_MAP, archive/) · `.github/workflows/` (ci, release, secrets,
-standards) · the repo's stack directories · `deploy.local.example.json`
+exists, PROJECT_MAP, archive/) · `.github/workflows/` (ci, release,
+secrets-scan, standards-check) · `.github/dependabot.yml` (the update
+watcher) · the repo's stack directories · `deploy.local.example.json`
 where a deploy exists.
 
 ---

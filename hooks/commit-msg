@@ -1,0 +1,20 @@
+#!/bin/sh
+# commit-msg — the conventional-prefix gate (AGENTS.md §7).
+# Wired fleet-wide via core.hooksPath = ../../standards/hooks.
+# Merge, fixup, squash, and amend commits pass; everything else must
+# open with type(scope): subject from the closed type list.
+
+first="$(sed -n '1s/^[[:space:]]*//p' "$1")"
+
+case "$first" in
+	"Merge "*|"merge "*|"fixup!"*|"squash!"*|"amend!"*) exit 0 ;;
+esac
+
+if printf '%s' "$first" | grep -qE '^(feat|fix|docs|ci|standards|tools|assets|style|refactor|test|chore|perf|revert)(\([^)]+\))?: .'; then
+	exit 0
+fi
+
+echo "commit-msg: rejected — \"$first\"" >&2
+echo "  the subject must open with a conventional type (AGENTS.md §7):" >&2
+echo "  feat|fix|docs|ci|standards|tools|assets|style|refactor|test|chore|perf|revert [optional (scope)]: subject" >&2
+exit 1

@@ -1,0 +1,7 @@
+# Godot stack section — append to the repo .gitattributes (after the
+# universal block in standards/templates/gitattributes).
+*.tscn text
+*.tres text
+*.godot text
+*.cfg text
+*.gdshader text

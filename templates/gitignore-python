@@ -1,0 +1,11 @@
+# Python stack section — append to the repo .gitignore (after the
+# universal block in standards/templates/gitignore).
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/

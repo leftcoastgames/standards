@@ -1,0 +1,6 @@
+# Node stack section — append to the repo .gitignore (after the
+# universal block in standards/templates/gitignore).
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo

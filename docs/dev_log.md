@@ -56,3 +56,35 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   points at §7 so the two sections cannot be read against each other.
 - This edit is itself the first work under the rule: it rides the branch
   `self-contained-agent-branches`, not `main`.
+
+## 2026-12-18 — the sixteen rulings wave
+
+- The §7 branch (`self-contained-agent-branches`, e8e3583) was reviewed,
+  fast-forwarded into `main`, pushed to gitea and github, and deleted on
+  github — both mirrors now carry the environment split.
+- Sixteen rulings landed (see `decisions.md`, 2026-12-18): carets +
+  devDeps + dependabot everywhere, kebab-case ad-hoc docs + the
+  bot-bank split, canon in `docs/`, build in `check` + the deferred
+  universal gate, the CONTRIBUTING fleet guide, CHANGELOG retirement,
+  the feature-branch push model, the gitleaks CI config, the enumerated
+  commit types, godot-4.8 as the engine target, `.nvmrc` in CI, the
+  obsidian retirement, the sanctioned multi-target deploy shape, and
+  CI-driven releases.
+- Law edits: `AGENTS.md` §3 (the build + the deferred gate), §4 (the
+  sanctioned multi-target shape), §6 (the bot-bank split + no
+  CHANGELOGs), §7 (the closed type list + the dependency law), §8
+  (CONTRIBUTING + dependabot join the shape). `LAYOUT.md`: the
+  universal-root table gains CONTRIBUTING + dependabot rows and the
+  stack-section wording; the naming law gains documents, canon
+  placement, and the godot project name.
+- New machinery: `templates/dependabot.yml`, `templates/CONTRIBUTING.md`
+  (pykrieg's guide generalized), the per-stack `templates/gitignore-*`
+  and `gitattributes-godot` sections, `hooks/commit-msg` (the prefix
+  gate — fleet-wide through the shared hooksPath), this repo's own
+  `.github/dependabot.yml`.
+- CI: `secrets-scan.yml` fetches the shared `.gitleaks.toml` by URL so
+  CI and the pre-commit hook run the same rules; `ci-ts.yml` reads
+  `.nvmrc`; `ci-godot.yml` gains `setup-python`.
+- Self-repair: the universal gitignore gains `__pycache__/` (mirrored
+  here), the two tracked `.pyc`s untracked, and the editorconfig
+  template now covers `.mjs`/`.cjs`/`.html`/`.css`.
