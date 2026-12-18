@@ -41,7 +41,7 @@ status)
 merge)
 	if [ "$branch" != "main" ]; then
 		echo "==> merging PR for $branch (rebase)"
-		gh pr merge --repo "leftcoastgames/$repo" --rebase "$@"
+		gh pr merge "$branch" --repo "leftcoastgames/$repo" --rebase "$@"
 	else
 		echo "ERROR: on main — name the branch whose PR to merge is not supported; run from the branch" >&2
 		exit 1
