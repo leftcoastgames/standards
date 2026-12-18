@@ -88,3 +88,29 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 - Self-repair: the universal gitignore gains `__pycache__/` (mirrored
   here), the two tracked `.pyc`s untracked, and the editorconfig
   template now covers `.mjs`/`.cjs`/`.html`/`.css`.
+
+## 2026-12-18 — the collaboration law (the PR flow + issues)
+
+- The collaboration court moved to github: PRs and issues live there so
+  the public profile carries the history; gitea is the private mirror,
+  synced by `standards/tools/pr.sh merge` (ssh, no token in the flow).
+- `AGENTS.md`: §7's self-contained clause now says **work locally, push
+  the branch only when told** (a push can stall on verification while
+  the human thinks the agent is running); §7/§9 gain the PR flow — the
+  PR is the only door into `main` (branch → check green → PR on github
+  → CI green → rebase-merge → the verb syncs gitea; protection on both
+  remotes); §1's boot order reads the issue tracker instead of
+  `current_plan.md`; §6's memory duty sends activity to issues; §8's
+  shape drops the file.
+- **`current_plan.md` retires fleet-wide** — the plan's open items
+  become labeled issues on this repo (the deferred universal gates, the
+  homelab runner, the godot watcher, the wave itself);
+  `templates/current_plan-stub.md` deleted; `LAYOUT.md` docs row and
+  `health.sh` / `standards-check.yml` stop requiring the file.
+- New tools: `tools/pr.sh` (create / status / merge — the one PR verb;
+  rebase-merge; syncs the gitea mirror; the gitea token never enters
+  the flow) and `tools/protect.sh` (github strict + gitea
+  owner-whitelist, all 15 repos).
+- The 14 pending rulings branches merge as the first PR wave under this
+  law; the homelab runner (self-hosted github runners on the server)
+  follows as its own wave.
