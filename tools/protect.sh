@@ -30,12 +30,12 @@ for repo in "${REPOS[@]}"; do
 	echo "==> protecting $repo"
 
 	# per-repo required contexts: repos with a check job need it; the
-	# standards + docs-only repos produce only the reusable two.
+	# standards + docs-only repos produce only the reusable three.
 	case $repo in
 		standards|crossroads|kotoralike|pixelgame|vector-swarm)
-			ctx='"secrets / gitleaks", "standards / conformance"' ;;
+			ctx='"secrets / gitleaks", "standards / conformance", "flow / gate"' ;;
 		*)
-			ctx='"check", "secrets / gitleaks", "standards / conformance"' ;;
+			ctx='"check", "secrets / gitleaks", "standards / conformance", "flow / gate"' ;;
 	esac
 
 	# ── github: the court — require a PR, enforce for admins ──
@@ -78,4 +78,4 @@ done
 
 echo "protected ${#REPOS[@]} repos."
 echo "required checks: per-repo — check (where a check job exists),"
-echo "secrets / gitleaks, standards / conformance."
+echo "secrets / gitleaks, standards / conformance, flow / gate."

@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           missing=0
-          universal="AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig CONTRIBUTING.md SECURITY.md .clineignore .github/dependabot.yml .github/pull_request_template.md docs/instructions.md docs/dev_log.md docs/decisions.md"
+          universal="AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig CONTRIBUTING.md SECURITY.md .clineignore .github/dependabot.yml .github/pull_request_template.md docs/instructions.md docs/dev_log.md docs/decisions.md docs/ROADMAP.md docs/current_plan.md"
           class="$(grep -m1 -E '^class:' docs/instructions.md 2>/dev/null | awk '{print $2}' || true)"
           mode="$(grep -m1 -E '\**mode:' docs/instructions.md 2>/dev/null | tr -d '*' | awk '{print $2}' || true)"
           required="$universal"
