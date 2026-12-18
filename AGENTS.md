@@ -26,10 +26,11 @@ The mode gates everything below. When in doubt, re-read the mode.
 
 1. `docs/instructions.md` — the repo's canonical rules: mode, canon docs,
    the `check` command, repo laws. It governs; everything else is detail.
-2. `docs/current_plan.md` — the active plan: what the agent is doing this
-   turn and possibly the next, with its rulings. The long-term horizon
-   belongs to `docs/ROADMAP.md` (where one exists — the human-owned
-   roadmap); `current_plan.md` sequences the present, not the future.
+2. The issue tracker — the active backlog and what's in flight
+   (`gh issue list` / `gh issue view`). Issues sequence the present;
+   the ROADMAP (where one exists — the human-owned file) sequences the
+   horizon. There is no `current_plan.md`: activity lives in issues,
+   not files.
 3. `docs/PROJECT_MAP.md` — the generated map of every module and function
    with its docstring. Generated; never hand-edit it.
 4. `docs/dev_log.md` — the development log: session rulings, changelogs,
@@ -113,7 +114,8 @@ schema in-repo. **A credential never enters a repo, a commit, or a log line.**
 
 Conventions: **rulings** → `docs/decisions.md` (dated, with the why);
 **state** (what the code IS) → generated `PROJECT_MAP.md` / instructions;
-**activity** (what we're DOING) → `current_plan.md`; **history** →
+**activity** (what we're DOING) → the issue tracker (github issues —
+opened, updated, and closed by the work); **history** →
 `dev_log.md`. Superseded detail compresses: verbatim text moves to
 `docs/archive/`, one-liners stay behind. Deep history lives in git.
 
@@ -133,13 +135,18 @@ Two rulings sharpen the duty (2026-12-18):
 - Small, scoped diffs; one concern per change.
 - **How work reaches git depends on where the agent runs:**
   - **Self-contained environments** (z.ai and the like): the agent
-    **creates a new feature branch for every change and pushes to that
-    branch** — never commits straight to `main` or a version branch. The
-    purpose is to keep unsupervised work separate from the rest of the repo,
-    while allowing the model to do its work.
-  - **Coding IDEs** (the Cline plugin and the like): the standard rule
-    applies instead — **ask before committing and pushing**; nothing is
-    committed and nothing is pushed without an explicit human go.
+    **creates a new feature branch for every change and does all of its
+    work locally — it pushes that branch only when told**. A push can
+    stall on verification while the human believes the agent is working
+    in the background; the branch waits for the go instead. Never
+    commits straight to `main` or a version branch.
+  - **Coding IDEs** (the Cline plugin and the like): **ask before
+    committing and pushing**; nothing is committed and nothing is pushed
+    without an explicit human go.
+- **The PR flow (§9) is the only door into `main`**: a feature branch,
+  pushed, PR'd on github, green on CI, merged (rebase), and the merge
+  verb syncs the gitea mirror. No direct push to `main` exists, for
+  anyone — branch protection enforces it on both remotes.
 - Design ambiguities: ask, never assume. The canon docs are the canonical
   vision, updateable by the human at any time.
 - **File edits use the editor tools.** Every create/modify of a text file
@@ -170,19 +177,24 @@ Two rulings sharpen the duty (2026-12-18):
 
 `AGENTS.md` (this file, symlinked or vendored) · `LICENSE` · `README.md` ·
 `CONTRIBUTING.md` (a stub linking the fleet guide in `standards/templates/`) ·
-`docs/` (instructions, current_plan, dev_log, decisions, ROADMAP where one
-exists, PROJECT_MAP, archive/) · `.github/workflows/` (ci, release,
-secrets-scan, standards-check) · `.github/dependabot.yml` (the update
-watcher) · the repo's stack directories · `deploy.local.example.json`
-where a deploy exists.
+`docs/` (instructions, dev_log, decisions, ROADMAP where one exists,
+PROJECT_MAP, archive/ — activity lives in the issue tracker) ·
+`.github/workflows/` (ci, release, secrets-scan, standards-check) ·
+`.github/dependabot.yml` (the update watcher) · the repo's stack
+directories · `deploy.local.example.json` where a deploy exists.
 
 ---
 
 ## 9. Branches, versions, and tags
 
-- `main` is the trunk and stays green. Work happens on branches — §7 says
-  how an agent's work reaches one; nothing commits or pushes straight to
-  `main` without an explicit human go.
+- `main` is the trunk and stays green. **All work rides a feature branch
+  and lands through a pull request** — §7 says how an agent's work
+  reaches a branch. The PR is the only door into `main`: pushed to the
+  branch, PR'd on github, green on CI, merged with rebase (linear
+  history, commits preserved), and `standards/tools/pr.sh merge` syncs
+  the gitea mirror before the branch is deleted. Branch protection
+  enforces this on both remotes — github strict for everyone, gitea
+  whitelisted to the owner (the sync verb's ssh identity).
 - Each new version gets a feature branch named for it — bare `X.Y.Z`
   (e.g. `0.5.0`) — and merges into `main` when the version is complete.
 - Experimental branches are allowed and named descriptively in kebab-case
