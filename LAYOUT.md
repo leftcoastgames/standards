@@ -16,7 +16,7 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 | `.gitignore` | the universal template (`templates/gitignore`) + the stack's section (`templates/gitignore-<stack>`); always ignores `deploy.local.json`, `.env`, build output |
 | `.gitattributes` | the universal template + the stack's section (eol, lfs where used) |
 | `.editorconfig` | the one true whitespace law |
-| `docs/` | `instructions.md` (mode + canon + check command) · `current_plan.md` · `dev_log.md` · `decisions.md` · `ROADMAP.md` (optional, long-term) · `PROJECT_MAP.md` (generated) · `archive/` — the canon lives here; other docs kebab-case (naming law) |
+| `docs/` | `instructions.md` (mode + canon + check command) · `dev_log.md` · `decisions.md` · `ROADMAP.md` (optional, long-term) · `PROJECT_MAP.md` (generated) · `archive/` — the canon lives here; activity lives in the issue tracker (github issues); other docs kebab-case (naming law) |
 | `.github/workflows/` | `ci.yml` (stack gates + secrets-scan + standards-check) · `release.yml` where releases exist |
 | `.github/dependabot.yml` | `github-actions` entry everywhere + the stack's ecosystem (`templates/dependabot.yml`); there is no godot ecosystem — engine bumps are manual |
 

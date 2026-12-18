@@ -29,7 +29,9 @@ CI, deploy machinery, licenses, and the leak gate.
   the docs stubs; the canonical text this repo's own dotfiles mirror.
 - `tools/` — the canonical map generators (`projectmap.ts` for TS,
   `build_project_map.py` for GDScript with `--project-dir/--skip/--palette`,
-  `projectmap_rs.py` for Rust) and `health.sh`, the tree-wide drift auditor.
+  `projectmap_rs.py` for Rust), `health.sh`, the tree-wide drift auditor,
+  `pr.sh` — the one PR verb (create / status / merge; rebase-merge; syncs
+  the gitea mirror) — and `protect.sh`, the branch-protection applier.
 - `.gitleaks.toml` — the shared leak-config home; the pre-commit hook
   uses it directly, and CI's `secrets-scan` fetches it by URL
   (`GITLEAKS_CONFIG`) — one rule set for both gates.
@@ -54,6 +56,10 @@ CI, deploy machinery, licenses, and the leak gate.
 7. Deploying repos: a thin `deploy.sh` sourcing `deploy/deploy-lib.sh`;
    config in `deploy.local.example.json` (committed, empty) +
    `~/projects/shared/deploy.local.json` (real values, never committed).
+8. **Everything lands through a PR** (AGENTS.md §9): push the feature
+   branch, `standards/tools/pr.sh create`, green CI, `pr.sh merge` —
+   rebase-merged, the gitea mirror synced, the branch deleted. Activity
+   lives in the repo's issues; `closes #N` in the PR body closes them.
 
 ## License
 

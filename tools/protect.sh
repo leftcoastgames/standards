@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# protect.sh — universal branch protection (AGENTS.md §9: the PR flow is
+# the only door into main).
+#
+#   github (the court): require a PR, enforce for admins, no force pushes.
+#     Required status checks stay OFF until the homelab runner exists —
+#     then set the real check contexts here (see the homelab-CI issue).
+#   gitea (the mirror): pushes to main whitelisted to the owner only
+#     (the merge verb's ssh identity).
+#
+# The gitea token is read from shared/gitea-token (chmod 600) — it is
+# never printed. The github side uses the logged-in gh (gh auth login).
+set -euo pipefail
+
+PROJECTS="${PROJECTS:-$(cd "$(dirname "$0")/../.." && pwd)}"
+GITEA_API="${GITEA_API:-http://gitea-host:3000/api/v1}"
+GITEA_TOKEN="$(cat "${GITEA_TOKEN_FILE:-$PROJECTS/shared/gitea-token}")"
+GITEA_OWNER="${GITEA_OWNER:-owner}"
+GH_OWNER="${GH_OWNER:-leftcoastgames}"
+
+REPOS=(standards)
+for lane in active inactive speculative; do
+	for d in "$PROJECTS/$lane"/*/; do
+		[ -d "${d%/}/.git" ] && REPOS+=("$(basename "${d%/}")")
+	done
+done
+
+for repo in "${REPOS[@]}"; do
+	echo "==> protecting $repo"
+
+	# ── github: the court — require a PR, enforce for admins ──
+	gh api -X PUT "repos/$GH_OWNER/$repo/branches/main/protection" \
+		--input - <<EOF >/dev/null || echo "    github: FAILED (review the error above)"
+{
+  "required_status_checks": {"strict": false, "contexts": []},
+  "enforce_admins": true,
+  "required_pull_request_reviews": null,
+  "restrictions": null,
+  "allow_force_pushes": false,
+  "allow_deletions": false,
+  "required_linear_history": true
+}
+EOF
+	echo "    github: PR-only, admin-enforced, linear history"
+
+	# ── gitea: the mirror — owner-whitelisted pushes to main ──
+	code="$(curl -s -o /dev/null -w '%{http_code}' \
+		-X POST "$GITEA_API/repos/$GITEA_OWNER/$repo/branch_protections" \
+		-H "Authorization: token $GITEA_TOKEN" \
+		-H "Content-Type: application/json" \
+		-d '{"branch_name":"main","enable_push":true,"enable_push_whitelist":true,"push_whitelist_usernames":["'"$GITEA_OWNER"'"],"whitelist_deploy_keys":false}')"
+	case "$code" in
+		200|201) echo "    gitea: pushes whitelisted to $GITEA_OWNER" ;;
+		*) echo "    gitea: FAILED (http $code)" >&2 ;;
+	esac
+done
+
+echo "protected ${#REPOS[@]} repos."
+echo "NOTE: required status checks are intentionally empty until the"
+echo "homelab runner lands — flip the contexts in this script then."

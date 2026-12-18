@@ -83,7 +83,7 @@ check_repo() {
 
 	# the docs set + the class/mode lines
 	local f
-	for f in docs/instructions.md docs/current_plan.md docs/dev_log.md docs/decisions.md; do
+	for f in docs/instructions.md docs/dev_log.md docs/decisions.md; do
 		[ -f "$d/$f" ] || bad "missing $f"
 	done
 	grep -qm1 -E '^class:' "$d/docs/instructions.md" >/dev/null 2>&1 \
