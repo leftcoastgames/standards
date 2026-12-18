@@ -29,11 +29,20 @@ done
 for repo in "${REPOS[@]}"; do
 	echo "==> protecting $repo"
 
+	# per-repo required contexts: repos with a check job need it; the
+	# standards + docs-only repos produce only the reusable two.
+	case $repo in
+		standards|crossroads|kotoralike|pixelgame|vector-swarm)
+			ctx='"secrets / gitleaks", "standards / conformance"' ;;
+		*)
+			ctx='"check", "secrets / gitleaks", "standards / conformance"' ;;
+	esac
+
 	# ── github: the court — require a PR, enforce for admins ──
 	gh api -X PUT "repos/$GH_OWNER/$repo/branches/main/protection" \
 		--input - <<EOF >/dev/null || echo "    github: FAILED (review the error above)"
 {
-  "required_status_checks": {"strict": false, "contexts": ["check", "gitleaks", "conformance"]},
+  "required_status_checks": {"strict": false, "contexts": [$ctx]},
   "enforce_admins": true,
   "required_pull_request_reviews": null,
   "restrictions": null,
@@ -68,5 +77,5 @@ EOF
 done
 
 echo "protected ${#REPOS[@]} repos."
-echo "required checks: check, gitleaks, conformance (on github; set contexts"
-echo "here if job names change)."
+echo "required checks: per-repo — check (where a check job exists),"
+echo "secrets / gitleaks, standards / conformance."
