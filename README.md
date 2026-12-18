@@ -13,6 +13,9 @@ CI, deploy machinery, licenses, and the leak gate.
   every repo calls it. This is the universal leak gate.
 - `.github/workflows/standards-check.yml` — **reusable** conformance check
   (required files present).
+- `.github/workflows/flow-check.yml` — **reusable** dev-flow gate: the PR
+  title law (§7), the branch law (§9), and issue linkage (the `no-issue`
+  label waives; bots exempt).
 - `ci/` — per-stack `ci.yml` templates to copy into each repo, plus release
   templates (itch.io, PyPI, GitHub Releases).
 - `deploy/` — `deploy-lib.sh` (the deploy ritual as a library) and the
@@ -25,8 +28,9 @@ CI, deploy machinery, licenses, and the leak gate.
   `.editorconfig`), the per-stack gitignore/gitattributes sections
   (`gitignore-node|python|rust|godot`, `gitattributes-godot`),
   `dependabot.yml` (the update-watcher template), `CONTRIBUTING.md`
-  (the fleet contributor guide repos stub-link), the docs-only CI, and
-  the docs stubs; the canonical text this repo's own dotfiles mirror.
+  (the fleet contributor guide repos stub-link), the ROADMAP skeleton
+  and the current_plan stub, the docs-only CI, and the docs stubs; the
+  canonical text this repo's own dotfiles mirror.
 - `tools/` — the canonical map generators (`projectmap.ts` for TS,
   `build_project_map.py` for GDScript with `--project-dir/--skip/--palette`,
   `projectmap_rs.py` for Rust with `--roots/--title/--audit/--check`,
@@ -34,8 +38,8 @@ CI, deploy machinery, licenses, and the leak gate.
   mixed Rust+GDScript workspace),
   `kebab_docs.py` (the doc rename + wikilink-relink migration tool),
   `health.sh`, the tree-wide drift auditor, `pr.sh` — the one PR verb
-  (create / status / merge; rebase-merge; syncs the gitea mirror) — and
-  `protect.sh`, the branch-protection applier.
+  (start / create / status / merge; issue-linked branches; rebase-merge;
+  syncs the gitea mirror) — and `protect.sh`, the branch-protection applier.
 - `.gitleaks.toml` — the shared leak-config home; the pre-commit hook
   uses it directly, and CI's `secrets-scan` fetches it by URL
   (`GITLEAKS_CONFIG`) — one rule set for both gates.
@@ -60,10 +64,12 @@ CI, deploy machinery, licenses, and the leak gate.
 7. Deploying repos: a thin `deploy.sh` sourcing `deploy/deploy-lib.sh`;
    config in `deploy.local.example.json` (committed, empty) +
    `~/projects/shared/deploy.local.json` (real values, never committed).
-8. **Everything lands through a PR** (AGENTS.md §9): push the feature
-   branch, `standards/tools/pr.sh create`, green CI, `pr.sh merge` —
-   rebase-merged, the gitea mirror synced, the branch deleted. Activity
-   lives in the repo's issues; `closes #N` in the PR body closes them.
+8. **Everything lands through the dev flow** (AGENTS.md §7/§9): brainstorm
+   → `docs/ROADMAP.md` → an issue → `standards/tools/pr.sh start <issue>`
+   → commit on the linked branch → `pr.sh create` (the body carries
+   `Closes #N`) → green CI (including the flow gate) → `pr.sh merge` —
+   rebase-merged, the gitea mirror synced, the branch deleted, the issue
+   closed.
 
 ## License
 
