@@ -21,11 +21,22 @@ from pathlib import Path
 DOC_SUFFIXES = {".md", ".txt"}
 KEBAB = re.compile(r"[^A-Za-z0-9]+")
 
+# The canonical memory set never renames — LAYOUT.md fixes these names,
+# underscores included (dev_log.md stays dev_log.md).
+CANONICAL = {
+    "instructions.md", "current_plan.md", "dev_log.md", "decisions.md",
+    "ROADMAP.md", "PROJECT_MAP.md", "README.md", "LICENSE.md",
+}
+
 
 def kebab_name(name: str) -> str:
     p = Path(name)
     new = re.sub(KEBAB, "-", p.stem).strip("-").lower()
     return new + p.suffix.lower()
+
+
+def should_rename(name: str) -> bool:
+    return name not in CANONICAL and name.lower() not in CANONICAL and kebab_name(name) != name
 
 
 def main():
@@ -38,7 +49,7 @@ def main():
 
     mapping = {}
     for p in sorted(root.rglob("*")):
-        if p.is_file() and p.suffix.lower() in DOC_SUFFIXES and kebab_name(p.name) != p.name:
+        if p.is_file() and p.suffix.lower() in DOC_SUFFIXES and should_rename(p.name):
             mapping[p.stem] = kebab_name(p.stem)
 
     link = re.compile(r"\[\[([^\]#|]+)(#[^\]|]*)?(\|[^\]]*)?\]\]")
@@ -62,7 +73,7 @@ def main():
 
     renamed = 0
     for p in sorted(root.rglob("*"), reverse=True):
-        if p.is_file() and p.suffix.lower() in DOC_SUFFIXES and kebab_name(p.name) != p.name:
+        if p.is_file() and p.suffix.lower() in DOC_SUFFIXES and should_rename(p.name):
             p.rename(p.with_name(kebab_name(p.name)))
             renamed += 1
 
