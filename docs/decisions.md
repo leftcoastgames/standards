@@ -11,3 +11,19 @@ Rulings with dates and the why. Append-only; supersessions noted inline.
 | 2026-12-16 | Adopt `deploy-lib.sh` in every repo that deploys | the ritual is a library; bespoke deploy scripts retire |
 | 2026-12-16 | Semver with `vX.Y.Z` tags; each version gets a feature branch merged when complete; experimental branches need no version commitment | versions become milestones, not vibes |
 | 2026-12-16 | Self-contained agents (z.ai and the like) create a new feature branch for every change and push to it; IDE agents (the Cline plugin and the like) keep ask-before-commit-and-push | unsupervised work stays separate from the rest of the repo, while the model still gets to do its work |
+| 2026-12-18 | Caret ranges are the default in every `package.json`; an exact pin needs a documented reason; dependabot is the watcher | staying current is the norm, not a per-repo project |
+| 2026-12-18 | Anything an end user does not download alongside the package is a devDependency | `dependencies` is for published packages only |
+| 2026-12-18 | Dependabot in every repo — `github-actions` everywhere plus the stack's ecosystem (npm/cargo/pip); no godot ecosystem exists, so engine bumps stay manual until the fleet rolls its own watcher (Renovate `custom.regex` evaluated, not adopted) | one watcher per ecosystem, and an honest note where none exists |
+| 2026-12-18 | Documents beyond the memory set are kebab-case `.md`, made as needed (run notes, brainstorms, design spikes); the memory set itself is written for the agents working the repo | the bank stays the bank; ad-hoc docs stay findable |
+| 2026-12-18 | Canon docs live in `docs/`; the root keeps entry points only (README, manifests, entry/deploy scripts) | one home for the canon |
+| 2026-12-18 | `check` includes the build wherever the stack has one; the universal gate set — a11y lint, credit/license checks, map + comment lint, tests in EVERY repo — is deferred to one future wave | what ships is built from sources; the rest lands deliberately, not piecemeal |
+| 2026-12-18 | The contributor guide is fleet law: `standards/templates/CONTRIBUTING.md`; every repo carries a stub linking it (pykrieg's doc ported and generalized) | one guide, linked everywhere |
+| 2026-12-18 | CHANGELOG files retire; history is `dev_log.md`'s job; released libraries take release notes from the release workflow (pykrieg's changelog ported to `docs/archive/` + dev_log) | one history home |
+| 2026-12-18 | All work rides feature branches and pushes to the branch (§7's environment split); `main` gets branch protection on both remotes (manual pass) | bad pushes cannot break main |
+| 2026-12-18 | CI's secrets-scan fetches the shared `.gitleaks.toml` by URL (`GITLEAKS_CONFIG`); the copy-to-root policy retires | one leak config for the pre-commit hook and CI |
+| 2026-12-18 | Commit types enumerated and closed: `feat fix docs ci standards tools assets style refactor test chore perf revert` (+ optional scope); a shared `commit-msg` hook enforces it | the prefix law becomes checkable, not vibes |
+| 2026-12-18 | Godot tracks the latest stable (caret-style engine updates); streamslop, witchgame, chess-the-rts move to 4.8; cd50 stays 4.5.1 (archived, dead itch target) | engine currency where dependabot cannot watch |
+| 2026-12-18 | CI reads node from `.nvmrc` (`node-version-file`) | one node version per repo, one source |
+| 2026-12-18 | Obsidian retires everywhere: `.obsidian/` untracked; content stays plain markdown | not the tool for this fleet |
+| 2026-12-18 | The space-vector multi-target `deploy.sh` shape is the sanctioned multi-target form — the lib owns the ritual, the wrapper owns transport/targets | sanctioned, not bespoke |
+| 2026-12-18 | Releases are CI-driven where a release target exists: pykrieg ✓ (PyPI + GitHub Releases), space-vector next; cd50's itch workflow ships as a commented-out stub (the page is dead) | tags ship; hands don't |

@@ -1,26 +1,39 @@
 # current_plan.md — standards
 
-## In flight (2026-12-16)
+## In flight (2026-12-18)
 
-- The §7 environment split (self-contained agents branch per change; IDE
-  agents ask first) is committed on `self-contained-agent-branches` and
-  waits for review and the merge to `main`. Every repo picks it up
-  through its `AGENTS.md` symlink the moment it lands.
-- Pykrieg 0.4.0 phase 2 rides its own feature branch under the new rule.
-- Phase 4 LANDED (local commits, unpushed): every repo carries the class
-  line, the docs/ memory set is whole, the check verb is real everywhere
-  (space-vector's new `check`; sand-game's `tools/check.sh`; pykrieg's
-  `make check` on the 0.4.0 branch), the deploy-lib adoption is done
-  (blackjacko/cd50/space-vector wrappers; itch_push + config_get_opt added
-  to the lib), dotfiles re-aligned, node/rust toolchain pins + dependabot
-  in the npm/rust repos, the secret-law gitignore gaps closed, and the
-  three missing `pre-standardization` tags cut.
-- Phase 5 (the deferred items) is next: 5A standards additions
-  (health.sh, .gitleaks.toml, clineignore template, gitignore
-  settings.json flip, README License check, canonical map generators),
-  5B generator adoption, 5C content/layout sweep (blackjacko card-images
-  snake-case + dedupe, vector-swarm design-docs, pixelgame docs moves,
-  crossroads scripts/, witchgame cache cleanup), 5D platform sweep.
-- The push wave waits for the human go: standards first, then repos.
-- Post-merge TODO: drop pykrieg's extra ci.yml branch trigger when 0.4.0
-  merges.
+- The 2026-12-18 rulings wave: sixteen rulings are now law (see
+  `decisions.md`). The §7 environment-split branch landed first
+  (fast-forwarded from `self-contained-agent-branches`); everything
+  else rides `rulings-2026-12-18`.
+- **R1 — standards (this branch):** the law edits (AGENTS §3/§4/§6/§7/§8,
+  LAYOUT universal root + naming law), the new machinery (dependabot
+  template, the CONTRIBUTING fleet guide, per-stack gitignore/
+  gitattributes sections, the commit-msg hook, this repo's own
+  dependabot), the CI edits (gitleaks config by URL, node-version-file,
+  setup-python in the godot template), and self-repair (untracked
+  `.pyc`s, `__pycache__/` in the universal gitignore, editorconfig
+  coverage). Landed; merges and pushes first so every repo's AGENTS.md
+  symlink delivers the new law.
+- **R2 — the fleet sweep:** one `rulings-2026-12-18` branch per repo,
+  one `standards:` commit each, no push until the wave's go:
+  carets + devDeps flips (kon-kon, space-vector; blackjacko phaser),
+  dependabot files everywhere, the check-verb repairs (kotoralike's
+  docs-only copy-paste, kon-kon/cd50 stale refs, sand-game's wrong
+  verb, witchgame/cd50 missing verbs, space-vector's unnamed verb,
+  streamslop's wrapper), godot 4.8 bumps (streamslop, witchgame,
+  chess-the-rts; cd50 stays 4.5.1), docs renames + canon moves
+  (pykrieg, media-agent), the obsidian retirement (crossroads,
+  kotoralike), pykrieg's CHANGELOG retirement, README credits + H1
+  fixes, the `.vscode` unification, master-branch disposal (kon-kon,
+  sand-game), cd50's gitignore junk + the commented itch stub,
+  node-version-file + CONTRIBUTING stubs everywhere.
+- **R3 — health.sh:** extended over the new checks; the tree must end
+  CLEAN.
+- **R4 — the push wave:** on the human go, repos to both remotes
+  (standards already pushed), then the manual branch-protection pass
+  (require PR + green CI on `main`, gitea and github).
+- Deferred (ruled, not scheduled): the universal gate set — a11y lint,
+  credit/license checks, map + comment lint, tests in every repo.
+- Future: the fleet's own godot-version watcher (dependabot cannot;
+  Renovate `custom.regex` was the evaluated alternative — not adopted).
