@@ -1,0 +1,83 @@
+name: Flow
+
+# Reusable: the dev-flow gate (AGENTS.md §7 — brainstorm → ROADMAP →
+# issue → branch → PR → main). Runs on every pull_request event and
+# enforces the shape of the PR leg:
+#   title law     — the PR title matches the §7 commit-type law
+#   branch law    — the head branch is kebab-case (or a bare X.Y.Z version)
+#   issue linkage — the body cites an issue (#N) unless the PR carries
+#                   the `no-issue` label (chores, housekeeping, waves)
+# Bot-authored PRs (dependabot[bot], github-actions[bot]) are exempt.
+# Push events skip the job: the gate is a PR gate; main is PR-only
+# anyway (§9).
+#
+#   flow:
+#     uses: leftcoastgames/standards/.github/workflows/flow-check.yml@main
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    name: gate
+    runs-on: [self-hosted, linux, x64]
+    if: ${{ github.event_name == 'pull_request' }}
+    env:
+      PR_TITLE: ${{ github.event.pull_request.title }}
+      PR_BODY: ${{ github.event.pull_request.body }}
+      PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+      PR_ACTOR: ${{ github.event.pull_request.user.login }}
+      PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ' ') }}
+    steps:
+      - name: the flow gate
+        run: |
+          set -euo pipefail
+          case "$PR_ACTOR" in
+            'dependabot[bot]'|'github-actions[bot]')
+              echo "bot PR ($PR_ACTOR) — exempt from the flow gate"
+              exit 0
+              ;;
+          esac
+          fail=0
+
+          # the branch law (§9): kebab-case, or a bare X.Y.Z version branch
+          case "$PR_BRANCH" in
+            [a-z0-9][a-z0-9.-]*)
+              echo "branch law: $PR_BRANCH"
+              ;;
+            *)
+              echo "::error::branch '$PR_BRANCH' is off the §9 law — kebab-case (or a bare X.Y.Z version branch)"
+              fail=1
+              ;;
+          esac
+
+          # the title law (§7): type or type(scope), from the closed list
+          if printf '%s' "$PR_TITLE" | grep -qE '^(feat|fix|docs|ci|standards|tools|assets|style|refactor|test|chore|perf|revert)(\([^)]+\))?(!)?: .+'; then
+            echo "title law: $PR_TITLE"
+          else
+            echo "::error::PR title is off the §7 law — 'type: subject' or 'type(scope): subject' (feat fix docs ci standards tools assets style refactor test chore perf revert)"
+            fail=1
+          fi
+
+          # issue linkage: the body cites #N, or the PR carries no-issue
+          case " $PR_LABELS " in
+            *" no-issue "*)
+              echo "issue linkage: waived (the no-issue label)"
+              ;;
+            *)
+              if printf '%s' "$PR_BODY" | grep -qE '#[0-9]+'; then
+                echo "issue linkage: ok"
+              else
+                echo "::error::no linked issue — put 'Closes #N' in the body (branches opened with pr.sh start link themselves), or label the PR no-issue"
+                fail=1
+              fi
+              ;;
+          esac
+
+          if [ "$fail" -ne 0 ]; then
+            exit 1
+          fi
+          echo "flow gate: PASS"

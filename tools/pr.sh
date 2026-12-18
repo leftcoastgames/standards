@@ -2,7 +2,10 @@
 # pr.sh — the fleet's one PR verb (AGENTS.md §7/§9: the PR flow is the
 # only door into main).
 #
+#   pr.sh start <issue#>           open an issue as a linked branch
+#                                  (<N>-kebab-title, Development-linked)
 #   pr.sh create [extra gh args]   push the branch to github + open the PR
+#                                  (issue branches gain Closes #N in the body)
 #   pr.sh status                   the PR for the current branch + its checks
 #   pr.sh merge                    rebase-merge, sync the gitea mirror, delete
 #                                  the branch everywhere
@@ -20,6 +23,18 @@ repo="$(basename "$(git rev-parse --show-toplevel)")"
 branch="$(git branch --show-current)"
 
 case "$cmd" in
+start)
+	issue="${1:-}"
+	[ -n "$issue" ] || { echo "usage: pr.sh start <issue-number>" >&2; exit 1; }
+	title="$(gh issue view "$issue" --repo "leftcoastgames/$repo" --json title --jq .title)"
+	slug="$(printf '%s' "$title" | tr '[:upper:]' '[:lower:]' \
+		| sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-40 | sed -E 's/-+$//')"
+	[ -n "$slug" ] || slug="work"
+	branch="$issue-$slug"
+	echo "==> opening issue #$issue as $branch (Development link + checkout)"
+	gh issue develop "$issue" --repo "leftcoastgames/$repo" --name "$branch" --checkout
+	echo "==> branch ready: $branch — commit your work, then standards/tools/pr.sh create"
+	;;
 create)
 	if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
 		echo "ERROR: you are on $branch — ride a feature branch (AGENTS.md §9)" >&2
@@ -30,6 +45,26 @@ create)
 	echo "==> opening the PR"
 	gh pr create --repo "leftcoastgames/$repo" --base main --head "$branch" \
 		--fill-first "$@"
+	# the flow law: a branch opened from an issue (pr.sh start — "<N>-slug")
+	# carries Closes #N unless the author already linked one.
+	case "$branch" in
+		[0-9]*-*)
+			n="${branch%%-*}"
+			case "$n" in
+				''|*[!0-9]*) ;;
+				*)
+					if ! gh pr view "$branch" --repo "leftcoastgames/$repo" \
+						--json body --jq .body | grep -qE '#[0-9]+'; then
+						body="$(gh pr view "$branch" --repo "leftcoastgames/$repo" --json body --jq .body)"
+						gh pr edit "$branch" --repo "leftcoastgames/$repo" \
+							--body "$body
+Closes #$n"
+						echo "==> linked: Closes #$n"
+					fi
+					;;
+			esac
+			;;
+	esac
 	gh pr view "$branch" --repo "leftcoastgames/$repo"
 	;;
 status)
@@ -60,7 +95,7 @@ merge)
 	echo "==> merged: github main + gitea main synced; branch deleted everywhere"
 	;;
 *)
-	echo "usage: pr.sh create|status|merge   (run from the feature branch)" >&2
+	echo "usage: pr.sh start <issue#> | create | status | merge   (run from the repo)" >&2
 	exit 1
 	;;
 esac

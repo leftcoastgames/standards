@@ -36,3 +36,7 @@ Rulings with dates and the why. Append-only; supersessions noted inline.
 | 2026-12-18 | Generated artifacts are universally ignored and purged from the working trees; user-local data (archives, plans, installed dependencies) stays | repos never track or carry what a command can regenerate |
 | 2026-12-18 | The Python-codebase map generator is canonical (`tools/projectmap_py.py`, promoted from pykrieg); `projectmap_rs.py` grows workspace roots; bespoke mappers retire | one generator per language, md5-tracked |
 | 2026-12-18 | Lightweight version tags from the pre-standards era are grandfathered; every tag cut from now on is annotated (§9) | the law binds forward, not backward |
+| 2026-12-18 | The dev flow is one-way law: brainstorm docs (unstandardized) → `docs/ROADMAP.md` (standardized skeleton) → feature issues → feature branch → PR → main | every hop from idea to main is checkable; brainstorms stay free |
+| 2026-12-18 | `docs/ROADMAP.md` is required in every repo on the templates skeleton; unchecked Now/Next lines must cite an open issue; done lines check off in the closing PR | the map stays honest — health.sh fails drift |
+| 2026-12-18 | The flow gate rides every PR: conventional title, kebab-case branch, issue linkage unless `no-issue` (dependabot/github-actions bots exempt) | the PR leg of the flow is mechanical, not vibes |
+| 2026-12-18 | `current_plan.md` returns as the retired stub pointing at the repo's tracker (`templates/current_plan-stub.md`) | old references land somewhere true; the bank stays the bank |

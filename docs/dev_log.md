@@ -146,3 +146,26 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   cd50 moves to Godot 4.8, kotoralike's vault sections go kebab with
   relinked content, pykrieg's zombie workflow registrations disabled
   and its local venv rebuilt.
+
+## 2026-12-18 — the flow wave: the ROADMAP law + the flow gate
+
+- Ruling (see `decisions.md`): the dev flow is a one-way street —
+  brainstorm docs (unstandardized, kebab-case, made as needed) →
+  `docs/ROADMAP.md` (the standardized Now/Next/Later skeleton,
+  `templates/ROADMAP.md`) → feature issues → feature branch
+  (`pr.sh start <issue>`) → PR → main.
+- `ROADMAP.md` required in every repo; unchecked Now/Next lines cite an
+  open issue and health.sh fails drift; done lines check off in the
+  closing PR. `current_plan.md` returns as the retired stub pointing at
+  the tracker (`templates/current_plan-stub.md`) — old references stay true.
+- `.github/workflows/flow-check.yml` — the PR gate: the §7 title law, the
+  §9 branch law, issue linkage unless the `no-issue` label; dependabot and
+  github-actions bots exempt. The ci templates gain the `flow` job;
+  `protect.sh` gains `flow / gate` (applied after the fleet wave wires it).
+- `pr.sh start <issue#>` opens an issue as a Development-linked branch;
+  `pr.sh create` appends `Closes #N` to issue-opened branches.
+- Practice what the law preaches: standards' own deferred backlog now
+  lives in issues #20–#28 and this repo's `docs/ROADMAP.md` (#5 and #6
+  were already tracked). #25 closed on arrival — the work was already
+  done in the D-list wave.
+
