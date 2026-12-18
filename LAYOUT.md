@@ -9,14 +9,16 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 |:---|:---|
 | `AGENTS.md` | symlink → `../../standards/AGENTS.md` (vendored copy only when a fork leaves the projects tree) |
 | `.clinerules` | symlink → `AGENTS.md` (the Cline entry point) |
+| `CONTRIBUTING.md` | a stub linking the fleet guide, `standards/templates/CONTRIBUTING.md` |
 | `LICENSE` | GPL-3.0-or-later (code-bearing repos) or CC-BY-SA-4.0 (docs/asset-only repos) |
 | `LICENSE.ASSETS` | required when the repo ships self-made assets; CC-BY-SA-4.0 + attribution table for third-party |
 | `README.md` | title, one-paragraph pitch, play/use link, build + check commands, license section, credits |
-| `.gitignore` | stack template; always ignores `deploy.local.json`, `.env`, build output |
-| `.gitattributes` | stack template (eol, lfs where used) |
+| `.gitignore` | the universal template (`templates/gitignore`) + the stack's section (`templates/gitignore-<stack>`); always ignores `deploy.local.json`, `.env`, build output |
+| `.gitattributes` | the universal template + the stack's section (eol, lfs where used) |
 | `.editorconfig` | the one true whitespace law |
-| `docs/` | `instructions.md` (mode + canon + check command) · `current_plan.md` · `dev_log.md` · `decisions.md` · `ROADMAP.md` (optional, long-term) · `PROJECT_MAP.md` (generated) · `archive/` |
+| `docs/` | `instructions.md` (mode + canon + check command) · `current_plan.md` · `dev_log.md` · `decisions.md` · `ROADMAP.md` (optional, long-term) · `PROJECT_MAP.md` (generated) · `archive/` — the canon lives here; other docs kebab-case (naming law) |
 | `.github/workflows/` | `ci.yml` (stack gates + secrets-scan + standards-check) · `release.yml` where releases exist |
+| `.github/dependabot.yml` | `github-actions` entry everywhere + the stack's ecosystem (`templates/dependabot.yml`); there is no godot ecosystem — engine bumps are manual |
 
 ## Stack shapes
 
@@ -53,6 +55,14 @@ secrets-scan + standards-check
 
 - Repo directory = remote repo name, exactly (lowercase kebab-case).
 - Code files: snake_case (GDScript/Python/Rust), camelCase (TS/JS).
+- Documents: the memory set's names are fixed — they are written for
+  the agents working the repo (AGENTS.md §6). Every other document is
+  kebab-case `.md` (`regolith-sortie-test-plan.md`), made as needed —
+  a run's notes, a brainstorm, a design spike — never part of the bank.
+- Canon lives in `docs/`; the root keeps only the entry points (README,
+  the stack manifests, entry/deploy scripts).
+- The Godot project name (`project.godot` `config/name`) matches the
+  repo identity: lowercase kebab-case.
 - One `check` verb everywhere: `npm run check` / `./tools/check.sh` /
   `make check` — defined in `docs/instructions.md`.
 - Branches & tags (full law: `AGENTS.md` §9): `main` is the trunk; version

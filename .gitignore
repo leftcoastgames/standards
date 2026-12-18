@@ -4,6 +4,9 @@ Thumbs.db
 *.swp
 *~
 
+# Machine-generated junk (any stack)
+__pycache__/
+
 # Secrets never enter the repo (universal secret law)
 .env
 deploy.local.json

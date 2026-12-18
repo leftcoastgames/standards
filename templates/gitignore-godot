@@ -1,0 +1,3 @@
+# Godot stack section — append to the repo .gitignore (after the
+# universal block in standards/templates/gitignore).
+.godot/
