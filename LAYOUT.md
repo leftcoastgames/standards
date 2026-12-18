@@ -51,8 +51,8 @@ ONE table of games) · root `package.json` drives all games
 `docs/` (runbook, channels, server-notes)
 
 **Docs-only** (design docs, vaults)
-content at root or in `docs/` · CC-BY-SA-4.0 license · no CI beyond
-secrets-scan + standards-check
+content at root or in `docs/` · `tools/` (maintenance scripts, optional) ·
+CC-BY-SA-4.0 license · no CI beyond secrets-scan + standards-check
 
 ## Naming law
 
