@@ -9,6 +9,14 @@ on:
     branches: [main]
   pull_request:
 
+# Declared explicitly: GitHub treats the missing block as invalid for
+# this reusable pair (empirically: startup_failure without it), and the
+# explicit grant is the caller's side of the callee's restriction.
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
 jobs:
   secrets:
     uses: leftcoastgames/standards/.github/workflows/secrets-scan.yml@main
