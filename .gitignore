@@ -6,6 +6,14 @@ Thumbs.db
 
 # Machine-generated junk (any stack)
 __pycache__/
+*.pyc
+
+# Run artifacts and logs (regenerable — never tracked)
+nohup.out
+*.log
+.coverage
+.coverage.*
+coverage.xml
 
 # Secrets never enter the repo (universal secret law)
 .env
