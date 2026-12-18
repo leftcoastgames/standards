@@ -29,9 +29,12 @@ CI, deploy machinery, licenses, and the leak gate.
   the docs stubs; the canonical text this repo's own dotfiles mirror.
 - `tools/` — the canonical map generators (`projectmap.ts` for TS,
   `build_project_map.py` for GDScript with `--project-dir/--skip/--palette`,
-  `projectmap_rs.py` for Rust), `health.sh`, the tree-wide drift auditor,
-  `pr.sh` — the one PR verb (create / status / merge; rebase-merge; syncs
-  the gitea mirror) — and `protect.sh`, the branch-protection applier.
+  `projectmap_rs.py` for Rust with `--roots/--title/--audit/--check`,
+  `projectmap_py.py` for Python codebases), `kebab_docs.py` (the doc
+  rename + wikilink-relink migration tool), `health.sh`, the tree-wide
+  drift auditor, `pr.sh` — the one PR verb (create / status / merge;
+  rebase-merge; syncs the gitea mirror) — and `protect.sh`, the
+  branch-protection applier.
 - `.gitleaks.toml` — the shared leak-config home; the pre-commit hook
   uses it directly, and CI's `secrets-scan` fetches it by URL
   (`GITLEAKS_CONFIG`) — one rule set for both gates.

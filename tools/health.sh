@@ -79,7 +79,19 @@ check_repo() {
 		|| bad ".gitignore lacks the .env pattern"
 	grep -q 'deploy.local.json' "$d/.gitignore" 2>/dev/null \
 		|| bad ".gitignore lacks the deploy.local.json pattern"
+	grep -q '^nohup\.out$' "$d/.gitignore" 2>/dev/null \
+		|| bad ".gitignore lacks the nohup.out pattern"
+	grep -q '^\*\.log$' "$d/.gitignore" 2>/dev/null \
+		|| bad ".gitignore lacks the *.log pattern"
 	ok "gitignore secret block"
+
+	# the generated-artifact ignores + the community files + the issue court
+	[ -f "$d/.clineignore" ] && ok ".clineignore present" || bad "missing .clineignore"
+	[ -f "$d/SECURITY.md" ] && ok "SECURITY.md present" || bad "missing SECURITY.md"
+	[ -f "$d/.github/pull_request_template.md" ] && ok "PR template present" \
+		|| bad "missing .github/pull_request_template.md"
+	[ -d "$d/.github/ISSUE_TEMPLATE" ] && ok "issue templates present" \
+		|| bad "missing .github/ISSUE_TEMPLATE"
 
 	# the docs set + the class/mode lines
 	local f

@@ -177,11 +177,14 @@ Two rulings sharpen the duty (2026-12-18):
 
 `AGENTS.md` (this file, symlinked or vendored) · `LICENSE` · `README.md` ·
 `CONTRIBUTING.md` (a stub linking the fleet guide in `standards/templates/`) ·
+`SECURITY.md` (private vulnerability reporting) ·
 `docs/` (instructions, dev_log, decisions, ROADMAP where one exists,
 PROJECT_MAP, archive/ — activity lives in the issue tracker) ·
 `.github/workflows/` (ci, release, secrets-scan, standards-check) ·
-`.github/dependabot.yml` (the update watcher) · the repo's stack
-directories · `deploy.local.example.json` where a deploy exists.
+`.github/pull_request_template.md` + `.github/ISSUE_TEMPLATE/` ·
+`.github/dependabot.yml` (the update watcher) · `.clineignore` · the
+repo's stack directories · `deploy.local.example.json` where a deploy
+exists.
 
 ---
 

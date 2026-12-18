@@ -10,6 +10,7 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 | `AGENTS.md` | symlink → `../../standards/AGENTS.md` (vendored copy only when a fork leaves the projects tree) |
 | `.clinerules` | symlink → `AGENTS.md` (the Cline entry point) |
 | `CONTRIBUTING.md` | a stub linking the fleet guide, `standards/templates/CONTRIBUTING.md` |
+| `SECURITY.md` | from `standards/templates/SECURITY.md` — private vulnerability reporting, never public issues |
 | `LICENSE` | GPL-3.0-or-later (code-bearing repos) or CC-BY-SA-4.0 (docs/asset-only repos) |
 | `LICENSE.ASSETS` | required when the repo ships self-made assets; CC-BY-SA-4.0 + attribution table for third-party |
 | `README.md` | title, one-paragraph pitch, play/use link, build + check commands, license section, credits |
@@ -18,6 +19,8 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 | `.editorconfig` | the one true whitespace law |
 | `docs/` | `instructions.md` (mode + canon + check command) · `dev_log.md` · `decisions.md` · `ROADMAP.md` (optional, long-term) · `PROJECT_MAP.md` (generated) · `archive/` — the canon lives here; activity lives in the issue tracker (github issues); other docs kebab-case (naming law) |
 | `.github/workflows/` | `ci.yml` (stack gates + secrets-scan + standards-check) · `release.yml` where releases exist |
+| `.github/pull_request_template.md` + `.github/ISSUE_TEMPLATE/` | from `standards/templates/` — the PR gate checklist and the bug/feature forms |
+| `.clineignore` | the universal base (`templates/clineignore`) + the repo's stack noise |
 | `.github/dependabot.yml` | `github-actions` entry everywhere + the stack's ecosystem (`templates/dependabot.yml`); there is no godot ecosystem — engine bumps are manual |
 
 ## Stack shapes
