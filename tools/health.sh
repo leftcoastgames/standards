@@ -27,6 +27,7 @@ bad() {
 	echo "  ✗ $*"; FAIL=1;
 }
 ok()  { say "  ✓ $*"; }
+warn() { say "  ~ $*"; }
 
 check_repo() {
 	local d="$1" r
@@ -113,6 +114,88 @@ check_repo() {
 		else
 			bad "map generator drifts from standards/tools: $copy"
 		fi
+	fi
+
+	# ── the 2026-12-18 rulings wave ──
+	# the .vscode policy: settings.json ignored, never tracked
+	grep -q '^\.vscode/settings\.json$' "$d/.gitignore" 2>/dev/null \
+		|| bad ".gitignore lacks the .vscode/settings.json pattern"
+	if git -C "$d" ls-files --error-unmatch .vscode/settings.json >/dev/null 2>&1; then
+		bad ".vscode/settings.json is tracked (machine-local)"
+	else
+		ok ".vscode settings untracked"
+	fi
+
+	# the update watcher
+	if [ -f "$d/.github/dependabot.yml" ] \
+		&& grep -q 'github-actions' "$d/.github/dependabot.yml"; then
+		ok "dependabot watches github-actions"
+	else
+		bad "missing .github/dependabot.yml (github-actions entry)"
+	fi
+
+	# the contributor stub
+	[ -f "$d/CONTRIBUTING.md" ] && ok "CONTRIBUTING stub" \
+		|| bad "missing CONTRIBUTING.md"
+
+	# the README credits section
+	grep -q '^## Credits' "$d/README.md" 2>/dev/null \
+		&& ok "README credits section" \
+		|| bad "README lacks a '## Credits' section"
+
+	# the check verb is declared in the instructions
+	if grep -q '## The check verb' "$d/docs/instructions.md" 2>/dev/null \
+		|| grep -qE 'npm run check|make check|/?tools/check\.sh' "$d/docs/instructions.md" 2>/dev/null; then
+		ok "check verb declared"
+	else
+		bad "docs/instructions.md declares no check verb"
+	fi
+
+	# no machine-generated junk tracked
+	if git -C "$d" ls-files | grep -q '__pycache__'; then
+		bad "tracked __pycache__ files"
+	else
+		ok "no tracked pycache"
+	fi
+
+	# the branch law: local branches are main, bare X.Y.Z, or kebab-case
+	local br bn
+	while IFS= read -r br; do
+		bn="${br#refs/heads/}"
+		case "$bn" in
+			main) ;;
+			[0-9].[0-9].[0-9]) ok "version branch: $bn" ;;
+			*[!a-z0-9.-]*) bad "branch name off the law: $bn" ;;
+			*) ok "branch law: $bn" ;;
+		esac
+	done < <(git -C "$d" for-each-ref --format='%(refname:short)' refs/heads)
+
+	# the remote master leftovers (deleted locally; the push finishes it)
+	for rm_ in origin github; do
+		if git -C "$d" rev-parse -q --verify "$rm_/master" >/dev/null 2>&1; then
+			bad "$rm_/master still exists — delete at the push wave"
+		fi
+	done
+
+	# version tags must be annotated (the law); lightweight ones are
+	# grandfathered (2026-12-18 ruling) — reported, not failed
+	local t
+	for t in $(git -C "$d" tag -l 'v*'); do
+		[ "$(git -C "$d" cat-file -t "$t" 2>/dev/null)" = "tag" ] \
+			|| warn "lightweight version tag (grandfathered): $t"
+	done
+
+	# godot repos: the engine identity + the gitattributes section
+	if [ -f "$d/godot/project.godot" ]; then
+		local gn
+		gn="$(grep -m1 'config/name' "$d/godot/project.godot" | cut -d'"' -f2)"
+		case "$gn" in
+			"$r") ok "godot identity: $gn" ;;
+			*) bad "godot config/name ($gn) does not match the repo name ($r)" ;;
+		esac
+		grep -q '^\*.tscn text' "$d/.gitattributes" 2>/dev/null \
+			&& ok "gitattributes godot section" \
+			|| bad ".gitattributes lacks the godot stack section"
 	fi
 }
 
