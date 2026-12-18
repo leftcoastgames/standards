@@ -41,7 +41,12 @@ status)
 merge)
 	if [ "$branch" != "main" ]; then
 		echo "==> merging PR for $branch (rebase)"
-		gh pr merge "$branch" --repo "leftcoastgames/$repo" --rebase "$@"
+		pr_number="$(gh pr view "$branch" --repo "leftcoastgames/$repo" --json number --jq .number)"
+		# The REST endpoint handles the merge directly (gh's GraphQL
+		# mutation refuses UNSTABLE — failing advisory checks — even
+		# when branch protection allows the merge).
+		gh api -X PUT "repos/leftcoastgames/$repo/pulls/$pr_number/merge" \
+			-f merge_method=rebase --jq '{merged: .merged, sha: .sha}'
 	else
 		echo "ERROR: on main — name the branch whose PR to merge is not supported; run from the branch" >&2
 		exit 1
