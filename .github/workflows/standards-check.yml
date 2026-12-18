@@ -20,8 +20,8 @@ permissions:
 
 jobs:
   conformance:
-    name: required files present
-    runs-on: ubuntu-latest
+    name: conformance
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       - name: Check the law's required files
