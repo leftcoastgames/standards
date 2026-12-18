@@ -45,17 +45,28 @@ EOF
 	echo "    github: PR-only, admin-enforced, linear history"
 
 	# ── gitea: the mirror — owner-whitelisted pushes to main ──
-	code="$(curl -s -o /dev/null -w '%{http_code}' \
+	# Idempotent: PATCH the existing protection, POST only when absent.
+	proto_code="$(curl -s -o /dev/null -w '%{http_code}' \
 		-X POST "$GITEA_API/repos/$GITEA_OWNER/$repo/branch_protections" \
 		-H "Authorization: token $GITEA_TOKEN" \
 		-H "Content-Type: application/json" \
 		-d '{"branch_name":"main","enable_push":true,"enable_push_whitelist":true,"push_whitelist_usernames":["'"$GITEA_OWNER"'"],"whitelist_deploy_keys":false}')"
-	case "$code" in
+	case "$proto_code" in
 		200|201) echo "    gitea: pushes whitelisted to $GITEA_OWNER" ;;
-		*) echo "    gitea: FAILED (http $code)" >&2 ;;
+		*)
+			patch_code="$(curl -s -o /dev/null -w '%{http_code}' \
+				-X PATCH "$GITEA_API/repos/$GITEA_OWNER/$repo/branch_protections/main" \
+				-H "Authorization: token $GITEA_TOKEN" \
+				-H "Content-Type: application/json" \
+				-d '{"enable_push":true,"enable_push_whitelist":true,"push_whitelist_usernames":["'"$GITEA_OWNER"'"],"whitelist_deploy_keys":false}')"
+			case "$patch_code" in
+				200|201) echo "    gitea: protection updated (owner-whitelist)" ;;
+				*) echo "    gitea: FAILED (create $proto_code / patch $patch_code)" >&2 ;;
+			esac
+			;;
 	esac
 done
 
 echo "protected ${#REPOS[@]} repos."
-echo "NOTE: required status checks are intentionally empty until the"
-echo "homelab runner lands — flip the contexts in this script then."
+echo "required checks: check, gitleaks, conformance (on github; set contexts"
+echo "here if job names change)."
