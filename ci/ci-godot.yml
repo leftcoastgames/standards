@@ -15,7 +15,7 @@ env:
 jobs:
   check:
     name: check (comment law, map, headless smoke)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

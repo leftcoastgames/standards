@@ -15,7 +15,7 @@ on:
 jobs:
   check:
     name: check (ruff, mypy, pytest)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       fail-fast: false
       matrix:
