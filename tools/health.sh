@@ -164,6 +164,42 @@ check_repo() {
 		bad "docs/instructions.md declares no check verb"
 	fi
 
+	# the roadmap law + the tracker stub + the flow wiring (2026-12-18)
+	[ -f "$d/docs/ROADMAP.md" ] && ok "ROADMAP present" || bad "missing docs/ROADMAP.md"
+	[ -f "$d/docs/current_plan.md" ] && ok "current_plan stub" \
+		|| bad "missing docs/current_plan.md (the stub)"
+	if [ -f "$d/docs/current_plan.md" ]; then
+		grep -q "leftcoastgames/$r/issues" "$d/docs/current_plan.md" \
+			&& ok "stub points at the tracker" \
+			|| bad "docs/current_plan.md does not point at this repo's tracker"
+	fi
+	if [ -f "$d/docs/ROADMAP.md" ]; then
+		local h sec badline issue open
+		for h in '## Now' '## Next' '## Later'; do
+			grep -q "^$h" "$d/docs/ROADMAP.md" || bad "docs/ROADMAP.md lacks the '$h' section"
+		done
+		badline=""
+		if command -v gh >/dev/null 2>&1; then
+			sec="$(sed -n '/^## Now/,/^## Later/p' "$d/docs/ROADMAP.md" | grep -E '^- \[ \]')"
+			open="$(gh issue list -R "leftcoastgames/$r" --state open --limit 200 \
+				--json number --jq '.[].number' 2>/dev/null || true)"
+			while IFS= read -r line; do
+				[ -n "$line" ] || continue
+				issue="$(printf '%s\n' "$line" | grep -oE '#[0-9]+' | head -1 | tr -d '#')"
+				if [ -z "$issue" ] || ! printf '%s\n' "$open" | grep -qx "$issue"; then
+					badline="$line"; break
+				fi
+			done <<< "$sec"
+			[ -z "$badline" ] && ok "roadmap: unchecked lines cite open issues" \
+				|| bad "roadmap line without an open issue: $badline"
+		else
+			warn "gh unavailable — roadmap issue refs unchecked"
+		fi
+	fi
+	grep -q 'flow-check.yml' "$d/.github/workflows/ci.yml" 2>/dev/null \
+		&& ok "ci wires the flow gate" \
+		|| bad ".github/workflows/ci.yml does not call flow-check.yml"
+
 	# no machine-generated junk tracked
 	if git -C "$d" ls-files | grep -q '__pycache__'; then
 		bad "tracked __pycache__ files"

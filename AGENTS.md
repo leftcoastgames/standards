@@ -28,9 +28,9 @@ The mode gates everything below. When in doubt, re-read the mode.
    the `check` command, repo laws. It governs; everything else is detail.
 2. The issue tracker — the active backlog and what's in flight
    (`gh issue list` / `gh issue view`). Issues sequence the present;
-   the ROADMAP (where one exists — the human-owned file) sequences the
-   horizon. There is no `current_plan.md`: activity lives in issues,
-   not files.
+   `docs/ROADMAP.md` (the standardized Now/Next/Later skeleton)
+   sequences the horizon. There is no plan file: `docs/current_plan.md`
+   is only the retired stub pointing at the tracker.
 3. `docs/PROJECT_MAP.md` — the generated map of every module and function
    with its docstring. Generated; never hand-edit it.
 4. `docs/dev_log.md` — the development log: session rulings, changelogs,
@@ -122,7 +122,7 @@ opened, updated, and closed by the work); **history** →
 Two rulings sharpen the duty (2026-12-18):
 
 - **The bank is written for the bots.** The canonical set
-  (instructions, current_plan, dev_log, decisions, ROADMAP, PROJECT_MAP)
+  (instructions, dev_log, decisions, ROADMAP, PROJECT_MAP)
   exists for the agents working the repo. Any other document is made
   as needed — a run's notes, a brainstorm, a design spike — is
   kebab-case `.md` (see `LAYOUT.md`), and is not part of the bank.
@@ -147,6 +147,12 @@ Two rulings sharpen the duty (2026-12-18):
   pushed, PR'd on github, green on CI, merged (rebase), and the merge
   verb syncs the gitea mirror. No direct push to `main` exists, for
   anyone — branch protection enforces it on both remotes.
+- **The dev flow is a one-way street:** brainstorm docs (unstandardized,
+  kebab-case, made as needed) → `docs/ROADMAP.md` (the standardized map) →
+  feature issues (the atoms) → a feature branch
+  (`standards/tools/pr.sh start <issue>` names and links it) → PR → main.
+  The flow gate enforces the PR leg: a conventional title, a kebab-case
+  branch, and an issue in the body unless the PR carries `no-issue`.
 - Design ambiguities: ask, never assume. The canon docs are the canonical
   vision, updateable by the human at any time.
 - **File edits use the editor tools.** Every create/modify of a text file
@@ -178,9 +184,10 @@ Two rulings sharpen the duty (2026-12-18):
 `AGENTS.md` (this file, symlinked or vendored) · `LICENSE` · `README.md` ·
 `CONTRIBUTING.md` (a stub linking the fleet guide in `standards/templates/`) ·
 `SECURITY.md` (private vulnerability reporting) ·
-`docs/` (instructions, dev_log, decisions, ROADMAP where one exists,
-PROJECT_MAP, archive/ — activity lives in the issue tracker) ·
-`.github/workflows/` (ci, release, secrets-scan, standards-check) ·
+`docs/` (instructions, dev_log, decisions, ROADMAP, the current_plan
+stub, PROJECT_MAP, archive/ — activity lives in the issue tracker) ·
+`.github/workflows/` (ci, release, secrets-scan, standards-check,
+flow) ·
 `.github/pull_request_template.md` + `.github/ISSUE_TEMPLATE/` ·
 `.github/dependabot.yml` (the update watcher) · `.clineignore` · the
 repo's stack directories · `deploy.local.example.json` where a deploy
