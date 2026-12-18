@@ -14,6 +14,8 @@ machine-read by the conformance check: `infra` repos owe the universal
 - `AGENTS.md` + `LAYOUT.md` — the law itself; edits here propagate to every
   repo by symlink. Edit HERE, never in a repo.
 - `README.md` — the tour and the adoption ritual.
+- `docs/ROADMAP.md` — this repo's own map (the deferred fleet work); the
+  tracker holds the atoms: #5, #6, #20–#24, #26–#28.
 
 ## The check verb
 
