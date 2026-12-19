@@ -8,7 +8,7 @@ Issues are the atoms; this file is the map.
 ## Now
 
 - [x] the enforced dev flow: the roadmap law, the flow gate, pr.sh start (#20)
-- [ ] wave 2: migrate the fleet — ROADMAP, issues, the current_plan stub (#21)
+- [x] wave 2: migrate the fleet — ROADMAP, issues, the current_plan stub (#21)
 - [ ] triage the open dependabot PRs (#22)
 
 ## Next
