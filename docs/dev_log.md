@@ -240,3 +240,22 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 
 
 
+
+## 2026-12-19 - the godot-version watcher lands (issue #6)
+
+- Dependabot has no godot ecosystem, so the fleet grew its own:
+  `tools/godot_watch.py` runs as the scheduled job (Mondays 06:45 UTC)
+  in each godot repo's ci.yml - compare the pinned engine version with
+  the latest stable, file a godot-bump issue when a newer one ships.
+  The bump then rides the normal flow (issue -> pr.sh start -> PR ->
+  the full gates on the homelab runners).
+- Design note: the watcher opens ISSUES, never PRs - GITHUB_TOKEN
+  cannot write across repos (repo-scoped), and a GITHUB_TOKEN-opened
+  PR triggers no CI (recursion prevention). Opening issues needs only
+  issues:write - no tokens, no secrets, no recursion problems.
+- Live proof: dispatched ci.yml on all three godot repos -
+  "godot_watch: current - pinned 4.8, latest stable 4.8" from each.
+  The forced-target dry run showed the exact issue text it would file.
+- Two self-caught fixes along the way: gh inside Actions needs GH_TOKEN
+  exported (permissions alone do not authenticate), and health.sh's
+  watcher-copy check double-prefixed standards/tools.
