@@ -231,7 +231,7 @@ check_repo() {
 					if [[ "$item" =~ ^$fam\ stub\(#[0-9]+\)$ ]]; then
 						stubissue="${item##*#}"; stubissue="${stubissue%%)*}"
 						if command -v gh >/dev/null 2>&1; then
-							state="$(gh issue view "$stubissue" -R "leftcoastgames/$r" --json state --jq .state 2>/dev/null || echo unknown)"
+							state="$(gh issue view "$stubissue" -R "leftcoastgames/$r" --json state --jq '.state | ascii_downcase' 2>/dev/null || echo unknown)"
 							[ "$state" = "open" ] || gates_bad="the '$fam' stub cites #$stubissue ($state) — reopen or hand-roll"
 						fi
 					else
