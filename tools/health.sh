@@ -303,7 +303,7 @@ GATES
 }
 
 say "# health: the projects tree"
-for lane in active inactive speculative; do
+for lane in active inactive speculative experimental; do
 	for d in "$PROJECTS/$lane"/*/; do
 		[ -d "$d" ] || continue
 		check_repo "${d%/}"
