@@ -135,10 +135,10 @@ check_repo() {
 		streamslop-digging-game|witchgame|chess-the-rts) watch_copy="tools/godot_watch.py" ;;
 	esac
 	if [ -n "$watch_copy" ]; then
-		if cmp -s "$d/$watch_copy" "$PROJECTS/standards/tools/$watch_copy"; then
+		if cmp -s "$d/$watch_copy" "$PROJECTS/standards/$watch_copy"; then
 			ok "godot watcher matches the canonical"
 		else
-			bad "godot watcher drifts from standards/tools: $watch_copy"
+			bad "godot watcher drifts from standards: $watch_copy"
 		fi
 	fi
 
