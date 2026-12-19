@@ -200,9 +200,17 @@ check_repo() {
 		&& ok "ci wires the flow gate" \
 		|| bad ".github/workflows/ci.yml does not call flow-check.yml"
 
-	# the universal map + the gate manifest (2026-12-19)
-	[ -f "$d/docs/PROJECT_MAP.md" ] && ok "PROJECT_MAP present" \
-		|| bad "missing docs/PROJECT_MAP.md"
+	# the universal map + the gate manifest (2026-12-19): the map is
+	# required unless the manifest stubs it (tracked debt)
+	gates_line="$(grep -m1 -E '^\**gates:' "$d/docs/instructions.md" 2>/dev/null | tr -d '*' | sed -E 's/^gates:[[:space:]]*//')"
+	map_stub=0
+	case "$gates_line" in *"map stub"*) map_stub=1 ;; esac
+	if [ "$map_stub" -eq 0 ]; then
+		[ -f "$d/docs/PROJECT_MAP.md" ] && ok "PROJECT_MAP present" \
+			|| bad "missing docs/PROJECT_MAP.md"
+	else
+		ok "PROJECT_MAP stubbed (map stub in the manifest)"
+	fi
 	gates_line="$(grep -m1 -E '^\**gates:' "$d/docs/instructions.md" 2>/dev/null | tr -d '*' | sed -E 's/^gates:[[:space:]]*//')"
 	if [ -z "$gates_line" ]; then
 		bad "missing the gates: manifest in docs/instructions.md"

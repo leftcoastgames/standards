@@ -26,30 +26,16 @@ jobs:
         run: |
           set -euo pipefail
           missing=0
-          universal="AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig CONTRIBUTING.md SECURITY.md .clineignore .github/dependabot.yml .github/pull_request_template.md docs/instructions.md docs/dev_log.md docs/decisions.md docs/ROADMAP.md docs/current_plan.md docs/PROJECT_MAP.md"
+          universal="AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig CONTRIBUTING.md SECURITY.md .clineignore .github/dependabot.yml .github/pull_request_template.md docs/instructions.md docs/dev_log.md docs/decisions.md docs/ROADMAP.md docs/current_plan.md"
           class="$(grep -m1 -E '^class:' docs/instructions.md 2>/dev/null | awk '{print $2}' || true)"
           mode="$(grep -m1 -E '\**mode:' docs/instructions.md 2>/dev/null | tr -d '*' | awk '{print $2}' || true)"
           required="$universal"
           case "$class" in
             game) required="$required LICENSE.ASSETS" ;;
           esac
-          for f in $required; do
-            # AGENTS.md/.clinerules are symlinks into ~/projects/standards/ —
-            # on a fresh clone they are INTENTIONALLY dangling links, so a
-            # link counts as present even when its target is absent.
-            if [ ! -e "$f" ] && [ ! -L "$f" ]; then
-              echo "MISSING: $f"
-              missing=1
-            fi
-          done
-          # the README license section — the one README-law clause that is
-          # mechanically checkable (LAYOUT.md's README law)
-          if ! grep -q '^## License' README.md; then
-            echo "MISSING: README '## License' section"
-            missing=1
-          fi
           # the gate manifest (AGENTS.md §3 — five families, on|stub(#N))
           gates_line="$(grep -m1 -E '^\**gates:' docs/instructions.md 2>/dev/null | tr -d '*' | sed -E 's/^gates:[[:space:]]*//')"
+          map_is_stub=0
           if [ -z "$gates_line" ]; then
             echo "MISSING: the gates: manifest in docs/instructions.md"
             missing=1
@@ -70,7 +56,7 @@ jobs:
               if [ "$item" = "$fam on" ]; then
                 :
               elif [[ "$item" =~ ^$fam\ stub\(#[0-9]+\)$ ]]; then
-                :  # a stub with a valid hand-roll citation
+                case "$fam" in map) map_is_stub=1 ;; esac
               else
                 echo "MISSING/BAD: gates item '$item' — the state is 'on' or 'stub(#N)'"
                 missing=1
@@ -85,6 +71,25 @@ jobs:
                   ;;
               esac
             done
+          fi
+          # the map is universal — unless the manifest stubs it (tracked debt)
+          case "$families_seen" in
+            *map*) [ "$map_is_stub" -eq 1 ] || required="$required docs/PROJECT_MAP.md" ;;
+          esac
+          for f in $required; do
+            # AGENTS.md/.clinerules are symlinks into ~/projects/standards/ —
+            # on a fresh clone they are INTENTIONALLY dangling links, so a
+            # link counts as present even when its target is absent.
+            if [ ! -e "$f" ] && [ ! -L "$f" ]; then
+              echo "MISSING: $f"
+              missing=1
+            fi
+          done
+          # the README license section — the one README-law clause that is
+          # mechanically checkable (LAYOUT.md's README law)
+          if ! grep -q '^## License' README.md; then
+            echo "MISSING: README '## License' section"
+            missing=1
           fi
           if [ "$missing" -ne 0 ]; then
             echo "::error::repo does not conform to LAYOUT.md — see leftcoastgames/standards"

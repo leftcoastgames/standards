@@ -89,3 +89,5 @@ it. The per-stack meanings:
 
 `docs/PROJECT_MAP.md` is universal — every repo carries a generated
 map (the code mappers for code, `docs_map.py` for everything else).
+A repo whose manifest stubs `map` owes the map when the hand-roll
+lands; until then the stub excuses it.
