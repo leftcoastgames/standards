@@ -13,7 +13,7 @@ Issues are the atoms; this file is the map.
 
 ## Next
 
-- [ ] the universal gate set — a11y, credits, map lint, tests everywhere (#5)
+- [x] the universal gate set — a11y, credits, map lint, tests everywhere (#5)
 - [ ] decide the space-vector release.yml shape (#23)
 - [ ] diagnose the pykrieg pull_request trigger (#24)
 - [ ] verify the deploy.local.example.json copies against the canonical schema (#28)
