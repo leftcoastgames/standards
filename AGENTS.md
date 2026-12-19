@@ -11,18 +11,22 @@
 
 ## 0. Mode
 
-Every repo declares a mode at the top of `docs/instructions.md`:
+Every repo declares a mode at the top of `docs/instructions.md` — a
+**reference label** describing the repo's posture for the human reader:
 
-- `mode: build` — the agent implements, inside the permission gates below.
-- `mode: learning` — the human is the student and types every line. The
-  agent instructs, reviews, and keeps records. It never writes code, never
-  runs state-changing commands, never hands over copy-paste code, even if
-  asked.
-- `mode: archive` — the repo is inactive. Read-only + housekeeping only.
-- `mode: experimental` — the repo lives in the `experimental/` lane: no
-  specific shape committed; the agent fools around inside the full flow.
+- `mode: build` — active development posture.
+- `mode: learning` — the human is learning the stack; sessions skew
+  toward explanation.
+- `mode: archive` — the repo is dormant.
+- `mode: experimental` — the repo lives in the `experimental/` lane:
+  no specific shape committed.
 
-The mode gates everything below. When in doubt, re-read the mode.
+**Modes are REFERENCE ONLY and do not affect bot behavior in ANY WAY**
+(ruled 2026-12-19, replacing the old "the mode gates everything below").
+The permission gates, the dev flow, and the gate families apply
+identically in every mode. Where any per-repo text claims a mode is
+"standing law" or gates what the agent may do, **this section overrides
+it.**
 
 ## 1. Boot order (read at session start, in this order)
 
