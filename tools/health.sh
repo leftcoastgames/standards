@@ -129,6 +129,19 @@ check_repo() {
 		fi
 	fi
 
+	# the godot-version watcher copy matches the canonical (#6)
+	local watch_copy=""
+	case "$r" in
+		streamslop-digging-game|witchgame|chess-the-rts) watch_copy="tools/godot_watch.py" ;;
+	esac
+	if [ -n "$watch_copy" ]; then
+		if cmp -s "$d/$watch_copy" "$PROJECTS/standards/tools/$watch_copy"; then
+			ok "godot watcher matches the canonical"
+		else
+			bad "godot watcher drifts from standards/tools: $watch_copy"
+		fi
+	fi
+
 	# ── the 2026-12-18 rulings wave ──
 	# the .vscode policy: settings.json ignored, never tracked
 	grep -q '^\.vscode/settings\.json$' "$d/.gitignore" 2>/dev/null \
