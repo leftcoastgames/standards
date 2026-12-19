@@ -194,4 +194,23 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 - chess's check ran 21m39s on the runners — the fleet's longest gate,
   working as designed.
 
+## 2026-12-19 — the universal gates wave opens
+
+- Ruling absorbed (see `decisions.md`): NO exemptions — every repo
+  runs all five families, `on` or `stub(#N)`; a stub cites its open
+  hand-roll issue and health.sh fails the citation once it closes.
+  §2 gains the shell skin; `docs/PROJECT_MAP.md` goes universal.
+- Five shared auditors ship in `tools/`: `markdown_lint.py` (naming,
+  links, a11y, structure), `docs_map.py` (the non-code map),
+  `asset_attribution_check.py` (the generic credits gate),
+  `godot_a11y_audit.py` (the tscn Control audit — dogfooded clean on
+  streamslop's 5 and witchgame's 10 scenes), `shell_lint.py`
+  (header + bash -n — dogfooded: deploy-lib.sh's sourced-library
+  shape is now legal).
+- standards declares its own manifest (`tests stub(#31)` — the harness
+  hand-roll) and generates its PROJECT_MAP. The wave: docs ×4 first,
+  then the build-mode repos, smallest to largest. #5 closes when every
+  manifest is complete and clean.
+
+
 

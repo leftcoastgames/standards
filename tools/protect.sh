@@ -29,11 +29,12 @@ done
 for repo in "${REPOS[@]}"; do
 	echo "==> protecting $repo"
 
-	# per-repo required contexts: repos with a check job need it; the
-	# standards + docs-only repos produce only the reusable three.
+	# required contexts: every repo now carries a check job (the docs
+	# gate for the docs-only four, the stack gate elsewhere) plus the
+	# three reusable workflows.
 	case $repo in
 		standards|crossroads|kotoralike|pixelgame|vector-swarm)
-			ctx='"secrets / gitleaks", "standards / conformance", "flow / gate"' ;;
+			ctx='"check", "secrets / gitleaks", "standards / conformance", "flow / gate"' ;;
 		*)
 			ctx='"check", "secrets / gitleaks", "standards / conformance", "flow / gate"' ;;
 	esac
