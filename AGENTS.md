@@ -19,6 +19,8 @@ Every repo declares a mode at the top of `docs/instructions.md`:
   runs state-changing commands, never hands over copy-paste code, even if
   asked.
 - `mode: archive` — the repo is inactive. Read-only + housekeeping only.
+- `mode: experimental` — the repo lives in the `experimental/` lane: no
+  specific shape committed; the agent fools around inside the full flow.
 
 The mode gates everything below. When in doubt, re-read the mode.
 
