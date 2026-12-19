@@ -169,3 +169,29 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   were already tracked). #25 closed on arrival — the work was already
   done in the D-list wave.
 
+## 2026-12-19 — wave 2 complete: the fleet migrated
+
+- All 15 repos carry the skeleton: `docs/ROADMAP.md` (Now/Next/Later)
+  and the retired `docs/current_plan.md` stub pointing at the tracker.
+  The long plans found homes: blackjacko's ladder is authoritative
+  again inside its ROADMAP; streamslop's ladder gained the skeleton;
+  witchgame's labs became issues #6/#7/#8; cd50's V2-port plan retired
+  verbatim to `docs/archive/` (mode: archive, no work issues); kon-kon
+  filed its curriculum threads (#11–#14) under the retention law
+  (the old plan verbatim in `docs/archive/`); chess's session log lives
+  in the dev_log (0.18–0.27) with the open threads as #6/#7; sand-game's
+  AI-summarized plan became the brainstorm doc
+  `docs/graviton-vector-directions.md` + issue #9; media-agent's
+  170-line checklist distilled into 12 issues (#6–#17) across
+  Now/Next/Later; space-vector's release decision is issue #7.
+- Every ci.yml wired to the flow gate; `protect.sh` flipped
+  `flow / gate` to required on all 15 repos (the context name verified
+  from kon-kon's PR #15 before the flip). First-day gate stats: the
+  flow job runs in ~4s, catches lawless titles/branches/issue-less PRs.
+- pykrieg rode `0.4.0` per its version law (no PR; the push trigger
+  ran its gates). kon-kon's ci wiring was a directed override of its
+  bank-only file rule (§2) — recorded in that repo's dev_log.
+- chess's check ran 21m39s on the runners — the fleet's longest gate,
+  working as designed.
+
+
