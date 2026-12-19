@@ -19,7 +19,6 @@ permissions:
 
 jobs:
   check:
-    name: check (the law repo's own gate)
     runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
