@@ -22,10 +22,17 @@ DOC_SUFFIXES = {".md", ".txt"}
 KEBAB = re.compile(r"[^A-Za-z0-9]+")
 
 # The canonical memory set never renames — LAYOUT.md fixes these names,
-# underscores included (dev_log.md stays dev_log.md).
+# underscores included (dev_log.md stays dev_log.md). The set mirrors
+# markdown_lint.py's (the law files, the entry points, the template
+# mirrors — AGENTS.md and LAYOUT.md included).
 CANONICAL = {
     "instructions.md", "current_plan.md", "dev_log.md", "decisions.md",
     "ROADMAP.md", "PROJECT_MAP.md", "README.md", "LICENSE.md",
+    "agents.md", "layout.md", "security.md", "contributing.md",
+    "code_of_conduct.md", "usage.md", "project-status.md",
+    "pull_request_template.md", "attribution-template.md",
+    "current_plan-stub.md", "dev_log-stub.md", "decisions-stub.md",
+    "instructions-archive.md",
 }
 
 

@@ -6,6 +6,8 @@ The docs repos' tests and a11y in one pass:
   - link integrity: relative links and [[wikilinks]] must resolve
   - a11y: every image carries non-empty alt text
   - structure: headings never skip a level (h1 -> h3 is a violation)
+Usage: markdown_lint.py [--skip DIR]...
+  --skip DIR   exclude a directory prefix (vendored trees, generated docs)
 Exit 1 on any violation. Exit 0 on a clean tree.
 """
 import re
@@ -40,9 +42,20 @@ def tracked_md():
 
 
 def main():
-    docs = tracked_md()
+    argv = sys.argv[1:]
+    skips = []
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--skip":
+            skips.append(argv[i + 1].rstrip("/"))
+            i += 2
+        else:
+            i += 1
+    all_docs = tracked_md()
+    docs = [doc for doc in all_docs
+            if not any(doc.startswith(skip + "/") for skip in skips)]
     stems = {}
-    for doc in docs:
+    for doc in all_docs:
         p = Path(doc)
         stems.setdefault(p.stem.lower(), doc)
         stems.setdefault(p.name.lower(), doc)
@@ -52,6 +65,8 @@ def main():
         p = Path(doc)
         if p.name.lower() not in CANONICAL and not KEBAB.match(p.name):
             violations.append(f"{doc}: filename off the kebab law")
+        if p.is_symlink():
+            continue  # law symlinks resolve locally and dangle on CI — never lint their content
         try:
             text = p.read_text(encoding="utf-8", errors="replace")
         except OSError:
