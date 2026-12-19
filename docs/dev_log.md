@@ -212,5 +212,31 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   then the build-mode repos, smallest to largest. #5 closes when every
   manifest is complete and clean.
 
+## 2026-12-19 — the universal gates land (issue #5)
+
+- The `gates:` manifest is fleet-complete: all 15 repos declare the
+  five families, each `on` or `stub(#N)`. No exemptions — the
+  learning and archive repos carry honest stubs with tracked
+  hand-rolls (kon-kon #16/#17, sand-game #13/#14, cd50 #6/#7/#8/#9,
+  pykrieg #3, space-vector #11/#12/#13/#15, chess #9, witchgame #10,
+  streamslop #8, media-agent #19, standards #31).
+- Real gates gained this wave: space-vector's check carries the
+  audit + the simtrace baseline (the devkit harnesses stub at #15 —
+  playwright + build-order); streamslop grew its first headless
+  smoke (`godot/smoke.gd`, SMOKE OK in CI); the docs-only four run
+  the markdown gate (crossroads' 103 spaced filenames renamed via
+  `kebab_docs.py`); media-agent's brand ledger documents 104 assets;
+  witchgame's ledger covers the witch sheets + placeholders; chess
+  and sand-game run the attribution check (sand-game's Roboto font
+  documented Apache-2.0); kon-kon's credits stub exists because the
+  gate WORKS — it found four unattributed placeholder assets (#17,
+  the owner's facts).
+- Determinism lessons (fixed in the auditors): docs_map and
+  markdown_lint never resolve the law symlinks (they dangle on fresh
+  clones); docs_map never lists itself; kebab_docs' canonical set
+  mirrors markdown_lint's. The map requirement respects `map stub`.
+- health.sh: CLEAN with the manifest checks live.
+
+
 
 
