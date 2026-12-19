@@ -5,12 +5,10 @@ name: Standards
 #     uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main
 #
 # Repo class: `docs/instructions.md` may declare a bare `class:` line —
-#   game              ⇒ + LICENSE.ASSETS, + docs/PROJECT_MAP.md unless archived
-#   library           ⇒ + docs/PROJECT_MAP.md unless archived
-#   docs-only | infra ⇒ the universal set only
-#   (no class line)   ⇒ the universal set only (grandfathered repos)
-# A generated map only stays current while a repo is being built — archived
-# repos owe the set without the map.
+#   game              ⇒ + LICENSE.ASSETS
+#   library | docs-only | infra | (no class) ⇒ the universal set
+# Every repo also declares `gates:` — the five families (AGENTS.md §3),
+# each `on` or `stub(#N)`; and carries a generated docs/PROJECT_MAP.md.
 
 on:
   workflow_call:
@@ -28,15 +26,12 @@ jobs:
         run: |
           set -euo pipefail
           missing=0
-          universal="AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig CONTRIBUTING.md SECURITY.md .clineignore .github/dependabot.yml .github/pull_request_template.md docs/instructions.md docs/dev_log.md docs/decisions.md docs/ROADMAP.md docs/current_plan.md"
+          universal="AGENTS.md .clinerules README.md LICENSE .gitignore .gitattributes .editorconfig CONTRIBUTING.md SECURITY.md .clineignore .github/dependabot.yml .github/pull_request_template.md docs/instructions.md docs/dev_log.md docs/decisions.md docs/ROADMAP.md docs/current_plan.md docs/PROJECT_MAP.md"
           class="$(grep -m1 -E '^class:' docs/instructions.md 2>/dev/null | awk '{print $2}' || true)"
           mode="$(grep -m1 -E '\**mode:' docs/instructions.md 2>/dev/null | tr -d '*' | awk '{print $2}' || true)"
           required="$universal"
           case "$class" in
             game) required="$required LICENSE.ASSETS" ;;
-          esac
-          case "$class" in
-            game|library) [ "$mode" = "archive" ] || required="$required docs/PROJECT_MAP.md" ;;
           esac
           for f in $required; do
             # AGENTS.md/.clinerules are symlinks into ~/projects/standards/ —
@@ -53,8 +48,46 @@ jobs:
             echo "MISSING: README '## License' section"
             missing=1
           fi
+          # the gate manifest (AGENTS.md §3 — five families, on|stub(#N))
+          gates_line="$(grep -m1 -E '^\**gates:' docs/instructions.md 2>/dev/null | tr -d '*' | sed -E 's/^gates:[[:space:]]*//')"
+          if [ -z "$gates_line" ]; then
+            echo "MISSING: the gates: manifest in docs/instructions.md"
+            missing=1
+          else
+            families_seen=" "
+            while IFS= read -r item; do
+              item="$(printf '%s' "$item" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+              [ -n "$item" ] || continue
+              fam="${item%% *}"
+              case "$fam" in
+                tests|map|comments|a11y|credits) families_seen="$families_seen$fam " ;;
+                *)
+                  echo "MISSING/BAD: gates item '$item' — unknown family"
+                  missing=1
+                  continue
+                  ;;
+              esac
+              if [ "$item" = "$fam on" ]; then
+                :
+              elif [[ "$item" =~ ^$fam\ stub\(#[0-9]+\)$ ]]; then
+                :  # a stub with a valid hand-roll citation
+              else
+                echo "MISSING/BAD: gates item '$item' — the state is 'on' or 'stub(#N)'"
+                missing=1
+              fi
+            done <<< "$(printf '%s' "$gates_line" | tr ',' '\n')"
+            for fam in tests map comments a11y credits; do
+              case "$families_seen" in
+                *" $fam "*) ;;
+                *)
+                  echo "MISSING: gates family '$fam' undeclared"
+                  missing=1
+                  ;;
+              esac
+            done
+          fi
           if [ "$missing" -ne 0 ]; then
             echo "::error::repo does not conform to LAYOUT.md — see leftcoastgames/standards"
             exit 1
           fi
-          echo "standards conformance: OK (class: ${class:-unset})"
+          echo "standards conformance: OK (class: ${class:-unset}, gates: $gates_line)"
