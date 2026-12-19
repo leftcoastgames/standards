@@ -52,6 +52,7 @@ gate fails on violation.
 | TypeScript / JavaScript | `/** name · Produces: … · Consumes: … */` (exactly 3 content lines) | one `/** … */` one-liner directly above; no multi-line docstrings; `constructor` exempt | one-liners only |
 | Rust | 3-line `//!` block (produces / consumes) | one `///` one-liner above every `pub` item (attributes may sit between) | `//` one-liners, one line max; license blocks exempt |
 | Python | 3-line module docstring (name / produces / consumes) | one-line docstring per function/class; full type annotations | comments sparingly; `ruff` + `mypy` are the auditors |
+| Shell (tools/, deploy scripts) | `# <script name> — <purpose>` within the first four lines (a sourced library carries the header without a shebang) | one `#` one-liner above functions | one-liners; `shell_lint.py` is the auditor |
 
 ## 3. The gate
 
@@ -67,10 +68,16 @@ gate fails on violation.
   blocks all other work until fixed.
 - Long deliberate runs (20M-hand sims, full regression batteries) are
   separate deliberate acts, never part of `check`.
-- Deferred (ruled 2026-12-18; lands in a future wave, not piecemeal):
-  every repo — every stack — gains a11y linting, credit/license checks,
-  the build map, code-comment linting, and tests, not just the stacks
-  that carry them today.
+- **The universal gates (ruled 2026-12-19 — no exemptions):** every
+  repo runs all five families — tests, map, comments, a11y, credits —
+  declared in `docs/instructions.md`'s `gates:` manifest, each family
+  `on` or `stub(#N)`. A stub runs trivially, announces itself in the
+  check output, and **must cite its open hand-roll issue**; there is
+  no `off`. The per-stack meanings live in `LAYOUT.md`'s gate table;
+  the shared auditors live in `standards/tools/` (`markdown_lint`,
+  `docs_map`, `asset_attribution_check`, `godot_a11y_audit`,
+  `shell_lint`). standards-check and health.sh fail an incomplete
+  manifest or a stub whose issue is closed.
 
 ## 4. The deploy ritual
 
