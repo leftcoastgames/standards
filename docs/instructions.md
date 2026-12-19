@@ -4,6 +4,8 @@
 
 class: infra
 
+gates: tests stub(#31), map on, comments on, a11y on, credits on
+
 The universal law lives in `AGENTS.md` — this repo owns the source. This
 file adds the standards repo's specifics. (The `class:` line above is
 machine-read by the conformance check: `infra` repos owe the universal
@@ -19,13 +21,18 @@ machine-read by the conformance check: `infra` repos owe the universal
 
 ## The check verb
 
-Law repo: no build, no tests. The gate is the leak scan plus the
-conformance loop:
+The law repo's gate is the leak scan plus the conformance loop:
 
     gitleaks detect --no-banner --redact
 
-The conformance check (`.github/workflows/standards-check.yml`) also runs
-in CI against this repo's own tree — the law must pass its own court first.
+plus the fleet tooling run on itself: `python3 tools/markdown_lint.py`
+(the docs gate doubles as this repo's a11y lint), `python3
+tools/docs_map.py --check` (the map), `python3 tools/shell_lint.py`
+(the shell skin), and `python3 tools/asset_attribution_check.py`
+(credits — vacuous here). The conformance check
+(`.github/workflows/standards-check.yml`) also runs in CI against this
+repo's own tree — the law must pass its own court first. `tests` is a
+stub (#31): the harness is hand-rolled later.
 
 ## Repo-specific laws
 

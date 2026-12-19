@@ -200,6 +200,52 @@ check_repo() {
 		&& ok "ci wires the flow gate" \
 		|| bad ".github/workflows/ci.yml does not call flow-check.yml"
 
+	# the universal map + the gate manifest (2026-12-19)
+	[ -f "$d/docs/PROJECT_MAP.md" ] && ok "PROJECT_MAP present" \
+		|| bad "missing docs/PROJECT_MAP.md"
+	gates_line="$(grep -m1 -E '^\**gates:' "$d/docs/instructions.md" 2>/dev/null | tr -d '*' | sed -E 's/^gates:[[:space:]]*//')"
+	if [ -z "$gates_line" ]; then
+		bad "missing the gates: manifest in docs/instructions.md"
+	else
+		gates_bad=""
+		families=" "
+		while IFS= read -r item; do
+			item="$(printf '%s' "$item" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+			[ -n "$item" ] || continue
+			fam="${item%% *}"
+			case "$fam" in
+				tests|map|comments|a11y|credits) families="$families$fam " ;;
+				*) gates_bad="'$item' is not a gate family" ;;
+			esac
+			case "$item" in
+				"$fam on") ;;
+				*)
+					if [[ "$item" =~ ^$fam\ stub\(#[0-9]+\)$ ]]; then
+						stubissue="${item##*#}"; stubissue="${stubissue%%)*}"
+						if command -v gh >/dev/null 2>&1; then
+							state="$(gh issue view "$stubissue" -R "leftcoastgames/$r" --json state --jq .state 2>/dev/null || echo unknown)"
+							[ "$state" = "open" ] || gates_bad="the '$fam' stub cites #$stubissue ($state) — reopen or hand-roll"
+						fi
+					else
+						[ -n "$gates_bad" ] || gates_bad="'$item' — the state is on or stub(#N)"
+					fi ;;
+			esac
+		done <<GATES
+$(printf '%s\n' "$gates_line" | tr ',' '\n')
+GATES
+		for fam in tests map comments a11y credits; do
+			case "$families" in
+				*" $fam "*) ;;
+				*) gates_bad="family '$fam' undeclared" ;;
+			esac
+		done
+		if [ -z "$gates_bad" ]; then
+			ok "gate manifest complete ($gates_line)"
+		else
+			bad "gate manifest: $gates_bad"
+		fi
+	fi
+
 	# no machine-generated junk tracked
 	if git -C "$d" ls-files | grep -q '__pycache__'; then
 		bad "tracked __pycache__ files"

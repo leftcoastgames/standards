@@ -71,3 +71,21 @@ CC-BY-SA-4.0 license · no CI beyond secrets-scan + standards-check
 - Branches & tags (full law: `AGENTS.md` §9): `main` is the trunk; version
   branches are bare `X.Y.Z`; experimental branches are kebab-case; tags are
   `vX.Y.Z` and must match the manifest version.
+
+## The gate manifest
+
+`docs/instructions.md` declares one `gates:` line — the five families,
+each `on` or `stub(#N)` (a stub cites its open hand-roll issue; there
+is no `off` — ruled 2026-12-19). standards-check and health.sh enforce
+it. The per-stack meanings:
+
+| Family | TS web | Godot | Rust | Python | Docs-only | Infra |
+|:---|:---|:---|:---|:---|:---|:---|
+| tests | vitest (+playwright where e2e) | headless regression | cargo test | pytest | `markdown_lint.py` | compose config + `bash -n` + smoke |
+| map | `projectmap.ts` | `build_project_map.py` | `projectmap_rs.py` | `projectmap_py.py` | `docs_map.py` | `docs_map.py` |
+| comments | the docstring audit | the `##` audit | the `///` audit | ruff + mypy | n/a (prose) | `shell_lint.py` |
+| a11y | kit-law lint + axe | `godot_a11y_audit.py` | stub until a surface exists | stub (library) | the markdown a11y rules | stub |
+| credits | the credits auditor | `asset_attribution_check.py` | `asset_attribution_check.py` | license metadata | the attribution file | asset check (brand/) |
+
+`docs/PROJECT_MAP.md` is universal — every repo carries a generated
+map (the code mappers for code, `docs_map.py` for everything else).
