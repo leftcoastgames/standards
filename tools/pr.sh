@@ -91,7 +91,9 @@ merge)
 	git checkout main
 	git pull --ff-only github main
 	git push origin main
+	git branch --set-upstream-to=origin/main main 2>/dev/null || true
 	git push origin --delete "$branch" 2>/dev/null || true
+	git branch -D "$branch" 2>/dev/null || true
 	echo "==> merged: github main + gitea main synced; branch deleted everywhere"
 	;;
 *)
