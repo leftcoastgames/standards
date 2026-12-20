@@ -85,6 +85,35 @@ check_repo() {
 		|| bad ".gitignore lacks the *.log pattern"
 	ok "gitignore secret block"
 
+	# the deploy.example schema check (#28): a repo carrying an example must
+	# be valid JSON, placeholder-only (no real values), and its keys must be
+	# a subset of the canonical schema's <repo-name> union
+	if [ -f "$d/deploy.local.example.json" ]; then
+		ex_out="$(REPO="$repo" CANON="$PROJECTS/standards/deploy/deploy.local.example.json" python3 - "$d/deploy.local.example.json" << 'PYEOF' 2>&1
+import json, os, sys
+try:
+    ex = json.load(open(sys.argv[1]))
+    canon = json.load(open(os.environ["CANON"]))["<repo-name>"]
+except Exception as e:
+    print(f"unparseable example json: {e}"); sys.exit(1)
+bad = []
+for k, v in ex.items():
+    if k == "_comment": continue
+    if k not in canon: bad.append(f"'{k}' is not in the canonical schema")
+    s = str(v)
+    real = ("192.168." in s or "dunaway.io" in s or "://192" in s
+            or ("token" in k.lower() and "your-" not in s and "optional" not in s)
+            or len(s) > 90)
+    if real and k in ("butlerApiKey", "cfApiToken", "cfZoneId", "target", "host", "verifyUrl"):
+        bad.append(f"'{k}' looks like a real value, not a placeholder")
+print("; ".join(bad) if bad else "")
+sys.exit(1 if bad else 0)
+PYEOF
+)"
+		[ -z "$ex_out" ] && ok "deploy.local.example.json: schema-valid + placeholders only" \
+			|| bad "deploy.local.example.json: $ex_out"
+	fi
+
 	# the generated-artifact ignores + the community files + the issue court
 	[ -f "$d/.clineignore" ] && ok ".clineignore present" || bad "missing .clineignore"
 	[ -f "$d/SECURITY.md" ] && ok "SECURITY.md present" || bad "missing SECURITY.md"
