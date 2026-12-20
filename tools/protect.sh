@@ -3,24 +3,21 @@
 # the only door into main).
 #
 #   github (the court): require a PR, enforce for admins, no force pushes.
-#     Required status checks stay OFF until the homelab runner exists —
-#     (the real check contexts are SET — see the homelab-CI issue for
-#      the flip story; empty them temporarily if the runners are down).
-#   gitea (the mirror): pushes to main whitelisted to the owner only
-#     (the merge verb's ssh identity).
+#     Required status checks: the real contexts are SET (check where a
+#     check job exists, secrets/gitleaks, standards/conformance, flow/gate;
+#     empty them temporarily if the runners are down).
+#   gitea (the private pull mirror): nothing to protect — mirrors are
+#     read-only locally and only mirror-sync writes them (see #26).
 #
-# The gitea token is read from shared/gitea-token (chmod 600) — it is
-# never printed. The github side uses the logged-in gh (gh auth login).
+# The github side uses the logged-in gh (gh auth login). The gitea token
+# is not needed here anymore; pr.sh reads it for the mirror-sync poke.
 set -euo pipefail
 
 PROJECTS="${PROJECTS:-$(cd "$(dirname "$0")/../.." && pwd)}"
-GITEA_API="${GITEA_API:-http://gitea-host:3000/api/v1}"
-GITEA_TOKEN="$(cat "${GITEA_TOKEN_FILE:-$PROJECTS/shared/gitea-token}")"
-GITEA_OWNER="${GITEA_OWNER:-owner}"
 GH_OWNER="${GH_OWNER:-leftcoastgames}"
 
 REPOS=(standards)
-for lane in active inactive speculative; do
+for lane in active inactive experimental speculative; do
 	for d in "$PROJECTS/$lane"/*/; do
 		[ -d "${d%/}/.git" ] && REPOS+=("$(basename "${d%/}")")
 	done
@@ -54,27 +51,11 @@ for repo in "${REPOS[@]}"; do
 EOF
 	echo "    github: PR-only, admin-enforced, linear history"
 
-	# ── gitea: the mirror — owner-whitelisted pushes to main ──
-	# Idempotent: PATCH the existing protection, POST only when absent.
-	proto_code="$(curl -s -o /dev/null -w '%{http_code}' \
-		-X POST "$GITEA_API/repos/$GITEA_OWNER/$repo/branch_protections" \
-		-H "Authorization: token $GITEA_TOKEN" \
-		-H "Content-Type: application/json" \
-		-d '{"branch_name":"main","enable_push":true,"enable_push_whitelist":true,"push_whitelist_usernames":["'"$GITEA_OWNER"'"],"whitelist_deploy_keys":false}')"
-	case "$proto_code" in
-		200|201) echo "    gitea: pushes whitelisted to $GITEA_OWNER" ;;
-		*)
-			patch_code="$(curl -s -o /dev/null -w '%{http_code}' \
-				-X PATCH "$GITEA_API/repos/$GITEA_OWNER/$repo/branch_protections/main" \
-				-H "Authorization: token $GITEA_TOKEN" \
-				-H "Content-Type: application/json" \
-				-d '{"enable_push":true,"enable_push_whitelist":true,"push_whitelist_usernames":["'"$GITEA_OWNER"'"],"whitelist_deploy_keys":false}')"
-			case "$patch_code" in
-				200|201) echo "    gitea: protection updated (owner-whitelist)" ;;
-				*) echo "    gitea: FAILED (create $proto_code / patch $patch_code)" >&2 ;;
-			esac
-			;;
-	esac
+	# ── gitea: nothing to protect ──
+	# Since the mirror wave (#26) the gitea repos are PULL mirrors: they are
+	# read-only locally, only mirror-sync writes them, and that write is a
+	# system action that bypasses branch protection anyway. The verb pokes
+	# mirror-sync for immediacy; the 10m pull catches up regardless.
 done
 
 echo "protected ${#REPOS[@]} repos."
