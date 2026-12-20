@@ -1,20 +1,17 @@
 {
-  "_comment": "SCHEMA ONLY — no real values here, ever. Real values live in ~/projects/shared/deploy.local.json (chmod 600, never committed) or a repo-local git-ignored deploy.local.json. deploy-lib.sh resolves repo-local first, shared second (keyed by repo name).",
+  "_comment": "SCHEMA ONLY — no real values here, ever. Real values live in ~/projects/shared/deploy.local.json (chmod 600, never committed) or a repo-local git-ignored deploy.local.json. The SHARED file is keyed by repo name: {\"<repo>\": {keys...}}. deploy-lib's config_get/config_get_opt resolve repo-local first, shared second, always reading .[$repo][$key]. A repo-local example documents only the keys that repo's deploy.sh actually reads — flat shapes are fine there. Secrets (butlerApiKey, cfApiToken, cfZoneId) belong in the SHARED file only.",
   "<repo-name>": {
-    "target": "your-ssh-alias:/path/on/server/",
-    "verifyUrl": "https://your-site.example/"
-  },
-  "_web-static": {
+    "target": "your-ssh-alias:/path/on/server/ — the rsync target",
+    "verifyUrl": "https://your-site.example/",
     "host": "your-ssh-alias",
     "remoteWeb": "~/opt/web",
-    "remoteWebAbs": "/home/you/opt/web",
-    "cfApiToken": "optional — Cloudflare token with Zone.Cache Purge permission (shared config ONLY)",
-    "cfZoneId": "optional — the zone id"
-  },
-  "_itch": {
+    "remoteWebAbs": "/home/you/opt/web (absolute — docker -v can't use ~)",
+    "cfApiToken": "shared config ONLY — a Cloudflare token with Zone.Cache Purge permission",
+    "cfZoneId": "shared config ONLY — the zone id",
     "itchUser": "leftcoastgames",
     "itchGame": "<game>",
     "itchChannel": "html5",
+    "godotBin": "optional — path to a local godot binary override",
     "butlerApiKey": "shared config ONLY — never in a repo"
   }
 }
