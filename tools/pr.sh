@@ -7,12 +7,14 @@
 #   pr.sh create [extra gh args]   push the branch to github + open the PR
 #                                  (issue branches gain Closes #N in the body)
 #   pr.sh status                   the PR for the current branch + its checks
-#   pr.sh merge                    rebase-merge, sync the gitea mirror, delete
-#                                  the branch everywhere
+#   pr.sh merge                    rebase-merge, sync the gitea mirror (the
+#                                  mirror-sync API — the 10m pull catches up
+#                                  anyway), delete the branch everywhere
 #
 # The court is github (leftcoastgames/<repo> — the folder is the repo
-# name); gitea is the private mirror, synced over ssh by `merge`. The
-# gitea token never enters this flow.
+# name); gitea is the private pull mirror (10m interval). The gitea
+# token is read for the mirror-sync poke on merge; nothing pushes to
+# gitea anymore (mirrors are pull-only).
 #
 # The gate before `merge`: local check green AND CI green on the PR —
 # branch protection enforces the CI leg once required checks exist.
@@ -90,11 +92,16 @@ merge)
 	git fetch github --prune
 	git checkout main
 	git pull --ff-only github main
-	git push origin main
+	# the gitea repos are pull mirrors (10m interval, since the mirror wave);
+	# merge syncs immediately via the mirror-sync API — no local push needed
+	curl -s -o /dev/null -X POST "http://gitea-host:3000/api/v1/repos/owner/$repo/mirror-sync" \
+		-H "Authorization: token $(cat "$HOME/projects/shared/gitea-token")" \
+		|| echo "WARN: the gitea mirror-sync call failed (the 10m pull will catch up)"
+	# branch tracking: main tracks origin/main only if origin still exists
+	# (mirror repos are pull-only, so the remote is cosmetic now)
 	git branch --set-upstream-to=origin/main main 2>/dev/null || true
-	git push origin --delete "$branch" 2>/dev/null || true
 	git branch -D "$branch" 2>/dev/null || true
-	echo "==> merged: github main + gitea main synced; branch deleted everywhere"
+	echo "==> merged: github main + gitea mirror synced; branch deleted everywhere"
 	;;
 *)
 	echo "usage: pr.sh start <issue#> | create | status | merge   (run from the repo)" >&2
