@@ -160,6 +160,12 @@ Two rulings sharpen the duty (2026-12-18):
   pushed, PR'd on github, green on CI, merged (rebase), and the merge
   verb syncs the gitea mirror. No direct push to `main` exists, for
   anyone — branch protection enforces it on both remotes.
+- **GitHub operations ride per-machine SSH keys.** Every workstation
+  carries its own ed25519 key registered to the leftcoastgames account,
+  and `origin` remotes use the SSH form
+  (`git@github.com:leftcoastgames/<repo>.git`) — fetch and push
+  authenticate with the local key; no HTTPS tokens ride git. The gitea
+  mirror keeps its own `gitea` SSH alias (read-only). (ruled 2026-12-20)
 - **The dev flow is a one-way street:** brainstorm docs (unstandardized,
   kebab-case, made as needed) → `docs/ROADMAP.md` (the standardized map) →
   feature issues (the atoms) → a feature branch

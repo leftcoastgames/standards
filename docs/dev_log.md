@@ -259,3 +259,28 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 - Two self-caught fixes along the way: gh inside Actions needs GH_TOKEN
   exported (permissions alone do not authenticate), and health.sh's
   watcher-copy check double-prefixed standards/tools.
+
+## 2026-12-19 — the batch (#24, #26, #28)
+
+- #24 settled empirically — the probe PR fired `pull_request` CI
+  immediately; pykrieg simply never had a PR before (its flow rode the
+  0.4.0 push branch). #26: all 15 gitea repos re-migrated as pull mirrors
+  (rename-old → migrate → parity-verify → old deleted); the verb pokes
+  mirror-sync for immediacy. #28: the canonical deploy example documents
+  the real contract (repo-keyed shared config, godotBin added); health.sh
+  validates every repo example (schema subset + placeholder-only).
+  (Recovered today: a stray `cat >>` had written this entry into
+  decisions.md's table tail instead of here.)
+
+## 2026-12-20 — github ops ride the per-machine ssh keys
+
+- Ruling (see `decisions.md`): every workstation registers its own
+  ed25519 key with the leftcoastgames account; origin remotes carry the
+  SSH form and no HTTPS tokens ride git. The laptop key went live
+  today — `ssh -T` answers as leftcoastgames and the push path is
+  authorized (dry-run verified).
+- The laptop fleet sync landed the same day: all 15 repos re-based
+  onto the canonical github history (superseded local lines parked on
+  `backup/pre-sync-2026-12-20` branches), remotes re-pointed — origin =
+  github ssh, gitea = the pull-mirror alias — every tree clean on its
+  canonical tip.
