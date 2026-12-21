@@ -46,14 +46,5 @@ Rulings with dates and the why. Append-only; supersessions noted inline.
 | 2026-12-19 | The godot-version watcher: each godot repo runs a scheduled `godot_watch.py` job that files a godot-bump issue when a newer stable ships; bumps ride the normal flow | closes the one gap dependabot cannot cover; issues are the atoms, so no cross-repo tokens exist |
 | 2026-12-19 | Modes are REFERENCE ONLY and do not affect bot behavior in ANY WAY — the permission gates, the flow, and the gate families are identical in every mode; per-repo "standing law" mode text is overridden | the bot acts the same everywhere; the label describes posture for the human, nothing more |
 | 2026-12-19 | space-vector's release shape (c16 lands): an annotated `vX.Y.Z` tag ships itself — `release.yml` on the repo's runner mirrors `deploy/` into the live web root via a `/srv/web` bind mount (no ssh, no keys); `deploy.sh` stays as the manual override/rollback; Cloudflare purge + URL verification are part of the release job | the runner lives on the serving host, so the copy IS the deploy; the tag remains the release atom and a plain main merge never deploys |
-| 2026-12-19 | The gitea fleet becomes pull mirrors (10m) — re-migrated per repo; `pr.sh merge` pokes the mirror-sync API instead of pushing; gitea branch protection retired (moot on mirrors) | gitea now tracks EVERY github-side change (tags, dependabot, force-pushes) automatically; the mirror was the only way — gitea can't convert an existing repo | EOF
-cat >> /home/owner/projects/standards/docs/dev_log.md << 'EOF'
-
-- **2026-12-19 — the batch (#24, #26, #28)**: #24 settled empirically — the
-  probe PR fired `pull_request` CI immediately; pykrieg simply never had a
-  PR before (its flow rode the 0.4.0 push branch). #26: all 15 gitea repos
-  re-migrated as pull mirrors (rename-old → migrate → parity-verify → old
-  deleted); the verb pokes mirror-sync for immediacy. #28: the canonical
-  deploy example documents the real contract (repo-keyed shared config,
-  godotBin added); health.sh validates every repo example (schema subset +
-  placeholder-only).
+| 2026-12-19 | The gitea fleet becomes pull mirrors (10m) — re-migrated per repo; `pr.sh merge` pokes the mirror-sync API instead of pushing; gitea branch protection retired (moot on mirrors) | gitea now tracks EVERY github-side change (tags, dependabot, force-pushes) automatically; the mirror was the only way — gitea can't convert an existing repo |
+| 2026-12-20 | All GitHub operations authenticate with per-machine SSH keys — origin remotes carry the SSH form (`git@github.com:…`), each workstation registers its own ed25519 key with the leftcoastgames account, and no HTTPS tokens ride git | every machine owns its identity; a token can never leak into the flow |
