@@ -284,3 +284,26 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   `backup/pre-sync-2026-12-20` branches), remotes re-pointed — origin =
   github ssh, gitea = the pull-mirror alias — every tree clean on its
   canonical tip.
+
+## 2026-12-21 — the hygiene gate and the fleet scrub
+
+- The gate (ruling in `decisions.md`): `tools/hygiene_lint.py` rides
+  the reusable standards-check workflow, so every repo's CI now fails
+  on tracked junk (`*.log`, `__pycache__/`, `*.pyc`, `.aider*`) and on
+  machine shapes in tracked content (`/home/<user>` paths, RFC1918 and
+  tailscale addresses). Machine identifiers ride
+  `shared/hygiene-denylist.txt` — one literal per line, rsynced with
+  the rest of shared/; the lint warns loudly when the file is absent
+  and never echoes a matched literal.
+- The scrub (same day): the fleet's histories were rewritten — the
+  username, home-dir paths, the z-ai sandbox paths, the LAN and
+  tailscale addresses, the media mount, and the generated blobs (the
+  pykrieg debug log, the old `__pycache__` commits) left every repo;
+  force-pushed through the protection dance (ruleset off, classic
+  protection off, push, both restored); the gitea pull mirrors
+  followed. Scope ruling: content and paths only — commit messages and
+  author identities stay as written. The runtime seams (space-vector's
+  deploy script, media-agent's compose bind, chess's build scripts)
+  gain their `${VAR:?}` / script-relative fix-forwards right behind
+  the scrub — machine paths read `shared/deploy.local.json`, the
+  per-repo `.env`, or `Path(__file__)`, never a hardcoded `/home`.

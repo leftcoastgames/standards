@@ -22,6 +22,13 @@ jobs:
     runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
+      # the law rides along: the hygiene gate is maintained in standards
+      # and runs against the caller's tree — one source, fleet-wide teeth
+      - uses: actions/checkout@v7
+        with:
+          repository: leftcoastgames/standards
+          sparse-checkout: tools/hygiene_lint.py
+          path: .standards-law
       - name: Check the law's required files
         run: |
           set -euo pipefail
@@ -96,3 +103,5 @@ jobs:
             exit 1
           fi
           echo "standards conformance: OK (class: ${class:-unset}, gates: $gates_line)"
+      - name: Hygiene — no tracked junk, no machine shapes
+        run: python3 .standards-law/tools/hygiene_lint.py
