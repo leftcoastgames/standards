@@ -42,17 +42,19 @@ check_repo() {
 		*) ok "naming: $r" ;;
 	esac
 
-	# the remotes follow the folder
+	# the remotes follow the folder (the 2026-12-20 layout: origin is the
+	# github ssh primary; the gitea mirror rides its own remote, found by
+	# shape — the owner's name is topology, never law)
 	local o g
 	o="$(git -C "$d" remote get-url --push origin 2>/dev/null || true)"
-	g="$(git -C "$d" remote get-url --push github 2>/dev/null || true)"
+	g="$(git -C "$d" remote get-url --push gitea 2>/dev/null || true)"
 	case "$o" in
-		*"ssjmarx/$r.git") ok "origin (gitea) matches the folder" ;;
-		*) bad "origin is not gitea:ssjmarx/$r.git ($o)" ;;
+		*":leftcoastgames/$r.git") ok "origin (github) matches the folder" ;;
+		*) bad "origin is not git@github.com:leftcoastgames/$r.git ($o)" ;;
 	esac
 	case "$g" in
-		*":leftcoastgames/$r.git") ok "github matches the folder" ;;
-		*) bad "github is not leftcoastgames/$r.git ($g)" ;;
+		gitea:*) ok "gitea mirror remote present" ;;
+		*) bad "the gitea mirror remote is missing (gitea:<owner>/$r.git)" ;;
 	esac
 
 	# the symlink chain + the hook path
