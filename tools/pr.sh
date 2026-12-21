@@ -97,10 +97,19 @@ merge)
 	git checkout main
 	git pull --ff-only "$gh_remote" main
 	# the gitea repos are pull mirrors (10m interval, since the mirror wave);
-	# merge syncs immediately via the mirror-sync API — no local push needed
-	curl -s -o /dev/null -X POST "http://gitea-host:3000/api/v1/repos/owner/$repo/mirror-sync" \
-		-H "Authorization: token $(cat "$HOME/projects/shared/gitea-token")" \
-		|| echo "WARN: the gitea mirror-sync call failed (the 10m pull will catch up)"
+	# merge syncs immediately via the mirror-sync API — no local push needed.
+	# The gitea url and owner are topology — they ride shared/gitea.env
+	# (GITEA_URL, GITEA_USER), never this file.
+	if [ -f "$HOME/projects/shared/gitea.env" ]; then
+		. "$HOME/projects/shared/gitea.env"
+	fi
+	if [ -z "${GITEA_URL:-}" ] || [ -z "${GITEA_USER:-}" ]; then
+		echo "WARN: GITEA_URL/GITEA_USER unset (shared/gitea.env) — skipping the mirror-sync poke (the 10m pull catches up)"
+	else
+		curl -s -o /dev/null -X POST "$GITEA_URL/api/v1/repos/$GITEA_USER/$repo/mirror-sync" \
+			-H "Authorization: token $(cat "$HOME/projects/shared/gitea-token")" \
+			|| echo "WARN: the gitea mirror-sync call failed (the 10m pull will catch up)"
+	fi
 	# branch tracking: main tracks origin/main only if origin still exists
 	# (mirror repos are pull-only, so the remote is cosmetic now)
 	git branch --set-upstream-to="$gh_remote/main" main 2>/dev/null || true
