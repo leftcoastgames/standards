@@ -23,11 +23,12 @@ JUNK = re.compile(r"(\.log$|\.pyc$|(^|/)__pycache__/|(^|/)\.aider)")
 # forms only: a bare "192.168." prefix (a detector string, say) is not
 # an address and does not match; a /NN suffix (CIDR notation —
 # "100.64.0.0/10" in a pattern table) is network math, not a leak, and
-# does not match either. /home/runner is the CI convention and is
-# allowed.
+# does not match either. /home/runner and /home/node are published
+# image conventions (actions-runner, docker-node) — container-internal
+# paths, not this fleet's machines — and are allowed.
 PATTERNS = [
     ("home-dir path (/home/<user>)",
-     re.compile(r"/home/(?!runner(?![A-Za-z0-9_.-]))[A-Za-z0-9_.-]+")),
+     re.compile(r"/home/(?!n(?:ode|onroot)(?![A-Za-z0-9_.-])|runner(?![A-Za-z0-9_.-]))[A-Za-z0-9_.-]+")),
     ("tailscale address (100.64.0.0/10)",
      re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}(?!/\d{1,2})")),
     ("RFC1918 address (10/8)",
