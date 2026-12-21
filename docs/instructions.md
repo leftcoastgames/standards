@@ -28,8 +28,9 @@ The law repo's gate is the leak scan plus the conformance loop:
 plus the fleet tooling run on itself: `python3 tools/markdown_lint.py`
 (the docs gate doubles as this repo's a11y lint), `python3
 tools/docs_map.py --check` (the map), `python3 tools/shell_lint.py`
-(the shell skin), and `python3 tools/asset_attribution_check.py`
-(credits — vacuous here). The conformance check
+(the shell skin), `python3 tools/hygiene_lint.py` (the machine-hygiene
+gate — no tracked junk, no machine shapes), and `python3
+tools/asset_attribution_check.py` (credits — vacuous here). The conformance check
 (`.github/workflows/standards-check.yml`) also runs in CI against this
 repo's own tree — the law must pass its own court first. `tests` is a
 stub (#31): the harness is hand-rolled later.
