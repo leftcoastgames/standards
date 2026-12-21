@@ -23,6 +23,10 @@ set -euo pipefail
 cmd="${1:-}"; shift || true
 repo="$(basename "$(git rev-parse --show-toplevel)")"
 branch="$(git branch --show-current)"
+# the github remote is found by URL, not name — the fleet layout rides
+# origin=github ssh (2026-12-20); older clones may still name it `github`
+gh_remote="$(git remote -v | awk '$3 == "(fetch)" && $2 ~ /github\.com/ {print $1; exit}')"
+[ -n "$gh_remote" ] || { echo "ERROR: no github.com remote found" >&2; exit 1; }
 
 case "$cmd" in
 start)
@@ -42,8 +46,8 @@ create)
 		echo "ERROR: you are on $branch — ride a feature branch (AGENTS.md §9)" >&2
 		exit 1
 	fi
-	echo "==> pushing $branch to github"
-	git push -u github "$branch"
+	echo "==> pushing $branch to github ($gh_remote)"
+	git push -u "$gh_remote" "$branch"
 	echo "==> opening the PR"
 	gh pr create --repo "leftcoastgames/$repo" --base main --head "$branch" \
 		--fill-first "$@"
@@ -89,9 +93,9 @@ merge)
 		exit 1
 	fi
 	echo "==> syncing the gitea mirror"
-	git fetch github --prune
+	git fetch "$gh_remote" --prune
 	git checkout main
-	git pull --ff-only github main
+	git pull --ff-only "$gh_remote" main
 	# the gitea repos are pull mirrors (10m interval, since the mirror wave);
 	# merge syncs immediately via the mirror-sync API — no local push needed
 	curl -s -o /dev/null -X POST "http://gitea-host:3000/api/v1/repos/owner/$repo/mirror-sync" \
@@ -99,7 +103,7 @@ merge)
 		|| echo "WARN: the gitea mirror-sync call failed (the 10m pull will catch up)"
 	# branch tracking: main tracks origin/main only if origin still exists
 	# (mirror repos are pull-only, so the remote is cosmetic now)
-	git branch --set-upstream-to=origin/main main 2>/dev/null || true
+	git branch --set-upstream-to="$gh_remote/main" main 2>/dev/null || true
 	git branch -D "$branch" 2>/dev/null || true
 	echo "==> merged: github main + gitea mirror synced; branch deleted everywhere"
 	;;
