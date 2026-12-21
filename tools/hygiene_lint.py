@@ -83,6 +83,10 @@ def scan(files: list, deny: list) -> list:
             pass
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
+        except FileNotFoundError:
+            # a dangling symlink — the law keeps AGENTS.md/.clinerules as
+            # intentional dangling links on fresh clones; nothing to scan
+            continue
         except OSError as exc:
             hits.append(f"{name}: unreadable ({exc})")
             continue
