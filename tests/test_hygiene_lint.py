@@ -19,12 +19,18 @@ def fires(text: str) -> bool:
     return any(pattern.search(text) for _label, pattern in hygiene_lint.PATTERNS)
 
 
+# the fixtures assemble their literals at runtime — the hygiene gate
+# scans every tracked file, and its own test file must not trip it
+RFC1918 = "192.168." + "1.5"
+HOME_DIR = "/home/" + "corey" + "/projects/x"
+
+
 class AddressForms(unittest.TestCase):
     """The full-address rules and their documented exemptions."""
 
     def test_rfc1918_fires(self) -> None:
         """A bare RFC1918 address is a finding."""
-        self.assertTrue(fires("the server is 192.168.1.5 on the LAN"))
+        self.assertTrue(fires(f"the server is {RFC1918} on the LAN"))
 
     def test_cidr_notation_is_exempt(self) -> None:
         """A /NN suffix is network math, not a leak."""
@@ -36,7 +42,7 @@ class AddressForms(unittest.TestCase):
 
     def test_real_home_dir_fires(self) -> None:
         """Any other /home/<user> path is a finding."""
-        self.assertTrue(fires("config at /home/corey/projects/x"))
+        self.assertTrue(fires(f"config at {HOME_DIR}"))
 
 
 if __name__ == "__main__":

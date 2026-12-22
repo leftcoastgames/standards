@@ -7,14 +7,15 @@ Issues are the atoms; this file is the map.
 
 ## Now
 
-- [ ] issue hygiene: label conventions, a dedupe pass, newcomer entry points (#47)
-- [ ] the tag law: tag at release; reconstruct pykrieg's release history (#45)
-- [ ] the README law: hero structure, template, and linter for every repo (#43)
-- [ ] the ops-hygiene law: public repos publish behavior, not runbooks (#46)
-- [ ] the docs-site law: browsable docs for every repo (#44)
-- [ ] the law-repo test harness — the gates stub hand-roll (#31)
+- [x] issue hygiene: label conventions, a dedupe pass, newcomer entry points (#47)
+- [x] the tag law: tag at release; reconstruct pykrieg's release history (#45)
+- [x] the README law: hero structure, template, and linter for every repo (#43)
+- [x] the ops-hygiene law: public repos publish behavior, not runbooks (#46)
+- [x] the docs-site law: browsable docs for every repo (#44)
+- [x] the law-repo test harness — the gates stub hand-roll (#31)
 
-(the six ride the `laws-hygiene-wave` branch)
+(the six landed on `laws-hygiene-wave`; the fleet compliance rides the
+per-repo sweep issues — readme_lint goes strict once they report clean)
 
 ## Next
 
