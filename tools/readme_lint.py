@@ -27,9 +27,14 @@ ACTION_WINDOW = 10
 STATUS_WINDOW = 15
 
 # genuinely public-facing fleet hosts (#46's exception process): the
-# play domain and the docs site. Any other dunaway.io shape is internal
-# topology and never belongs in a public README.
-PUBLIC_HOSTS = {"bj21.dunaway.io", "docs.dunaway.io"}
+# play domain, the docs site, and space-vector's game deployments —
+# each publicly reachable by design. Any other dunaway.io shape is
+# internal topology and never belongs in a public README.
+PUBLIC_HOSTS = {
+    "bj21.dunaway.io", "docs.dunaway.io",
+    "phix.dunaway.io", "pdef.dunaway.io", "lunp.dunaway.io",
+    "cola.dunaway.io", "rego.dunaway.io", "hist.dunaway.io",
+}
 
 HEADING = re.compile(r"^(#{1,6})\s")
 IMAGE = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
