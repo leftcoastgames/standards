@@ -59,17 +59,29 @@ for p in data.get("results", []):
     print(f"{slug:34} {name}")'
 }
 
+# One create call; the body carries the API's error text on failure.
+api_create() {
+	local t
+	t="$(load_token)"
+	curl -sS -H "Authorization: Token $t" "$@"
+}
+
 # Create the project if missing, then sync versions from the default branch.
 cmd_import() {
-	local repo="$1" slug
+	local repo="$1" slug body code
 	slug="$(find_slug "$repo")"
 	if [ -z "$slug" ]; then
-		slug="$(api -X POST -H "Content-Type: application/json" \
+		body="$(api_create -w '\n%{http_code}' -X POST -H "Content-Type: application/json" \
 			-d "{\"name\": \"$repo\", \"language\": \"en\", \"default_branch\": \"main\", \"repository\": {\"type\": \"git\", \"url\": \"https://github.com/leftcoastgames/$repo\"}}" \
-			"$API/projects/" \
-			| python3 -c 'import json, sys; print(json.load(sys.stdin)["slug"])')" \
-			|| die "project creation failed for $repo"
-		echo "==> created $repo (slug: $slug)"
+			"$API/projects/")"
+		code="${body##*$'\n'}"
+		body="${body%$'\n'*}"
+		if [ "$code" = "201" ]; then
+			slug="$(printf '%s' "$body" | python3 -c 'import json, sys; print(json.load(sys.stdin)["slug"])')"
+			echo "==> created $repo (slug: $slug)"
+		else
+			die "creation failed for $repo (HTTP $code): $body — readthedocs slugs are a global namespace and derive from the name; if it is taken, import via the web UI with a custom slug (e.g. ${repo}-lcg) and this tool will find it by name"
+		fi
 	else
 		echo "==> $repo already imported (slug: $slug)"
 	fi
