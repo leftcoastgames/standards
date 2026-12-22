@@ -4,7 +4,7 @@
 
 class: infra
 
-gates: tests stub(#31), map on, comments on, a11y on, credits on
+gates: tests on, map on, comments on, a11y on, credits on
 
 The universal law lives in `AGENTS.md` — this repo owns the source. This
 file adds the standards repo's specifics. (The `class:` line above is
@@ -31,11 +31,12 @@ tools/docs_map.py --check` (the map), `python3 tools/shell_lint.py`
 (the shell skin), `python3 tools/hygiene_lint.py` (the machine-hygiene
 gate — no tracked junk, no machine shapes), `python3
 tools/readme_lint.py --strict` (the README hero law — this repo
-carries it today; the fleet runs it advisory until green), and
+carries it today; the fleet runs it advisory until green), `python3
+-m unittest discover -s tests` (the harness — stdlib unittest, zero
+deps; the #31 hand-roll), and
 `python3 tools/asset_attribution_check.py` (credits — vacuous here). The conformance check
 (`.github/workflows/standards-check.yml`) also runs in CI against this
-repo's own tree — the law must pass its own court first. `tests` is a
-stub (#31): the harness is hand-rolled later.
+repo's own tree — the law must pass its own court first.
 
 ## Repo-specific laws
 

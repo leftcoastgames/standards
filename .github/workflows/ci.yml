@@ -27,6 +27,8 @@ jobs:
       - run: python3 tools/docs_map.py --check
       - run: python3 tools/shell_lint.py
       - run: python3 tools/hygiene_lint.py
+      - run: python3 tools/readme_lint.py --strict
+      - run: python3 -m unittest discover -s tests
       - run: python3 tools/asset_attribution_check.py
 
   secrets:
