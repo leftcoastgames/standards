@@ -43,7 +43,10 @@ Status: active · build · the fleet's law repo (class: infra)
   `kebab_docs.py` (the doc rename + wikilink-relink migration tool),
   `health.sh`, the tree-wide drift auditor, `pr.sh` — the one PR verb
   (start / create / status / merge; issue-linked branches; rebase-merge;
-  syncs the gitea mirror) — and `protect.sh`, the branch-protection applier.
+  syncs the gitea mirror), `protect.sh`, the branch-protection applier,
+  `release.sh` — the tag-at-release helper (§9), and `rtd_import.sh` —
+  the ReadTheDocs verb (list / import / build / badge; the token rides
+  `shared/rtd-token`).
 - `.gitleaks.toml` — the shared leak-config home; the pre-commit hook
   uses it directly, and CI's `secrets-scan` fetches it by URL
   (`GITLEAKS_CONFIG`) — one rule set for both gates.

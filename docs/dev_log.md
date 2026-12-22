@@ -348,3 +348,7 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   streamslop #14, vector-swarm #7, witchgame #14) plus the two already
   tracked (media-agent #23, blackjacko #21). The flip to strict is a
   deliberate later commit once the fleet reports clean.
+- The RTD import verb: `tools/rtd_import.sh` (list / import / build /
+  badge — the token rides `shared/rtd-token`, the API-assigned slug is
+  authoritative for badges). standards pilots the import; the other 14
+  import as their compliance PRs land the scaffold.
