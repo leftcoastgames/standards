@@ -17,7 +17,7 @@ machine-read by the conformance check: `infra` repos owe the universal
   repo by symlink. Edit HERE, never in a repo.
 - `README.md` — the tour and the adoption ritual.
 - `docs/ROADMAP.md` — this repo's own map (the deferred fleet work); the
-  tracker holds the atoms: #5, #6, #20–#24, #26–#28.
+  tracker holds the atoms: #27, #31, #43–#47.
 
 ## The check verb
 

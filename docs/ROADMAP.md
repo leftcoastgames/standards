@@ -7,20 +7,19 @@ Issues are the atoms; this file is the map.
 
 ## Now
 
-- [x] the enforced dev flow: the roadmap law, the flow gate, pr.sh start (#20)
-- [x] wave 2: migrate the fleet — ROADMAP, issues, the current_plan stub (#21)
-- [ ] triage the open dependabot PRs (#22)
+- [ ] issue hygiene: label conventions, a dedupe pass, newcomer entry points (#47)
+- [ ] the tag law: tag at release; reconstruct pykrieg's release history (#45)
+- [ ] the README law: hero structure, template, and linter for every repo (#43)
+- [ ] the ops-hygiene law: public repos publish behavior, not runbooks (#46)
+- [ ] the docs-site law: browsable docs for every repo (#44)
+- [ ] the law-repo test harness — the gates stub hand-roll (#31)
+
+(the six ride the `laws-hygiene-wave` branch)
 
 ## Next
 
-- [x] the universal gate set — a11y, credits, map lint, tests everywhere (#5)
-- [ ] decide the space-vector release.yml shape (#23)
-- [ ] diagnose the pykrieg pull_request trigger (#24)
-- [ ] verify the deploy.local.example.json copies against the canonical schema (#28)
+- [ ] evaluate full gitea-actions independence (#27) — the syntax is portable; only if github-the-court ever needs to go
 
 ## Later
 
-- the godot-version watcher (#6) — dependabot has no godot manager; roll our own
-- swap the pr.sh merge gitea sync for a gitea push mirror (#26)
-- full gitea-actions independence (#27) — the syntax is portable; only if github-the-court ever needs to go
 - streamslop's 91MB wardrobe GLB — LFS/optimization candidate (tracked in streamslop's own roadmap)
