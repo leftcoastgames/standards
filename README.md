@@ -3,6 +3,10 @@
 The single source of truth for every LCG repository: agent law, layout law,
 CI, deploy machinery, licenses, and the leak gate.
 
+Adopt: [AGENTS.md](AGENTS.md) is the law — every other file here serves it.
+
+Status: active · build · the fleet's law repo (class: infra)
+
 ## What lives here
 
 - `AGENTS.md` — the universal agent conventions. **One file, every repo**:
@@ -70,6 +74,12 @@ CI, deploy machinery, licenses, and the leak gate.
    `Closes #N`) → green CI (including the flow gate) → `pr.sh merge` —
    rebase-merged, the gitea mirror synced, the branch deleted, the issue
    closed.
+
+## Credits
+
+The law, the workflows, and the tooling are self-made. Third-party
+tools (gitleaks) keep their own licenses and ride as external
+binaries — never vendored, never forked into a repo.
 
 ## License
 

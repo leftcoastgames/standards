@@ -200,6 +200,18 @@ PYEOF
 		&& ok "README credits section" \
 		|| bad "README lacks a '## Credits' section"
 
+	# the README hero law (#43) — readme_lint advisory until the fleet
+	# is green (the compliance model: issues per repo, not red gates)
+	if command -v python3 >/dev/null 2>&1; then
+		readme_n="$(python3 "$PROJECTS/standards/tools/readme_lint.py" --root "$d" 2>&1 \
+			| grep -c '^README.md:' || true)"
+		if [ "${readme_n:-0}" -gt 0 ]; then
+			warn "readme_lint: $readme_n finding(s) — the hero law is pending"
+		else
+			ok "readme_lint: clean"
+		fi
+	fi
+
 	# the check verb is declared in the instructions
 	if grep -q '## The check verb' "$d/docs/instructions.md" 2>/dev/null \
 		|| grep -qE 'npm run check|make check|/?tools/check\.sh' "$d/docs/instructions.md" 2>/dev/null; then

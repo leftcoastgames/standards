@@ -27,7 +27,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: leftcoastgames/standards
-          sparse-checkout: tools/hygiene_lint.py
+          sparse-checkout: |
+            tools/hygiene_lint.py
+            tools/readme_lint.py
           path: .standards-law
       - name: Check the law's required files
         run: |
@@ -105,3 +107,8 @@ jobs:
           echo "standards conformance: OK (class: ${class:-unset}, gates: $gates_line)"
       - name: Hygiene — no tracked junk, no machine shapes
         run: python3 .standards-law/tools/hygiene_lint.py
+      # the README hero law (#43) — advisory until the fleet is green:
+      # the compliance model files issues per failing repo, it does not
+      # redden the gate (the flip to --strict is a later commit)
+      - name: README hero law — advisory
+        run: python3 .standards-law/tools/readme_lint.py || true
