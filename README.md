@@ -7,6 +7,8 @@ Adopt: [AGENTS.md](AGENTS.md) is the law — every other file here serves it.
 
 Status: active · build · the fleet's law repo (class: infra)
 
+[![Documentation Status](https://readthedocs.org/projects/standards-lcg/badge/?version=latest)](https://standards-lcg.readthedocs.io/en/latest/)
+
 ## What lives here
 
 - `AGENTS.md` — the universal agent conventions. **One file, every repo**:
