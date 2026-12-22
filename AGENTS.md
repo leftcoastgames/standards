@@ -143,6 +143,26 @@ Two rulings sharpen the duty (2026-12-18):
   released library's notes come from its release workflow, not a
   tracked changelog.
 
+The tracker law (ruled 2026-12-22) — the tracker is the first thing an
+outside contributor sees, and it is written for them:
+
+- **Labels are a closed set.** The customs carry fleet meaning —
+  `wave` (in flight), `deferred` (ruled, awaiting a scheduled wave),
+  `future` (no commitment yet), `no-issue` (the flow-gate exemption) —
+  and GitHub's defaults carry theirs. `good first issue` is reserved
+  for work doable without codebase context (a docs fix, a lint rule,
+  a single test); an epic never wears it.
+- **Titles are imperative + outcome.** "Add an alt-text check to the
+  a11y gate" — never the session-journal style ("the 0.5.0 session's
+  carried work — the e2e red").
+- **Epics link children, not lists.** An epic uses sub-issues instead
+  of embedding a bullet backlog that rots.
+- **Duplicates die pointing.** A dupe closes labelled `duplicate`,
+  its canonical sibling named in the closing comment.
+- **Flagships keep the door open.** pykrieg, space-vector, blackjacko,
+  chess-the-rts, and standards each hold 1–2 genuinely small,
+  well-described `good first issue`s at all times.
+
 ## 7. Working agreements
 
 - Small, scoped diffs; one concern per change.
