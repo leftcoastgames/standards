@@ -22,6 +22,7 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 | `.github/pull_request_template.md` + `.github/ISSUE_TEMPLATE/` | from `standards/templates/` — the PR gate checklist and the bug/feature forms |
 | `.clineignore` | the universal base (`templates/clineignore`) + the repo's stack noise |
 | `.github/dependabot.yml` | `github-actions` entry everywhere + the stack's ecosystem (`templates/dependabot.yml`); there is no godot ecosystem — engine bumps are manual |
+| `.readthedocs.yaml` + `mkdocs.yml` | the docs-site law (#44, RTD everywhere — no exemptions): the scaffold is `templates/readthedocs.yaml` + `templates/mkdocs.yml`; the readthedocs.org import is the owner-side step; `readme_lint.py` audits the pair (advisory until the fleet is green) |
 
 ## Stack shapes
 
