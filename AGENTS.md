@@ -240,8 +240,9 @@ stub, PROJECT_MAP, archive/ — activity lives in the issue tracker) ·
 `.github/workflows/` (ci, release, secrets-scan, standards-check,
 flow) ·
 `.github/pull_request_template.md` + `.github/ISSUE_TEMPLATE/` ·
-`.github/dependabot.yml` (the update watcher) · `.clineignore` · the
-repo's stack directories · `deploy.local.example.json` where a deploy
+`.github/dependabot.yml` (the update watcher) · `.clineignore` ·
+`.readthedocs.yaml` + `mkdocs.yml` (the docs site — #44) ·
+the repo's stack directories · `deploy.local.example.json` where a deploy
 exists.
 
 ---

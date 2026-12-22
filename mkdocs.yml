@@ -1,0 +1,5 @@
+# standards' docs site — the law is the content. The bank renders as-is.
+site_name: standards — Left Coast Games conventions
+theme:
+  name: readthedocs
+docs_dir: docs
