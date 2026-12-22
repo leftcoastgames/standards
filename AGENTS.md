@@ -253,6 +253,19 @@ exists.
   (`package.json` / `pyproject.toml` / `Cargo.toml`), tag `vX.Y.Z`
   (annotated) on `main`, dev_log entry, the plan rewritten.
 - The tag and the manifest must agree.
+- **Tag at release, by the helper — never by memory** (ruled
+  2026-12-22, #45): every published version gets its annotated
+  `v{version}` tag and its GitHub release at publish time, cut by
+  `standards/tools/release.sh` (it verifies the tag–manifest
+  agreement, refuses dirty trees, non-`main` branches, and existing
+  tags, pushes the annotated tag, and creates the release — except
+  where the repo's `release.yml` owns releases, per the c16 ruling).
+  Python release notes link the PyPI entry. Releases can be
+  reconstructed after the fact — tags are names on commits, releases
+  are metadata on tags — but the ship date stays honest in the notes
+  ("shipped to PyPI 2026-01-19; reconstructively tagged 2026-12-21"),
+  and no draft release is left pointing at an old location.
+  blackjacko is the reference implementation.
 
 ---
 
