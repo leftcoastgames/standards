@@ -4,10 +4,10 @@
 # CI's secrets-scan keeps the action's defaults; a repo that needs these
 # rules in CI copies this file to its repo root as .gitleaks.toml — the
 # gitleaks action auto-detects it there.
+#
+# No allowlist entries: the example configs carry placeholder-shaped values
+# the default rules do not flag, and a full-file path allowlist would let a
+# real secret ride an example filename past the gate (audit finding).
 
 [extend]
 useDefault = true
-
-[[allowlists]]
-description = "schema placeholders in deploy.local.example.json are documentation, not credentials"
-paths = ['(^|/)deploy\.local\.example\.json$']
