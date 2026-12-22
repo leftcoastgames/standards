@@ -117,6 +117,18 @@ schema in-repo. **A credential never enters a repo, a commit, or a log line.**
   a gitleaks hit as a stop-everything event: revoke, rotate, scrub history,
   then and only then resume.
 
+The disclosure law (ruled 2026-12-22, #46): **public repos publish
+behavior, not runbooks.** A public README tells the reader what the
+service does, how to run it against *their own* infrastructure, and
+under what license — never where *ours* lives. Actual IPs, internal
+tunnel hostnames (anything under the fleet domain that is not on
+readme_lint's public allowlist), backup/repository ids, schedules, and
+recovery procedures are runbook material: they live in `shared/` notes
+or private docs, never in a public tree. `readme_lint.py` carries the
+ops classes (internal hosts, restic ids, crontab lines) and
+`hygiene_lint.py` owns the address forms; media-agent is the founding
+violation.
+
 ## 6. Memory duty
 
 `docs/` is the memory bank. Update it:
