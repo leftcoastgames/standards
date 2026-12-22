@@ -26,6 +26,14 @@ JUNK = re.compile(r"(\.log$|\.pyc$|(^|/)__pycache__/|(^|/)\.aider)")
 # does not match either. /home/runner and /home/node are published
 # image conventions (actions-runner, docker-node) — container-internal
 # paths, not this fleet's machines — and are allowed.
+#
+# The prose shapes are the runbook-leak class: the 2026-12 audits found
+# a public repo carrying the host's disk table, privilege map and
+# secrets-path signposts as documentation. Each rule below matched
+# shipped leak text (audit 2) — mount paths, the docker-group
+# privilege, sudo-bypass framing, shell-history pointers, pre-boot
+# unlock paths, uid mappings. Generic tech nouns (LUKS, LVM) stay out:
+# defensive facts are not reconnaissance.
 PATTERNS = [
     ("home-dir path (/home/<user>)",
      re.compile(r"/home/(?!n(?:ode|onroot)(?![A-Za-z0-9_.-])|runner(?![A-Za-z0-9_.-]))[A-Za-z0-9_.-]+")),
@@ -37,6 +45,18 @@ PATTERNS = [
      re.compile(r"\b172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}(?!/\d{1,2})")),
     ("RFC1918 address (192.168/16)",
      re.compile(r"\b192\.168\.\d{1,3}\.\d{1,3}(?!/\d{1,2})")),
+    ("host mount path (/mnt/...)",
+     re.compile(r"/mnt/[A-Za-z]")),
+    ("docker-group privilege framing",
+     re.compile(r"docker group")),
+    ("sudo-bypass framing",
+     re.compile(r"without sudo")),
+    ("shell-history pointer",
+     re.compile(r"bash_history")),
+    ("pre-boot unlock path (Dropbear)",
+     re.compile(r"\bDropbear\b")),
+    ("uid mapping to a host account",
+     re.compile(r"(?:\b(?:is|as|user)\s+uid[ =]*1000\b|\buid[ =]*1000\b\s*(?:[=→:—]|/))")),
 ]
 
 DENYLIST = Path.home() / "projects/shared/hygiene-denylist.txt"
@@ -82,6 +102,13 @@ def scan(files: list, deny: list) -> list:
         except OSError:
             pass
         try:
+            with open(path, "rb") as fh:
+                if b"\0" in fh.read(8192):
+                    continue  # binary — content rules are for text; the
+                    # junk-path rule above still caught tracked binaries
+        except OSError:
+            pass
+        try:
             text = path.read_text(encoding="utf-8", errors="replace")
         except FileNotFoundError:
             # a dangling symlink — the law keeps AGENTS.md/.clinerules as
@@ -95,7 +122,10 @@ def scan(files: list, deny: list) -> list:
                 if pattern.search(line):
                     hits.append(f"{name}:{number}: {label}")
             for literal in deny:
-                if literal in line:
+                # word-boundary match: "emachine" must not fire inside
+                # "Cinemachine" (a vendored addon), while "/home/ssjmarx"
+                # still matches on the slash boundary
+                if re.search(r"(?<![A-Za-z0-9_])" + re.escape(literal) + r"(?![A-Za-z0-9_])", line):
                     hits.append(f"{name}:{number}: denylist literal (value withheld)")
     return hits
 

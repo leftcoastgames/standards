@@ -276,10 +276,10 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 
 - Ruling (see `decisions.md`): every workstation registers its own
   ed25519 key with the leftcoastgames account; origin remotes carry the
-  SSH form and no HTTPS tokens ride git. The thinkpad key went live
+  SSH form and no HTTPS tokens ride git. The laptop key went live
   today — `ssh -T` answers as leftcoastgames and the push path is
   authorized (dry-run verified).
-- The thinkpad fleet sync landed the same day: all 15 repos re-based
+- The laptop fleet sync landed the same day: all 15 repos re-based
   onto the canonical github history (superseded local lines parked on
   `backup/pre-sync-2026-12-20` branches), remotes re-pointed — origin =
   github ssh, gitea = the pull-mirror alias — every tree clean on its
