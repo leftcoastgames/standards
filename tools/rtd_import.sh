@@ -35,9 +35,10 @@ api() {
 }
 
 # Slug whose project name matches the repo; empty when not imported yet.
+# limit=100: the API pages at 10 and the fleet sorts past the first page.
 find_slug() {
 	local repo="$1"
-	api "$API/projects/" | python3 -c '
+	api "$API/projects/?limit=100" | python3 -c '
 import json, sys
 data = json.load(sys.stdin)
 for p in data.get("results", []):
@@ -49,7 +50,7 @@ for p in data.get("results", []):
 
 # List the account's projects — the token-validation verb.
 cmd_list() {
-	api "$API/projects/" | python3 -c '
+	api "$API/projects/?limit=100" | python3 -c '
 import json, sys
 data = json.load(sys.stdin)
 print("count:", data.get("count", 0))
