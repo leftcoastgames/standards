@@ -307,3 +307,44 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   gain their `${VAR:?}` / script-relative fix-forwards right behind
   the scrub — machine paths read `shared/deploy.local.json`, the
   per-repo `.env`, or `Path(__file__)`, never a hardcoded `/home`.
+
+## 2026-12-22 — the laws-hygiene wave (the profile-audit six)
+
+- #47 the tracker law (§6): a closed label set, imperative + outcome
+  titles, sub-issues over bullet epics, duplicates die pointing,
+  flagships keep good first issues. space-vector #9 closed as the
+  double-submit dupe of #7; good-first-issues live on all five
+  flagships (pykrieg #3, space-vector #11, chess-the-rts #9/#14,
+  blackjacko #21, standards #54).
+- #45 the tag law (§9): tag at release by `tools/release.sh`
+  (plan/cut/verify — tag–manifest agreement, dirty-tree and
+  existing-tag refusals, CI-driven releases respected, PyPI links).
+  pykrieg's history reconstructed: the Dec 21 scrub had wiped every
+  `v*` tag while the releases survived — all 11 re-tagged at their
+  rewritten commits, the stale draft v0.2.1 deleted, the v0.3.0 notes
+  fixed ("shipped to PyPI 2026-01-19; reconstructively tagged
+  2026-12-22"), release.yml disabled for the dance and re-enabled.
+- #43 the README hero law (the LAYOUT row + `templates/README.md` +
+  `tools/readme_lint.py`): H1/pitch/action-link/media/sections/junk
+  plus the docs-site pair; advisory fleet-wide per the compliance
+  model, strict on standards itself. markdown_lint learned
+  html-comment skipping so templates can annotate.
+- #46 the disclosure law (§5): public repos publish behavior, not
+  runbooks; the ops classes ride readme_lint (internal fleet-domain
+  hosts beyond the public allowlist, restic ids, crontab lines —
+  RFC1918 stays in hygiene_lint). media-agent #23 enriched with its
+  one remaining host (n8n.dunaway.io).
+- #44 the docs-site law: ReadTheDocs everywhere, no exceptions
+  (ruled; decisions.md) — the scaffold templates + standards' own
+  adoption (.readthedocs.yaml, mkdocs.yml, docs/index.md). The RTD
+  project imports are the owner-side step.
+- #31 the harness: `tests/` — stdlib unittest, zero deps, 27 tests
+  across readme_lint, markdown_lint, release.sh, hygiene_lint, and
+  docs_map; `gates: tests on`. The stub debt is paid.
+- The compliance model (decisions.md): new checks land advisory while
+  the sweep files one issue per failing repo — 12 filed (cd50 #12,
+  chess-the-rts #17, crossroads #7, kon-kon #20, kotoralike #8,
+  pixelgame #7, pykrieg #6, sand-game #17, space-vector #21,
+  streamslop #14, vector-swarm #7, witchgame #14) plus the two already
+  tracked (media-agent #23, blackjacko #21). The flip to strict is a
+  deliberate later commit once the fleet reports clean.
