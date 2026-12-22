@@ -6,6 +6,8 @@ The docs repos' tests and a11y in one pass:
   - link integrity: relative links and [[wikilinks]] must resolve
   - a11y: every image carries non-empty alt text
   - structure: headings never skip a level (h1 -> h3 is a violation)
+  - html comments: directive lines carry no lint weight (templates
+    annotate; commented-out drafts never fail the link checks)
 Usage: markdown_lint.py [--skip DIR]...
   --skip DIR   exclude a directory prefix (vendored trees, generated docs)
 Exit 1 on any violation. Exit 0 on a clean tree.
@@ -73,7 +75,19 @@ def main():
             continue
         lines = text.splitlines()
         prev_level = 0
+        in_comment = False
         for number, line in enumerate(lines, 1):
+            # directive lines: anything carrying `<!--` is comment weight —
+            # single-line directives are skipped whole, multi-line bodies
+            # are skipped until the closer lands
+            if in_comment:
+                if "-->" in line:
+                    in_comment = False
+                continue
+            if "<!--" in line:
+                if "-->" not in line:
+                    in_comment = True
+                continue
             for target in MD_LINK.findall(line):
                 if target.startswith(("http://", "https://", "mailto:", "#")):
                     continue
