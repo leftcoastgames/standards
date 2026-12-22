@@ -96,11 +96,12 @@ def scan(files: list, deny: list) -> list:
         if EXEMPT_MARKER in Path(name).name:
             continue
         path = Path(name)
-        try:
-            if path.resolve() == me:
-                continue
-        except OSError:
-            pass
+        if name.endswith("tools/hygiene_lint.py"):
+            # the gate does not scan itself — its rule table IS the shape
+            # text (the docs_map precedent). Filename-based so it holds on
+            # CI too, where the workflow checks the gate out under
+            # .standards-law/ and the repo carries its own copy.
+            continue
         try:
             with open(path, "rb") as fh:
                 if b"\0" in fh.read(8192):
@@ -122,9 +123,9 @@ def scan(files: list, deny: list) -> list:
                 if pattern.search(line):
                     hits.append(f"{name}:{number}: {label}")
             for literal in deny:
-                # word-boundary match: "emachine" must not fire inside
-                # "Cinemachine" (a vendored addon), while "~"
-                # still matches on the slash boundary
+                # word-boundary match: a machine-name fragment must not
+                # fire inside a longer word, while a path-embedded literal
+                # still matches on the punctuation boundary
                 if re.search(r"(?<![A-Za-z0-9_])" + re.escape(literal) + r"(?![A-Za-z0-9_])", line):
                     hits.append(f"{name}:{number}: denylist literal (value withheld)")
     return hits
