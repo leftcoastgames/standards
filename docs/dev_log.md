@@ -431,3 +431,13 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   PR_MERGE_INTERVAL env for the tests, reds warn while protection
   stays the court) — the founding 405 was #70's first merge attempt.
   The stub grew a stateful gh: UNKNOWN n times, then MERGEABLE.
+
+## 2026-12-23 — the GFI door closes
+
+- #76 the good-first-issue requirement is dropped from the tracker
+  law: the flagships bullet dies, no repo owes a standing GFI, and
+  the label stays reserved for future use. The why: the door-keeping
+  duty bred seeded make-work — #69 withheld glossary terms just so
+  the issue could exist. The terms land separately; the reservation
+  does not survive. Supersedes the flagship clause of the 2026-12-22
+  tracker-law row (decisions.md).
