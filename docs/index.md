@@ -10,4 +10,5 @@ In this directory:
 - [ROADMAP.md](ROADMAP.md) — the Now/Next/Later map
 - [decisions.md](decisions.md) — rulings with dates and the why
 - [dev_log.md](dev_log.md) — the session history
+- [glossary.md](glossary.md) — the fleet's shorthand, one line per term
 - [PROJECT_MAP.md](PROJECT_MAP.md) — the generated map
