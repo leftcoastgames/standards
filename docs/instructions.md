@@ -1,15 +1,13 @@
 # instructions.md — Agent Rules for the standards repository
 
-**mode: build**
-
-class: infra
+class: infrastructure
 
 gates: tests on, map on, comments on, a11y on, credits on
 
 The universal law lives in `AGENTS.md` — this repo owns the source. This
 file adds the standards repo's specifics. (The `class:` line above is
-machine-read by the conformance check: `infra` repos owe the universal
-`docs/` set only — no `PROJECT_MAP.md`.)
+machine-read by the conformance check: `infrastructure` repos owe the
+universal `docs/` set only — no `PROJECT_MAP.md`.)
 
 ## Canon
 

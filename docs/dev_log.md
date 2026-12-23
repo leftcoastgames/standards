@@ -441,3 +441,14 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   the issue could exist. The terms land separately; the reservation
   does not survive. Supersedes the flagship clause of the 2026-12-22
   tracker-law row (decisions.md).
+
+## 2026-12-23 — the category taxonomy replaces modes
+
+- #78 modes die; the `class:` line is the two-token category taxonomy —
+  maintenance (reserved), shipped, production, infrastructure,
+  experimental — plus the optional kind carrying the game bindings
+  (LICENSE.ASSETS, the hero capture). The README Status line becomes
+  `category · state`; readme_lint reads the kind; the verifier accepts
+  both forms — legacy single-token classes warn advisory until the
+  fleet sweep lands. standards converts itself in this PR
+  (class: infrastructure); the topics mirror on github (#74).

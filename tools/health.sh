@@ -131,8 +131,6 @@ PYEOF
         done
         grep -qm1 -E '^class:' "$d/docs/instructions.md" >/dev/null 2>&1 \
                 && ok "class line" || bad "docs/instructions.md lacks the class: line"
-        grep -qm1 -E '\**mode:' "$d/docs/instructions.md" >/dev/null 2>&1 \
-                && ok "mode line" || bad "docs/instructions.md lacks the mode: line"
 
         # the README license section
         grep -q '^## License' "$d/README.md" 2>/dev/null \

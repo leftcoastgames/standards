@@ -9,28 +9,30 @@
 
 ---
 
-## 0. Mode
+## 0. Category
 
-Every repo declares a mode at the top of `docs/instructions.md` — a
-**reference label** describing the repo's posture for the human reader:
+Every repo declares its **category** on the `class:` line at the top of
+`docs/instructions.md` — where the repo sits on the shipping path:
 
-- `mode: build` — active development posture.
-- `mode: learning` — the human is learning the stack; sessions skew
-  toward explanation.
-- `mode: archive` — the repo is dormant.
-- `mode: experimental` — the repo lives in the `experimental/` lane:
-  no specific shape committed.
+- `maintenance` — shipped, but no longer being actively developed
+  (reserved; nothing carries it today).
+- `shipped` — a shipped or deployed product, still actively developed.
+- `production` — plans to ship or deploy in the future.
+- `infrastructure` — supports the fleet (the old `class: infra`).
+- `experimental` — no current plans to ship anything.
 
-**Modes are REFERENCE ONLY and do not affect bot behavior in ANY WAY**
-(ruled 2026-12-19, replacing the old "the mode gates everything below").
-The permission gates, the dev flow, and the gate families apply
-identically in every mode. Where any per-repo text claims a mode is
-"standing law" or gates what the agent may do, **this section overrides
-it.**
+The line is two-token: `class: <category> [<kind>]` — the optional
+**kind** (`game`, `library`, `docs-only`) carries the kind bindings
+(a game owes `LICENSE.ASSETS` and its README hero capture). The line is
+machine-read by the conformance check; the category topics mirror it on
+github. Categories are NOT modes — there is no mode system (ruled
+2026-12-23: modes were reference-only and died; the category is the one
+shipping-status label). The permission gates, the dev flow, and the gate
+families apply identically in every category.
 
 ## 1. Boot order (read at session start, in this order)
 
-1. `docs/instructions.md` — the repo's canonical rules: mode, canon docs,
+1. `docs/instructions.md` — the repo's canonical rules: class, canon docs,
    the `check` command, repo laws. It governs; everything else is detail.
 2. The issue tracker — the active backlog and what's in flight
    (`gh issue list` / `gh issue view`). Issues sequence the present;

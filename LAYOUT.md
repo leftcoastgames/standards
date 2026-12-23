@@ -13,11 +13,11 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 | `SECURITY.md` | from `standards/templates/SECURITY.md` — private vulnerability reporting, never public issues |
 | `LICENSE` | GPL-3.0-or-later (code-bearing repos) or CC-BY-SA-4.0 (docs/asset-only repos) |
 | `LICENSE.ASSETS` | required when the repo ships self-made assets; CC-BY-SA-4.0 + attribution table for third-party |
-| `README.md` | the hero block (`templates/README.md`): H1 + pitch ≤120 chars, hero media under `docs/assets/` (games), exactly one action link in the first ten lines, lane+status, check verb, layout, credits, license — `tools/readme_lint.py` audits it (advisory until the fleet lands #43) |
+| `README.md` | the hero block (`templates/README.md`): H1 + pitch ≤120 chars, hero media under `docs/assets/` (games), exactly one action link in the first ten lines, category+status, check verb, layout, credits, license — `tools/readme_lint.py` audits it (advisory until the fleet lands #43) |
 | `.gitignore` | the universal template (`templates/gitignore`) + the stack's section (`templates/gitignore-<stack>`); always ignores `deploy.local.json`, `.env`, build output |
 | `.gitattributes` | the universal template + the stack's section (eol, lfs where used) |
 | `.editorconfig` | the one true whitespace law |
-| `docs/` | `instructions.md` (mode + canon + check command) · `dev_log.md` · `decisions.md` · `ROADMAP.md` (the standardized skeleton — `templates/ROADMAP.md`; unchecked Now/Next lines cite open issues) · `current_plan.md` (the retired stub pointing at the tracker — `templates/current_plan-stub.md`) · `PROJECT_MAP.md` (generated) · `archive/` — the canon lives here; activity lives in the issue tracker (github issues); other docs kebab-case (naming law) |
+| `docs/` | `instructions.md` (class + canon + check command) · `dev_log.md` · `decisions.md` · `ROADMAP.md` (the standardized skeleton — `templates/ROADMAP.md`; unchecked Now/Next lines cite open issues) · `current_plan.md` (the retired stub pointing at the tracker — `templates/current_plan-stub.md`) · `PROJECT_MAP.md` (generated) · `archive/` — the canon lives here; activity lives in the issue tracker (github issues); other docs kebab-case (naming law) |
 | `.github/workflows/` | `ci.yml` (stack gates + secrets-scan + standards-check + flow-check) · `release.yml` where releases exist |
 | `.github/pull_request_template.md` + `.github/ISSUE_TEMPLATE/` | from `standards/templates/` — the PR gate checklist and the bug/feature forms |
 | `.clineignore` | the universal base (`templates/clineignore`) + the repo's stack noise |
