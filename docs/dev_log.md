@@ -415,3 +415,13 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   Linked from docs/index.md and the README's new-visitor line; the
   docs site grows the trilogy automatically (plain markdown, the
   bank IS the site).
+
+## 2026-12-23 — the merge verb hardens
+
+- #77 the merged branch dies at merge, everywhere: pr.sh deletes the
+  remote ref right after the REST merge (tolerant of already-gone)
+  and protect.sh flips delete_branch_on_merge=true per repo — the
+  header's "delete the branch everywhere" promise is finally true.
+  Contract tests ride tests/test_pr_sh.py: a local bare remote whose
+  path carries github.com/ (satisfying the remote detection), gh
+  stubbed via PATH, and the deletion asserted against the bare.
