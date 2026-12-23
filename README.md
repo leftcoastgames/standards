@@ -62,14 +62,16 @@ Status: infrastructure · the fleet's law repo (class: infrastructure)
 
 1. `.clinerules` → symlink `AGENTS.md`; carry the `CONTRIBUTING.md`
    stub linking the fleet guide.
-2. `docs/instructions.md` declares the mode, the **class** (`game`,
-   `library`, `docs-only`, `infra` — it drives the conformance check), the
-   canon docs, and the `check` verb.
+2. `docs/instructions.md` declares the **class**
+   (`class: <category> [<kind>]` — categories: maintenance, shipped,
+   production, infrastructure, experimental; the optional kind is
+   `game`, `library`, or `docs-only` — it drives the conformance check),
+   the canon docs, and the `check` verb.
 3. Start the dotfiles from `templates/` (plus the stack's gitignore/
    gitattributes section); copy the stack's `ci/ci-<stack>.yml` to
    `.github/workflows/ci.yml`; `.github/dependabot.yml` from
    `templates/dependabot.yml`.
-4. `git config core.hooksPath ../../standards/hooks`
+4. `git config core.hooksPath ../standards/hooks`
 5. `LICENSE` (+ `LICENSE.ASSETS` for game repos) per the licensing law;
    the `docs/` memory set per `LAYOUT.md`.
 6. Branches & tags per `AGENTS.md` §9 (`main` is the trunk; `X.Y.Z` version
