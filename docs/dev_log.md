@@ -432,6 +432,14 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   stays the court) — the founding 405 was #70's first merge attempt.
   The stub grew a stateful gh: UNKNOWN n times, then MERGEABLE.
 
+- #82 the create verb composes the whole body BEFORE the create call:
+  the opened event's snapshot carries the flow-law Closes link, so the
+  gate's snapshot read never races a post-create append (and reruns,
+  which replay the stale payload, heal themselves now). The guard
+  reads title+body; a readable no-commits error replaces the GraphQL
+  shrug; the edit block is gone. Two contract cases: the link rides
+  the create call; a citing body gains no second link.
+
 ## 2026-12-23 — the GFI door closes
 
 - #76 the good-first-issue requirement is dropped from the tracker

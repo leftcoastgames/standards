@@ -15,6 +15,9 @@ from tests.helpers import git_repo
 PR_SH = Path(__file__).resolve().parents[1] / "tools" / "pr.sh"
 
 STUB_GH = """#!/usr/bin/env bash
+if [ -n "${GH_STUB_ARGS:-}" ]; then
+  printf '%s\\n' "$*" >> "$GH_STUB_ARGS"
+fi
 if [ -n "${GH_STUB_STATE:-}" ] && printf '%s' "$*" | grep -q -- '--json mergeable'; then
   n=$(( $(cat "$GH_STUB_STATE" 2>/dev/null || echo 0) + 1 ))
   echo "$n" > "$GH_STUB_STATE"
@@ -27,6 +30,7 @@ if [ -n "${GH_STUB_STATE:-}" ] && printf '%s' "$*" | grep -q -- '--json mergeabl
 fi
 case "$*" in
   *number*) echo 99 ;;
+  *create*) echo 'https://github.com/leftcoastgames/work/pull/99' ;;
   *merge*) echo '{"merged": true, "sha": "deadbeef"}' ;;
   *) echo '{}' ;;
 esac
@@ -142,6 +146,69 @@ class Preflight(unittest.TestCase):
                              interval=1)
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("never settled", proc.stderr)
+
+
+def run_create(work: Path, tmp: Path) -> subprocess.CompletedProcess:
+    """Run pr.sh create with gh stubbed and its calls recorded."""
+    bin_dir = tmp / "bin"
+    bin_dir.mkdir(exist_ok=True)
+    stub_gh, stub_curl = bin_dir / "gh", bin_dir / "curl"
+    stub_gh.write_text(STUB_GH, encoding="utf-8")
+    stub_curl.write_text(STUB_CURL, encoding="utf-8")
+    for stub in (stub_gh, stub_curl):
+        stub.chmod(0o755)
+    env = {
+        "PATH": f"{bin_dir}:/usr/bin:/bin:/usr/local/bin",
+        "HOME": str(tmp),
+        "GIT_AUTHOR_NAME": "fixture", "GIT_AUTHOR_EMAIL": "f@x",
+        "GIT_COMMITTER_NAME": "fixture", "GIT_COMMITTER_EMAIL": "f@x",
+        "GH_STUB_ARGS": str(tmp / "gh_args"),
+    }
+    return subprocess.run(["bash", str(PR_SH), "create"], cwd=work,
+                          env=env, capture_output=True, text=True, check=False)
+
+
+class Create(unittest.TestCase):
+    """The create verb composes the whole body pre-create (#82)."""
+
+    def test_create_composes_the_closes_link_in_the_opened_body(self) -> None:
+        """Issue branches pass Closes #N to the create call itself."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            origin = _bare_origin(tmp)
+            work = git_repo(tmp / "work", {"README.md": "fixture\n"})
+            _git(work, "remote", "add", "origin", str(origin))
+            _git(work, "push", "-u", "origin", "main")
+            _git(work, "checkout", "-b", "99-fix")
+            (work / "change.txt").write_text("the change\n", encoding="utf-8")
+            _git(work, "add", "-A")
+            _git(work, "commit", "-m", "fix: the change")
+            _git(work, "push", "-u", "origin", "99-fix")
+            proc = run_create(work, tmp)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            args = (tmp / "gh_args").read_text(encoding="utf-8")
+            self.assertIn("pr create", args)
+            self.assertIn("Closes #99", args)
+            self.assertNotIn("pr edit", args)
+
+    def test_create_skips_the_link_when_the_body_cites_the_issue(self) -> None:
+        """A commit body already citing #99 gains no duplicate link."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            origin = _bare_origin(tmp)
+            work = git_repo(tmp / "work", {"README.md": "fixture\n"})
+            _git(work, "remote", "add", "origin", str(origin))
+            _git(work, "push", "-u", "origin", "main")
+            _git(work, "checkout", "-b", "99-fix")
+            (work / "change.txt").write_text("the change\n", encoding="utf-8")
+            _git(work, "add", "-A")
+            _git(work, "commit", "-m", "fix: the change", "-m", "addresses #99 directly")
+            _git(work, "push", "-u", "origin", "99-fix")
+            proc = run_create(work, tmp)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            args = (tmp / "gh_args").read_text(encoding="utf-8")
+            self.assertIn("#99", args)
+            self.assertNotIn("Closes #99", args)
 
 
 if __name__ == "__main__":

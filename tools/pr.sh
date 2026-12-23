@@ -5,7 +5,8 @@
 #   pr.sh start <issue#>           open an issue as a linked branch
 #                                  (<N>-kebab-title, Development-linked)
 #   pr.sh create [extra gh args]   push the branch to github + open the PR
-#                                  (issue branches gain Closes #N in the body)
+#                                  (issue branches carry Closes #N in the
+#                                  opened body — composed pre-create, #82)
 #   pr.sh status                   the PR for the current branch + its checks
 #   pr.sh merge                    wait out mergeability (#75), rebase-merge,
 #                                  sync the gitea mirror (the mirror-sync
@@ -49,29 +50,40 @@ create)
 	fi
 	echo "==> pushing $branch to github ($gh_remote)"
 	git push -u "$gh_remote" "$branch"
-	echo "==> opening the PR"
-	gh pr create --repo "leftcoastgames/$repo" --base main --head "$branch" \
-		--fill-first "$@"
-	# the flow law: a branch opened from an issue (pr.sh start — "<N>-slug")
-	# carries Closes #N unless the author already linked one.
+	# the body composes BEFORE the create (#82): the opened event's body
+	# snapshot must already carry the flow-law Closes link — the old
+	# post-create append raced the flow gate's snapshot read, and reruns
+	# replay the stale payload (no self-heal). One call, one body.
+	first_sha="$(git rev-list --reverse "$gh_remote/main"..HEAD | head -1)"
+	if [ -z "$first_sha" ]; then
+		echo "ERROR: no commits between main and $branch — commit first" >&2
+		exit 1
+	fi
+	title="$(git log -1 --format='%s' "$first_sha")"
+	body="$(git log -1 --format='%b' "$first_sha")"
+	full="$title
+$body"
 	case "$branch" in
 		[0-9]*-*)
 			n="${branch%%-*}"
 			case "$n" in
 				''|*[!0-9]*) ;;
 				*)
-					if ! gh pr view "$branch" --repo "leftcoastgames/$repo" \
-						--json body --jq .body | grep -qE '#[0-9]+'; then
-						body="$(gh pr view "$branch" --repo "leftcoastgames/$repo" --json body --jq .body)"
-						gh pr edit "$branch" --repo "leftcoastgames/$repo" \
-							--body "$body
+					# the BODY is what the gate greps and what
+					# closes the issue — a title citation like
+					# "(#N)" in the conventional subject is not
+					# enough. Append unless the body cites #$n.
+					if ! printf '%s' "$body" | grep -qE "#$n([^0-9]|$)"; then
+						body="$body
 Closes #$n"
-						echo "==> linked: Closes #$n"
 					fi
 					;;
 			esac
 			;;
 	esac
+	echo "==> opening the PR"
+	gh pr create --repo "leftcoastgames/$repo" --base main --head "$branch" \
+		--title "$title" --body "$body" "$@"
 	gh pr view "$branch" --repo "leftcoastgames/$repo"
 	;;
 status)
