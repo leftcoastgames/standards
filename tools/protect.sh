@@ -18,11 +18,9 @@ set -euo pipefail
 PROJECTS="${PROJECTS:-$(cd "$(dirname "$0")/../.." && pwd)}"
 GH_OWNER="${GH_OWNER:-leftcoastgames}"
 
-REPOS=(standards)
-for lane in active inactive experimental speculative; do
-	for d in "$PROJECTS/$lane"/*/; do
-		[ -d "${d%/}/.git" ] && REPOS+=("$(basename "${d%/}")")
-	done
+REPOS=()
+for d in "$PROJECTS"/*/; do
+	[ -d "${d%/}/.git" ] && REPOS+=("$(basename "${d%/}")")
 done
 
 for repo in "${REPOS[@]}"; do
