@@ -32,6 +32,9 @@ tools/docs_map.py --check` (the map), `python3 tools/shell_lint.py`
 gate — no tracked junk, no machine shapes), `python3
 tools/readme_lint.py --strict` (the README hero law — this repo
 carries it today; the fleet runs it advisory until green), `python3
+tools/stray_audit.py` (the committed-accident gate — 0-byte strays,
+junk root names, placeholder tails; this repo runs it strict, the
+fleet rides advisory until the sweep lands clean), `python3
 -m unittest discover -s tests` (the harness — stdlib unittest, zero
 deps; the #31 hand-roll), and
 `python3 tools/asset_attribution_check.py` (credits — vacuous here). The conformance check
