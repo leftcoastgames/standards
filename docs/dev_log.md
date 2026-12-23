@@ -352,3 +352,12 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   badge — the token rides `shared/rtd-token`, the API-assigned slug is
   authoritative for badges). standards pilots the import; the other 14
   import as their compliance PRs land the scaffold.
+
+## 2026-12-23 — the fleet glossary
+
+- #54 the glossary lands: `docs/glossary.md` — 16 terms, one line
+  each, alphabetical, pointing at the home that carries the full law
+  (§ refs into AGENTS.md / LAYOUT.md / decisions.md — it indexes, it
+  does not restate). The good-first-issue door stays open per the
+  tracker law: the replacement issue carries the terms this page left
+  for it (the court, the sweep, the flip).
