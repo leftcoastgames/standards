@@ -163,7 +163,9 @@ outside contributor sees, and it is written for them:
   `future` (no commitment yet), `no-issue` (the flow-gate exemption) —
   and GitHub's defaults carry theirs. `good first issue` is reserved
   for work doable without codebase context (a docs fix, a lint rule,
-  a single test); an epic never wears it.
+  a single test); an epic never wears it. No repo owes a standing
+  supply of them (ruled 2026-12-23 — the door-keeping duty bred
+  seeded make-work; the label stays, the obligation is gone).
 - **Titles are imperative + outcome.** "Add an alt-text check to the
   a11y gate" — never the session-journal style ("the 0.5.0 session's
   carried work — the e2e red").
@@ -171,9 +173,6 @@ outside contributor sees, and it is written for them:
   of embedding a bullet backlog that rots.
 - **Duplicates die pointing.** A dupe closes labelled `duplicate`,
   its canonical sibling named in the closing comment.
-- **Flagships keep the door open.** pykrieg, space-vector, blackjacko,
-  chess-the-rts, and standards each hold 1–2 genuinely small,
-  well-described `good first issue`s at all times.
 
 ## 7. Working agreements
 
