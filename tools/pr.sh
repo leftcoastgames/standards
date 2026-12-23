@@ -88,6 +88,10 @@ merge)
 		# when branch protection allows the merge).
 		gh api -X PUT "repos/leftcoastgames/$repo/pulls/$pr_number/merge" \
 			-f merge_method=rebase --jq '{merged: .merged, sha: .sha}'
+		# the merged branch dies at merge, everywhere (#77): the remote
+		# ref goes here, the local one at the end of the verb.
+		git push "$gh_remote" --delete "$branch" >/dev/null 2>&1 \
+			|| echo "    remote branch already gone — nothing to delete"
 	else
 		echo "ERROR: on main — name the branch whose PR to merge is not supported; run from the branch" >&2
 		exit 1
