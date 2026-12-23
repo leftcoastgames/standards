@@ -19,7 +19,7 @@ per-repo sweep issues — readme_lint goes strict once they report clean)
 
 ## Next
 
-- [ ] evaluate full gitea-actions independence (#27) — the syntax is portable; only if github-the-court ever needs to go
+- [x] evaluate full gitea-actions independence (#27) — ruled a rehearsed option; github stays the court, the trigger is named
 
 ## Later
 

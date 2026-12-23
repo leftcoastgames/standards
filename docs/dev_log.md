@@ -337,7 +337,7 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 - #44 the docs-site law: ReadTheDocs everywhere, no exceptions
   (ruled; decisions.md) — the scaffold templates + standards' own
   adoption (.readthedocs.yaml, mkdocs.yml, docs/index.md). The RTD
-  project imports are the owner-side step.
+  project imports are the owner-side-side step.
 - #31 the harness: `tests/` — stdlib unittest, zero deps, 27 tests
   across readme_lint, markdown_lint, release.sh, hygiene_lint, and
   docs_map; `gates: tests on`. The stub debt is paid.
@@ -373,3 +373,14 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   2026-12-22 blackjacko 0.5.0 e2e hunt died to five identical
   `sleep 28; tail` calls; the redesign that saved it is now the fleet
   default.
+
+## 2026-12-23 — the gitea-actions ruling
+
+- #27 evaluated and ruled: github stays the court and the CI plane;
+  gitea stays the read-only pull mirror; full independence is a
+  rehearsed option with a named trigger (github policy/pricing/access
+  forcing the move). The evaluation comment on the issue carries the
+  full cost table — the workflow syntax port is the cheap part; the
+  real cost is protect.sh, pr.sh's merge verb, dependabot, and the
+  public OSS face. The compute was never the question: the runners
+  already live on the homelab.
