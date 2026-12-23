@@ -204,6 +204,23 @@ outside contributor sees, and it is written for them:
   (`standards/tools/pr.sh start <issue>` names and links it) → PR → main.
   The flow gate enforces the PR leg: a conventional title, a kebab-case
   branch, and an issue in the body unless the PR carries `no-issue`.
+- **Background tasks follow the background-wait protocol** (adopted
+  2026-12-23; founding incident: the 2026-12-22 blackjacko 0.5.0 e2e
+  hunt died polling a background run with five identical calls in a
+  row). The three laws:
+  - **Bounded internal loops, early exit** — each wait command loops
+    internally (a few seconds between checks, a bounded budget) and
+    returns the moment the sentinel appears, never one fixed sleep
+    per call; `standards/tools/wait-for.sh <file> <sentinel>
+    [budget-seconds]` is the one-liner.
+  - **Chain follow-ups into the background job** — deterministic next
+    steps (write the verdict, kick the next test, switch the branch)
+    run inside the job itself, so every check-in advances the
+    pipeline rather than idling.
+  - **Never two identical calls in a row** — while anything long runs,
+    every check-in is paired with *different* useful work (reading
+    prior artifacts, doc edits, lint runs), which varies the calls and
+    never trips the loop detector.
 - Design ambiguities: ask, never assume. The canon docs are the canonical
   vision, updateable by the human at any time.
 - **File edits use the editor tools.** Every create/modify of a text file
