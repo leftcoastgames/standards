@@ -425,3 +425,9 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   Contract tests ride tests/test_pr_sh.py: a local bare remote whose
   path carries github.com/ (satisfying the remote detection), gh
   stubbed via PATH, and the deletion asserted against the bare.
+
+- #75 the verb waits out the mergeability race before the REST call:
+  a bounded poll (§7 — early exit on MERGEABLE, PR_MERGE_BUDGET and
+  PR_MERGE_INTERVAL env for the tests, reds warn while protection
+  stays the court) — the founding 405 was #70's first merge attempt.
+  The stub grew a stateful gh: UNKNOWN n times, then MERGEABLE.
