@@ -337,7 +337,7 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 - #44 the docs-site law: ReadTheDocs everywhere, no exceptions
   (ruled; decisions.md) — the scaffold templates + standards' own
   adoption (.readthedocs.yaml, mkdocs.yml, docs/index.md). The RTD
-  project imports are the owner-side-side step.
+  project imports are the owner-side step.
 - #31 the harness: `tests/` — stdlib unittest, zero deps, 27 tests
   across readme_lint, markdown_lint, release.sh, hygiene_lint, and
   docs_map; `gates: tests on`. The stub debt is paid.
