@@ -6,6 +6,8 @@
 #     Required status checks: the real contexts are SET (check where a
 #     check job exists, secrets/gitleaks, standards/conformance, flow/gate;
 #     empty them temporarily if the runners are down).
+#   settings: delete_branch_on_merge=true — merged branches die at merge
+#     on the github side too (#77); pr.sh deletes its own remote refs.
 #   gitea (the private pull mirror): nothing to protect — mirrors are
 #     read-only locally and only mirror-sync writes them (see #26).
 #
@@ -50,6 +52,11 @@ for repo in "${REPOS[@]}"; do
 }
 EOF
 	echo "    github: PR-only, admin-enforced, linear history"
+
+	# ── settings: merged branches die at merge (#77) ──
+	gh api -X PATCH "repos/$GH_OWNER/$repo" -f delete_branch_on_merge=true \
+		>/dev/null 2>&1 || echo "    settings: FAILED to set delete_branch_on_merge"
+	echo "    settings: delete_branch_on_merge=true"
 
 	# ── gitea: nothing to protect ──
 	# Since the mirror wave (#26) the gitea repos are PULL mirrors: they are
