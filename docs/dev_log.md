@@ -361,3 +361,15 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   does not restate). The good-first-issue door stays open per the
   tracker law: the replacement issue carries the terms this page left
   for it (the court, the sweep, the flip).
+
+## 2026-12-23 — the background-wait protocol
+
+- #57 the protocol lands as §7 law: three rules — bounded internal
+  loops with early exit (`tools/wait-for.sh <file> <sentinel>
+  [budget-seconds]` is the one-liner, `tests/test_wait_for.py` the
+  contract), follow-ups chained inside the background job so every
+  check-in advances the pipeline, and never two identical calls in a
+  row. The founding incident is cited in the law itself: the
+  2026-12-22 blackjacko 0.5.0 e2e hunt died to five identical
+  `sleep 28; tail` calls; the redesign that saved it is now the fleet
+  default.
