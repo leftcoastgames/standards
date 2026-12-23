@@ -400,3 +400,18 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   line + the advisory step) rides a one-commit owner-side follow-up —
   the agent's GitHub App token cannot write workflow files. The flip
   to strict is a later deliberate commit once they report clean.
+
+## 2026-12-23 — the standards story
+
+- #63 the public narrative lands on the mkdocs scaffold, three short
+  pages written for the stranger who has never seen the fleet:
+  `docs/the-law.md` (fifteen repos, one human, one rules file
+  symlinked everywhere — what the law covers and why it is written
+  for the bots), `docs/the-gates.md` (the check verb, the five gate
+  families, the reusable workflows, branch protection, and the
+  compliance model), `docs/the-machinery.md` (deploy-lib, the map
+  generators, pr.sh + the private mirror, the toolbox). The
+  disclosure law holds: architecture yes, hosts/ids/schedules no.
+  Linked from docs/index.md and the README's new-visitor line; the
+  docs site grows the trilogy automatically (plain markdown, the
+  bank IS the site).
