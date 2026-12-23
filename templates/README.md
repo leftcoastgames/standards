@@ -15,7 +15,7 @@ Play: <https://where-the-game-runs.example>
 <!-- the docs badge rides here once the ReadTheDocs project exists (#44): -->
 <!-- [![Documentation Status](https://readthedocs.org/projects/<repo>/badge/?version=latest)](https://<repo>.readthedocs.io/en/latest/) -->
 
-Status: <lane> · <mode> · <one-line state>
+Status: <category> · <one-line state>
 
 ## Check
 

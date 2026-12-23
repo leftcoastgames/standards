@@ -49,13 +49,20 @@ CRON = re.compile(
 DUNAWAY = re.compile(r"\b(?:[A-Za-z0-9-]+\.)+dunaway\.io\b")
 
 
+CATEGORIES = {"maintenance", "shipped", "production", "infrastructure",
+              "experimental"}
+
+
 def repo_class(root: Path) -> str:
-    """The class: line from docs/instructions.md, or a stack-based guess."""
+    """The kind from the class: line's category [kind] form, or a guess."""
     inst = root / "docs" / "instructions.md"
     try:
         for line in inst.read_text(encoding="utf-8", errors="replace").splitlines():
             if line.strip().startswith("class:"):
-                return line.split(":", 1)[1].strip()
+                tokens = line.split(":", 1)[1].split()
+                if tokens and tokens[0] in CATEGORIES:
+                    return tokens[1] if len(tokens) > 1 else tokens[0]
+                return tokens[0] if tokens else ""
     except OSError:
         pass
     if (root / "pyproject.toml").exists():
@@ -187,7 +194,7 @@ def main() -> int:
             recommended.append(f"no hero media under docs/assets/ (recommended for {rclass})")
     if not any(n <= STATUS_WINDOW and lines[n - 1].lstrip().startswith("Status:")
                for n in nonempty):
-        recommended.append(f"no Status line within {STATUS_WINDOW} lines (lane · mode · state)")
+        recommended.append(f"no Status line within {STATUS_WINDOW} lines (category · state)")
     if not has_section(lines, nonempty, "License"):
         required.append("no '## License' section")
     if not has_section(lines, nonempty, "Credits"):
