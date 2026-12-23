@@ -384,3 +384,19 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   real cost is protect.sh, pr.sh's merge verb, dependabot, and the
   public OSS face. The compute was never the question: the runners
   already live on the homelab.
+
+## 2026-12-23 — the stray-file audit
+
+- #67 the committed-accident audit: `tools/stray_audit.py` — 0-byte
+  tracked files (`.gitkeep`/`py.typed`/`.gdignore` exempt), junk-named
+  root files (single-token, no extension, the conventional set
+  excepted), and placeholder tails on markdown documents. Wired
+  advisory into standards-check.yml (sparse-checkout gains the tool;
+  the step runs `|| true`) and health.sh, per the compliance model;
+  standards itself runs it strict in the check verb.
+  `tests/test_stray_audit.py` rides the founding cases — the
+  chess-the-rts `bool` and the pykrieg README tail. The fleet sweep
+  (all 15 repos): 13 clean; both hits already carry their issues
+  (pykrieg #5, chess-the-rts #18 — whose body anticipated this very
+  audit). The flip to strict is a later deliberate commit once they
+  report clean.
