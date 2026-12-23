@@ -7,9 +7,10 @@
 #   pr.sh create [extra gh args]   push the branch to github + open the PR
 #                                  (issue branches gain Closes #N in the body)
 #   pr.sh status                   the PR for the current branch + its checks
-#   pr.sh merge                    rebase-merge, sync the gitea mirror (the
-#                                  mirror-sync API — the 10m pull catches up
-#                                  anyway), delete the branch everywhere
+#   pr.sh merge                    wait out mergeability (#75), rebase-merge,
+#                                  sync the gitea mirror (the mirror-sync
+#                                  API — the 10m pull catches up anyway),
+#                                  delete the branch everywhere
 #
 # The court is github (leftcoastgames/<repo> — the folder is the repo
 # name); gitea is the private pull mirror (10m interval). The gitea
@@ -83,6 +84,24 @@ merge)
 	if [ "$branch" != "main" ]; then
 		echo "==> merging PR for $branch (rebase)"
 		pr_number="$(gh pr view "$branch" --repo "leftcoastgames/$repo" --json number --jq .number)"
+		# the pre-flight (#75): mergeability is computed async after a
+		# push — a merge fired inside the window 405s with phantom
+		# conflicts. Bounded wait (§7): early exit on MERGEABLE, env
+		# budget/interval for the tests, protection stays the court.
+		budget="${PR_MERGE_BUDGET:-300}"
+		deadline=$((SECONDS + budget))
+		while :; do
+			read -r mg red <<< "$(gh pr view "$branch" --repo "leftcoastgames/$repo" \
+				--json mergeable,statusCheckRollup --jq \
+				'"\(.mergeable) \([.statusCheckRollup[] | select(.status == "COMPLETED" and .conclusion != "SUCCESS" and .name != null)] | length)"')"
+			[ "$mg" = "MERGEABLE" ] && break
+			[ "$SECONDS" -ge "$deadline" ] && {
+				echo "ERROR: mergeability never settled within ${budget}s (mergeable=$mg, red=$red) — inspect the PR and retry" >&2
+				exit 1
+			}
+			[ "$red" != "0" ] && echo "    ${red} failed check(s) so far — protection still decides"
+			sleep "${PR_MERGE_INTERVAL:-5}"
+		done
 		# The REST endpoint handles the merge directly (gh's GraphQL
 		# mutation refuses UNSTABLE — failing advisory checks — even
 		# when branch protection allows the merge).
