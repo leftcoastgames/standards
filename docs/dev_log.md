@@ -452,3 +452,10 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   both forms — legacy single-token classes warn advisory until the
   fleet sweep lands. standards converts itself in this PR
   (class: infrastructure); the topics mirror on github (#74).
+
+## 2026-12-23 — the glossary catches up
+
+- #69 the three withheld terms land — the court, the sweep, the flip —
+  and the glossary sheds what the wave made stale: class reads the
+  two-token form, flagship loses its tracker duty, and the lane entry
+  (the folders are gone) becomes category. 19 terms, one line each.
