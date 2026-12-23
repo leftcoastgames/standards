@@ -15,8 +15,18 @@ from tests.helpers import git_repo
 PR_SH = Path(__file__).resolve().parents[1] / "tools" / "pr.sh"
 
 STUB_GH = """#!/usr/bin/env bash
+if [ -n "${GH_STUB_STATE:-}" ] && printf '%s' "$*" | grep -q -- '--json mergeable'; then
+  n=$(( $(cat "$GH_STUB_STATE" 2>/dev/null || echo 0) + 1 ))
+  echo "$n" > "$GH_STUB_STATE"
+  if [ "$n" -le "${GH_STUB_UNKNOWN_TIMES:-0}" ]; then
+    echo 'UNKNOWN 0'
+  else
+    echo 'MERGEABLE 0'
+  fi
+  exit 0
+fi
 case "$*" in
-  *view*) echo 99 ;;
+  *number*) echo 99 ;;
   *merge*) echo '{"merged": true, "sha": "deadbeef"}' ;;
   *) echo '{}' ;;
 esac
@@ -27,7 +37,7 @@ STUB_CURL = "#!/usr/bin/env bash\nexit 0\n"
 
 def _bare_origin(tmp: Path) -> Path:
     """A bare origin whose path carries github.com/ for remote detection."""
-    origin = tmp / "github.com" / "leftcoastgames" / "standards.git"
+    origin = (tmp / "github.com" / "leftcoastgames" / "standards.git").resolve()
     origin.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "init", "--bare", "-b", "main", str(origin)],
                    check=True, capture_output=True)
@@ -52,7 +62,8 @@ def merge_fixture(tmp: Path, branch: str = "77-fix") -> Path:
     return work
 
 
-def run_merge(work: Path, tmp: Path) -> subprocess.CompletedProcess:
+def run_merge(work: Path, tmp: Path, unknown_times: int = 0,
+              budget: int = 60, interval: int = 1) -> subprocess.CompletedProcess:
     """Run pr.sh merge with gh and curl stubbed, HOME pointed at tmp."""
     bin_dir = tmp / "bin"
     bin_dir.mkdir(exist_ok=True)
@@ -66,6 +77,10 @@ def run_merge(work: Path, tmp: Path) -> subprocess.CompletedProcess:
         "HOME": str(tmp),
         "GIT_AUTHOR_NAME": "fixture", "GIT_AUTHOR_EMAIL": "f@x",
         "GIT_COMMITTER_NAME": "fixture", "GIT_COMMITTER_EMAIL": "f@x",
+        "GH_STUB_STATE": str(tmp / "gh_state"),
+        "GH_STUB_UNKNOWN_TIMES": str(unknown_times),
+        "PR_MERGE_BUDGET": str(budget),
+        "PR_MERGE_INTERVAL": str(interval),
     }
     return subprocess.run(["bash", str(PR_SH), "merge"], cwd=work,
                           env=env, capture_output=True, text=True, check=False)
@@ -102,6 +117,31 @@ class Merge(unittest.TestCase):
             proc = run_merge(work, tmp)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             self.assertIn("already gone", proc.stdout)
+
+
+class Preflight(unittest.TestCase):
+    """The merge verb waits out the mergeability race (#75)."""
+
+    def test_merge_waits_out_unknown_mergeability(self) -> None:
+        """UNKNOWN twice, then MERGEABLE: the verb polls, then merges."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            work = merge_fixture(tmp)
+            proc = run_merge(work, tmp, unknown_times=2)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertIn('"merged": true', proc.stdout)
+            polls = int((tmp / "gh_state").read_text(encoding="utf-8"))
+            self.assertGreaterEqual(polls, 3)
+
+    def test_merge_fails_loudly_when_never_mergeable(self) -> None:
+        """A budget spent on UNKNOWN fails with a readable verdict."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            work = merge_fixture(tmp)
+            proc = run_merge(work, tmp, unknown_times=9999, budget=2,
+                             interval=1)
+            self.assertNotEqual(proc.returncode, 0)
+            self.assertIn("never settled", proc.stderr)
 
 
 if __name__ == "__main__":
