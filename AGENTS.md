@@ -224,10 +224,17 @@ outside contributor sees, and it is written for them:
     never trips the loop detector.
 - Design ambiguities: ask, never assume. The canon docs are the canonical
   vision, updateable by the human at any time.
-- **File edits use the editor tools.** Every create/modify of a text file
-  goes through the editor tool (or a direct IDE edit) — never shell
-  heredocs, never `python -c` rewrites, never `sed -i`, never `cat > file`.
-  Shell commands read, grep, run, and test; they do not write project files.
+- **File edits use the editor tools — for one-off edits.** Every single
+  create/modify of a text file goes through the editor tool (or a direct
+  IDE edit) — never shell heredocs, never `python -c` rewrites, never
+  `sed -i`, never `cat > file`. The rule guards preference drift: an
+  agent that reaches for a heredoc once tends to prefer it, and one-off
+  shell rewrites are where edits go wrong. **Repeated similar edits are
+  the sanctioned exception** — a bulk rename or mechanical migration
+  over many sites rides a scripted pass (a codemod, `sed`, a heredoc'd
+  script) when the pattern is fixed and the diff is reviewable. Shell
+  commands read, grep, run, and test; beyond that pass, they do not
+  write project files.
 - **Commits carry conventional prefixes** — one concern per commit,
   subject line kept short and human-readable. The canonical types are
   closed and enumerated: `feat`, `fix`, `docs`, `ci`, `standards`,
