@@ -527,3 +527,12 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   standards-check + health.sh per the compliance model; the flip is
   a later deliberate commit. `tests/test_comment_lint.py` pins the
   skins and the parity with projectmap_py and build_project_map.
+
+- #93 the sweep becomes a verb: `tools/sweep.py` walks the tree, runs
+  the three wave rules per repo (the two-token class line,
+  readme_lint strict, comment_lint), and ensures an open issue exists
+  per failing wave — dedupe by title, re-file on regression,
+  --dry-run for the look. health.sh's class check upgrades to the
+  two-token form (legacy warns citing the sweep). standards informs;
+  the repos fix. `tests/test_sweep.py` pins the class rule and the
+  filing behavior over a stubbed gh.

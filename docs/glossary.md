@@ -19,6 +19,6 @@ carries the full law — the glossary indexes, it does not restate.
 - **the one PR verb** — `standards/tools/pr.sh`: start, create, status, merge — the only door into `main`.
 - **pull mirror** — the gitea remotes: pull-only, synced on merge via the mirror-sync API (decisions.md, 2026-12-19).
 - **ruling** — a dated decision with the why, in `docs/decisions.md` (AGENTS.md §6).
-- **the sweep** — the fleet-wide pass that runs a new check across every repo and files one issue per failing repo (decisions.md, 2026-12-22).
+- **the sweep** — the fleet-wide pass that runs a check across every repo and files one issue per failing repo; the verb is `standards/tools/sweep.py` (decisions.md, 2026-12-22).
 - **stub** — a gate family declared `stub(#N)`, passing trivially while citing its open hand-roll issue (AGENTS.md §3).
 - **wave** — a named batch of related work riding one branch; the label marks it in flight (AGENTS.md §6).
