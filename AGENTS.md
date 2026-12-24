@@ -60,7 +60,7 @@ gate fails on violation.
 | TypeScript / JavaScript | `/** name · Produces: … · Consumes: … */` (exactly 3 content lines) | one `/** … */` one-liner directly above; no multi-line docstrings; `constructor` exempt | one-liners only |
 | Rust | 3-line `//!` block (produces / consumes) | one `///` one-liner above every `pub` item (attributes may sit between) | `//` one-liners, one line max; license blocks exempt |
 | Python | 3-line module docstring (name / produces / consumes) | one-line docstring per function/class; full type annotations | comments sparingly; `ruff` + `mypy` are the auditors |
-| Shell (tools/, deploy scripts) | `# <script name> — <purpose>` within the first four lines (a sourced library carries the header without a shebang) | one `#` one-liner above functions | one-liners; `shell_lint.py` is the auditor |
+| Shell (tools/, deploy scripts) | `# <script name> — <purpose>` within the first four lines (a sourced library carries the header without a shebang — and without the exec bit; a shebang script carries the bit) | one `#` one-liner above functions | one-liners; `shell_lint.py` is the auditor |
 
 ## 3. The gate
 

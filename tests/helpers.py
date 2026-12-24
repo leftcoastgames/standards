@@ -4,13 +4,16 @@ import sys
 from pathlib import Path
 
 
-def git_repo(path: Path, files: dict, message: str = "fixture") -> Path:
-    """A git repo at path with files committed; returns the path."""
+def git_repo(path: Path, files: dict, message: str = "fixture",
+             execs: tuple = ()) -> Path:
+    """A git repo at path with files committed; execs are chmodded +x first."""
     path.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         target = path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8")
+    for name in execs:
+        (path / name).chmod(0o755)
 
     def run(*args: str) -> None:
         subprocess.run(args, cwd=path, check=True, capture_output=True)

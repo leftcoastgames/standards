@@ -43,5 +43,9 @@ repo's own tree — the law must pass its own court first.
 
 - The dotfiles at this repo's root are copies of `templates/` — reconcile
   both sides in one edit; never fork them.
+- The `tools/*.py` auditors run through the interpreter (`python3
+  tools/<tool>.py`) and carry no exec bit; shell scripts with a shebang
+  carry the bit, sourced libraries do not (AGENTS.md §2, ruled
+  2026-12-24).
 - The reusable workflows in `.github/workflows/` are called by every repo:
   a change here is fleet-wide. Record it in `docs/dev_log.md`.

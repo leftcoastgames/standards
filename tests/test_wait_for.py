@@ -4,8 +4,9 @@ Produces: subprocess cases for wait-for.sh — the sentinel present at
 rest exits immediately, the sentinel landing mid-wait exits the
 moment it appears, the spent budget fails pointing at the file, and
 missing arguments print the usage.
-Consumes: tools/wait-for.sh under bash, WAIT_FOR_INTERVAL=1 so the
-cases run in seconds instead of the 5s field default.
+Consumes: tools/wait-for.sh invoked directly (the documented form —
+the exec bit is part of the contract, #88), WAIT_FOR_INTERVAL=1 so
+the cases run in seconds instead of the 5s field default.
 """
 import os
 import subprocess
@@ -18,9 +19,9 @@ WAIT = Path(__file__).resolve().parents[1] / "tools" / "wait-for.sh"
 
 
 def run_wait(*args: str) -> subprocess.CompletedProcess:
-    """Run the one-liner with the fast interval; capture without failing."""
+    """Run the one-liner directly (exec bit under test) with the fast interval."""
     env = {**os.environ, "WAIT_FOR_INTERVAL": "1"}
-    return subprocess.run(["bash", str(WAIT), *args], env=env,
+    return subprocess.run([str(WAIT), *args], env=env,
                           capture_output=True, text=True, check=False)
 
 
