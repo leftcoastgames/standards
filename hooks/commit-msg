@@ -1,6 +1,6 @@
 #!/bin/sh
 # commit-msg — the conventional-prefix gate (AGENTS.md §7).
-# Wired fleet-wide via core.hooksPath = ../../standards/hooks.
+# Wired fleet-wide via core.hooksPath = ../standards/hooks.
 # Merge, fixup, squash, and amend commits pass; everything else must
 # open with type(scope): subject from the closed type list.
 

@@ -471,3 +471,19 @@ Append-only. Dated entries: what changed and why — evidence, not law.
 - the projects tree flattens: the lane folders are gone, every repo
   sits at the root — protect.sh discovers git repos at `$PROJECTS/*/`
   (no-issue: local-layout housekeeping riding the taxonomy wave).
+
+## 2026-12-24 — the flat-tree landing
+
+- the move landed on the machine: the four lane folders are gone, every
+  repo sits at `$PROJECTS/<repo>`; `core.hooksPath` retargeted to
+  `../standards/hooks` fleet-wide; the two python venvs rebuilt at the
+  new paths.
+- the law text catches up: LAYOUT.md, the-law.md, README.md, the
+  deploy-lib header, both hook comments, and the docs_map comment read
+  the one-up path (`../standards/…`); health.sh walks `$PROJECTS/*/`
+  (skipping this repo and `shared/`) and checks the one-up symlink and
+  hooksPath.
+- the fleet wave follows: one no-issue PR per repo retargets `AGENTS.md`
+  to `../standards/AGENTS.md` (pykrieg's `.clinerules` joins the law:
+  `AGENTS.md`), and blackjacko/cd50/space-vector source `deploy-lib.sh`
+  one level up; the docs_map carriers re-vendor the updated copy.
