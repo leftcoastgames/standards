@@ -50,10 +50,7 @@ create)
 	fi
 	echo "==> pushing $branch to github ($gh_remote)"
 	git push -u "$gh_remote" "$branch"
-	# the body composes BEFORE the create (#82): the opened event's body
-	# snapshot must already carry the flow-law Closes link — the old
-	# post-create append raced the flow gate's snapshot read, and reruns
-	# replay the stale payload (no self-heal). One call, one body.
+	# the body composes BEFORE the create (#82): the opened event's body snapshot must already carry the flow-law Closes link — the old post-create append raced the gate's snapshot read, and reruns replayed the stale payload. One call, one body.
 	first_sha="$(git rev-list --reverse "$gh_remote/main"..HEAD | head -1)"
 	if [ -z "$first_sha" ]; then
 		echo "ERROR: no commits between main and $branch — commit first" >&2
@@ -69,10 +66,7 @@ $body"
 			case "$n" in
 				''|*[!0-9]*) ;;
 				*)
-					# the BODY is what the gate greps and what
-					# closes the issue — a title citation like
-					# "(#N)" in the conventional subject is not
-					# enough. Append unless the body cites #$n.
+					# the BODY is what the gate greps and what closes the issue — a title citation like "(#N)" is not enough; append unless the body cites #$n.
 					if ! printf '%s' "$body" | grep -qE "#$n([^0-9]|$)"; then
 						body="$body
 Closes #$n"
@@ -96,10 +90,7 @@ merge)
 	if [ "$branch" != "main" ]; then
 		echo "==> merging PR for $branch (rebase)"
 		pr_number="$(gh pr view "$branch" --repo "leftcoastgames/$repo" --json number --jq .number)"
-		# the pre-flight (#75): mergeability is computed async after a
-		# push — a merge fired inside the window 405s with phantom
-		# conflicts. Bounded wait (§7): early exit on MERGEABLE, env
-		# budget/interval for the tests, protection stays the court.
+		# the pre-flight (#75): mergeability is computed async after a push — a merge fired inside the window 405s on phantom conflicts. Bounded wait (§7): early exit on MERGEABLE; protection stays the court.
 		budget="${PR_MERGE_BUDGET:-300}"
 		deadline=$((SECONDS + budget))
 		while :; do
@@ -114,13 +105,10 @@ merge)
 			[ "$red" != "0" ] && echo "    ${red} failed check(s) so far — protection still decides"
 			sleep "${PR_MERGE_INTERVAL:-5}"
 		done
-		# The REST endpoint handles the merge directly (gh's GraphQL
-		# mutation refuses UNSTABLE — failing advisory checks — even
-		# when branch protection allows the merge).
+		# the REST endpoint merges directly (gh's GraphQL mutation refuses UNSTABLE — failing advisory checks — even when protection allows).
 		gh api -X PUT "repos/leftcoastgames/$repo/pulls/$pr_number/merge" \
 			-f merge_method=rebase --jq '{merged: .merged, sha: .sha}'
-		# the merged branch dies at merge, everywhere (#77): the remote
-		# ref goes here, the local one at the end of the verb.
+		# the merged branch dies at merge, everywhere (#77): the remote ref here, the local one at the verb's end.
 		git push "$gh_remote" --delete "$branch" >/dev/null 2>&1 \
 			|| echo "    remote branch already gone — nothing to delete"
 	else
@@ -131,10 +119,7 @@ merge)
 	git fetch "$gh_remote" --prune
 	git checkout main
 	git pull --ff-only "$gh_remote" main
-	# the gitea repos are pull mirrors (10m interval, since the mirror wave);
-	# merge syncs immediately via the mirror-sync API — no local push needed.
-	# The gitea url and owner are topology — they ride shared/gitea.env
-	# (GITEA_URL, GITEA_USER), never this file.
+	# the gitea repos are pull mirrors (10m, since the mirror wave); merge syncs immediately via the mirror-sync API. The gitea url and owner are topology — they ride shared/gitea.env, never this file.
 	if [ -f "$HOME/projects/shared/gitea.env" ]; then
 		. "$HOME/projects/shared/gitea.env"
 	fi
@@ -145,8 +130,7 @@ merge)
 			-H "Authorization: token $(cat "$HOME/projects/shared/gitea-token")" \
 			|| echo "WARN: the gitea mirror-sync call failed (the 10m pull will catch up)"
 	fi
-	# branch tracking: main tracks origin/main only if origin still exists
-	# (mirror repos are pull-only, so the remote is cosmetic now)
+	# branch tracking: main tracks origin/main only if origin still exists (mirror repos are pull-only, so the remote is cosmetic)
 	git branch --set-upstream-to="$gh_remote/main" main 2>/dev/null || true
 	git branch -D "$branch" 2>/dev/null || true
 	echo "==> merged: github main + gitea mirror synced; branch deleted everywhere"

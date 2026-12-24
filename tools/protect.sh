@@ -26,9 +26,7 @@ done
 for repo in "${REPOS[@]}"; do
 	echo "==> protecting $repo"
 
-	# required contexts: every repo now carries a check job (the docs
-	# gate for the docs-only four, the stack gate elsewhere) plus the
-	# three reusable workflows.
+	# required contexts: every repo carries a check job plus the three reusable workflows.
 	case $repo in
 		standards|crossroads|kotoralike|pixelgame|vector-swarm)
 			ctx='"check", "secrets / gitleaks", "standards / conformance", "flow / gate"' ;;
@@ -56,11 +54,7 @@ EOF
 		>/dev/null 2>&1 || echo "    settings: FAILED to set delete_branch_on_merge"
 	echo "    settings: delete_branch_on_merge=true"
 
-	# ── gitea: nothing to protect ──
-	# Since the mirror wave (#26) the gitea repos are PULL mirrors: they are
-	# read-only locally, only mirror-sync writes them, and that write is a
-	# system action that bypasses branch protection anyway. The verb pokes
-	# mirror-sync for immediacy; the 10m pull catches up regardless.
+	# ── gitea: nothing to protect (pull mirrors; only mirror-sync writes, bypassing protection; the verb pokes for immediacy) ──
 done
 
 echo "protected ${#REPOS[@]} repos."

@@ -5,8 +5,8 @@
 # remotes, the symlink chain, the hook path, the canonical dotfiles (as a
 # subset — repo extensions are legal), the gitignore secret block, the
 # class/mode lines, the docs set, the README license section, the baseline
-# tag, the shared-config perms, the standards dotfile mirror, and the
-# map-generator copies.
+# tag, the shared-config perms, the standards dotfile mirror, the
+# map-generator copies, and the comment law (#90).
 #
 #   standards/tools/health.sh          # full report
 #   standards/tools/health.sh -q       # failures only
@@ -19,16 +19,21 @@ QUIET=0
 [ "${1:-}" = "-q" ] && QUIET=1
 FAIL=0
 
+# say — print unless -q.
 say() { [ "$QUIET" -eq 0 ] && echo "$*"; return 0; }
 CUR=""
 LASTHDR=""
+# bad — record one failure under the current repo heading.
 bad() {
         if [ "$LASTHDR" != "$CUR" ]; then echo "## $CUR"; LASTHDR="$CUR"; fi
         echo "  ✗ $*"; FAIL=1;
 }
+# ok — record one pass.
 ok()  { say "  ✓ $*"; }
+# warn — record an advisory finding.
 warn() { say "  ~ $*"; }
 
+# check_repo — run every drift check against one repo directory.
 check_repo() {
         local d="$1" r
         r="$(basename "$d")"
@@ -42,9 +47,7 @@ check_repo() {
                 *) ok "naming: $r" ;;
         esac
 
-        # the remotes follow the folder (the 2026-12-20 layout: origin is the
-        # github ssh primary; the gitea mirror rides its own remote, found by
-        # shape — the owner's name is topology, never law)
+        # the remotes follow the folder (2026-12-20: origin = the github ssh primary; the gitea mirror rides its own remote by shape)
         local o g
         o="$(git -C "$d" remote get-url --push origin 2>/dev/null || true)"
         g="$(git -C "$d" remote get-url --push gitea 2>/dev/null || true)"
@@ -65,8 +68,7 @@ check_repo() {
         [ "$(git -C "$d" config core.hooksPath)" = "../standards/hooks" ] \
                 && ok "hooksPath -> ../standards/hooks" || bad "hooksPath drift"
 
-        # the canonical dotfiles: every template line must be present
-        # (appended repo extensions are legal; missing template lines are not)
+        # the canonical dotfiles: every template line must be present (appended extensions legal, missing ones not)
         local t line
         for t in editorconfig gitattributes; do
                 while IFS= read -r line; do
@@ -87,9 +89,7 @@ check_repo() {
                 || bad ".gitignore lacks the *.log pattern"
         ok "gitignore secret block"
 
-        # the deploy.example schema check (#28): a repo carrying an example must
-        # be valid JSON, placeholder-only (no real values), and its keys must be
-        # a subset of the canonical schema's <repo-name> union
+        # the deploy.example schema check (#28): valid JSON, placeholder-only, keys within the canonical union
         if [ -f "$d/deploy.local.example.json" ]; then
                 ex_out="$(REPO="$r" CANON="$PROJECTS/standards/deploy/deploy.local.example.json" python3 - "$d/deploy.local.example.json" << 'PYEOF' 2>&1
 import json, os, sys
@@ -171,8 +171,7 @@ PYEOF
                 fi
         fi
 
-        # ── the 2026-12-18 rulings wave ──
-        # the .vscode policy: settings.json ignored, never tracked
+        # ── the 2026-12-18 rulings wave: .vscode/settings.json ignored, never tracked ──
         grep -q '^\.vscode/settings\.json$' "$d/.gitignore" 2>/dev/null \
                 || bad ".gitignore lacks the .vscode/settings.json pattern"
         if git -C "$d" ls-files --error-unmatch .vscode/settings.json >/dev/null 2>&1; then
@@ -198,8 +197,7 @@ PYEOF
                 && ok "README credits section" \
                 || bad "README lacks a '## Credits' section"
 
-        # the README hero law (#43) — readme_lint advisory until the fleet
-        # is green (the compliance model: issues per repo, not red gates)
+        # the README hero law (#43) — readme_lint advisory until the fleet is green
         if command -v python3 >/dev/null 2>&1; then
                 readme_n="$(python3 "$PROJECTS/standards/tools/readme_lint.py" --root "$d" 2>&1 \
                         | grep -c '^README.md:' || true)"
@@ -210,8 +208,7 @@ PYEOF
                 fi
         fi
 
-        # the stray-file audit (#67) — advisory until the fleet sweep
-        # lands clean (the compliance model: issues per repo, not red gates)
+        # the stray-file audit (#67) — advisory until the fleet sweep lands clean
         if command -v python3 >/dev/null 2>&1; then
                 stray_n="$(python3 "$PROJECTS/standards/tools/stray_audit.py" --root "$d" 2>&1 \
                         | grep -c '^  ' || true)"
@@ -219,6 +216,17 @@ PYEOF
                         warn "stray_audit: $stray_n committed accident(s)"
                 else
                         ok "stray_audit: clean"
+                fi
+        fi
+
+        # the comment law (#90) — advisory until the fleet sweep lands clean
+        if command -v python3 >/dev/null 2>&1; then
+                comment_n="$(python3 "$PROJECTS/standards/tools/comment_lint.py" --root "$d" 2>&1 \
+                        | grep -c '^  ' || true)"
+                if [ "${comment_n:-0}" -gt 0 ]; then
+                        warn "comment_lint: $comment_n comment-law finding(s)"
+                else
+                        ok "comment_lint: clean"
                 fi
         fi
 
@@ -266,8 +274,7 @@ PYEOF
                 && ok "ci wires the flow gate" \
                 || bad ".github/workflows/ci.yml does not call flow-check.yml"
 
-        # the universal map + the gate manifest (2026-12-19): the map is
-        # required unless the manifest stubs it (tracked debt)
+        # the universal map + the gate manifest (2026-12-19): the map is required unless stubbed
         gates_line="$(grep -m1 -E '^\**gates:' "$d/docs/instructions.md" 2>/dev/null | tr -d '*' | sed -E 's/^gates:[[:space:]]*//')"
         map_stub=0
         case "$gates_line" in *"map stub"*) map_stub=1 ;; esac
@@ -346,8 +353,7 @@ GATES
                 fi
         done
 
-        # version tags must be annotated (the law); lightweight ones are
-        # grandfathered (2026-12-18 ruling) — reported, not failed
+        # version tags must be annotated (the law); pre-standards lightweight ones are grandfathered
         local t
         for t in $(git -C "$d" tag -l 'v*'); do
                 [ "$(git -C "$d" cat-file -t "$t" 2>/dev/null)" = "tag" ] \

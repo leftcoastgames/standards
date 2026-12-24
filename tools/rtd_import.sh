@@ -34,8 +34,7 @@ api() {
 	curl -sf -H "Authorization: Token $t" "$@"
 }
 
-# Slug whose project name matches the repo; empty when not imported yet.
-# limit=100: the API pages at 10 and the fleet sorts past the first page.
+# find_slug <repo> — the slug whose project name matches the repo, empty when not imported; limit=100 (the fleet sorts past page one).
 find_slug() {
 	local repo="$1"
 	api "$API/projects/?limit=100" | python3 -c '

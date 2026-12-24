@@ -36,7 +36,8 @@ a repo's own specifics live in its `docs/instructions.md`.
 - **No secrets, ever** (§5): no keys in code, no tokens in scripts, no
   `.env` committed. Gitleaks guards the door (pre-commit + CI).
 - **Docstrings are the documentation** (§2): one house style per
-  language, audited by the repo's map generator.
+  language, audited fleet-wide by `standards/tools/comment_lint.py`
+  (and by the repo's map generator).
 
 ## Pull requests
 

@@ -1,7 +1,6 @@
-"""The law-repo test harness (#31): stdlib unittest, zero dependencies.
-
-Importing this package puts tools/ on sys.path so the test modules can
-import the auditors directly.
+"""__init__.py — the law-repo test harness (#31): stdlib unittest, no deps.
+Importing this package puts tools/ on sys.path for the test modules.
+The auditors become importable directly by the test files.
 """
 import sys
 from pathlib import Path

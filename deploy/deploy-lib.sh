@@ -85,8 +85,7 @@ cf_purge() {
 	esac
 }
 
-# config_get_opt <repo> <key> — like config_get, but empty + silent when
-# absent. For optional keys (e.g. verifyUrl); required keys use config_get.
+# config_get_opt <repo> <key> — like config_get, but empty + silent when absent; for optional keys (verifyUrl).
 config_get_opt() {
 	local repo="$1" key="$2" val=""
 	for cfg in "./deploy.local.json" "$PROJECTS_SHARED/deploy.local.json"; do
@@ -99,9 +98,7 @@ config_get_opt() {
 	return 0
 }
 
-# itch_push <repo> <local-dir> <channel> — butler ships the build to itch.io.
-# itchUser/itchGame/butlerApiKey resolve via config_get; the api key lives
-# in the SHARED config only — never in a repo.
+# itch_push <repo> <local-dir> <channel> — butler ships to itch.io; the api key rides the SHARED config only, never a repo.
 itch_push() {
 	local repo="$1" dir="$2" channel="$3"
 	local user game key

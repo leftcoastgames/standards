@@ -1,11 +1,6 @@
 """test_readme_lint.py — the hero-law auditor's rules, on fixtures.
-
-Produces: unittest cases for readme_lint's helpers (class scoping, the
-action-link forms, trailing junk, the ops classes) and end-to-end
---strict runs against fixture repos (a good readme passes strict; the
-ops and junk classes fail it).
-Consumes: tools/readme_lint.py via the tests package path and
-tests.helpers.git_repo for the throwaway repos.
+Cases for the class scoping, action links, trailing junk, ops classes.
+End-to-end strict runs: a good readme passes, the leak classes fail.
 """
 import tempfile
 import unittest

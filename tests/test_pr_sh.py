@@ -1,9 +1,6 @@
 """test_pr_sh.py — the merge verb's contract.
-
-Produces: subprocess cases for pr.sh merge — the merged branch is
-deleted from the remote, and an already-gone remote branch is tolerated.
-Consumes: tools/pr.sh under bash, tests.helpers.git_repo, a stubbed gh
-plus curl on PATH, and a local bare remote whose path carries github.com/.
+The merged branch is deleted from the remote; an already-gone branch is tolerated.
+Runs under a stubbed gh plus curl against a bare origin at a github.com/ path.
 """
 import subprocess
 import tempfile
@@ -49,6 +46,7 @@ def _bare_origin(tmp: Path) -> Path:
 
 
 def _git(repo: Path, *args: str) -> None:
+    """Run one git command in the fixture repo."""
     subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
 
 

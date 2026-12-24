@@ -51,7 +51,10 @@ families apply identically in every category.
 ## 2. The comment law (one law, four skins)
 
 Every source module and every function is documented the same way, in the
-language's native syntax. The repo's map generator audits this law; the
+language's native syntax. **Every tracked script file — any language, any
+directory — wears its skin**: `standards/tools/comment_lint.py` audits
+them all (vendored third-party code is exempt, like third-party assets),
+and the per-stack rows below are the skin reference, not the scope. The
 gate fails on violation.
 
 | Language | Module header (exactly 3 lines) | Per function/class | Inside bodies |
@@ -59,7 +62,7 @@ gate fails on violation.
 | GDScript | `## name` · `## Produces: …` · `## Consumes: …` | exactly one `##` line directly above | single `#` one-liners only, never 2+ consecutive |
 | TypeScript / JavaScript | `/** name · Produces: … · Consumes: … */` (exactly 3 content lines) | one `/** … */` one-liner directly above; no multi-line docstrings; `constructor` exempt | one-liners only |
 | Rust | 3-line `//!` block (produces / consumes) | one `///` one-liner above every `pub` item (attributes may sit between) | `//` one-liners, one line max; license blocks exempt |
-| Python | 3-line module docstring (name / produces / consumes) | one-line docstring per function/class; full type annotations | comments sparingly; `ruff` + `mypy` are the auditors |
+| Python | 3-line module docstring (name, then two lines of purpose — starting on the opening quotes; no keyword framing) | one-line docstring per function/class, summary on the opening quotes; full type annotations | comments sparingly; `ruff` + `mypy` audit types, `comment_lint.py` audits the docstrings |
 | Shell (tools/, deploy scripts) | `# <script name> — <purpose>` within the first four lines (a sourced library carries the header without a shebang — and without the exec bit; a shebang script carries the bit) | one `#` one-liner above functions | one-liners; `shell_lint.py` is the auditor |
 
 ## 3. The gate
@@ -84,7 +87,7 @@ gate fails on violation.
   no `off`. The per-stack meanings live in `LAYOUT.md`'s gate table;
   the shared auditors live in `standards/tools/` (`markdown_lint`,
   `docs_map`, `asset_attribution_check`, `godot_a11y_audit`,
-  `shell_lint`). standards-check and health.sh fail an incomplete
+  `comment_lint`). standards-check and health.sh fail an incomplete
   manifest or a stub whose issue is closed.
 
 ## 4. The deploy ritual

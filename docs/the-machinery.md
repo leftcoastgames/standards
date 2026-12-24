@@ -53,8 +53,9 @@ nothing pushes to it.
   verifying the tag agrees with the manifest version; never by memory.
 - `protect.sh` — applies the branch-protection rules across the fleet.
 - `health.sh` — the whole-tree drift auditor ([the gates](the-gates.md)).
-- The lint family — markdown, README hero, shell, hygiene, and the
-  committed-accident audit — shared source, fleet-wide teeth.
+- The lint family — markdown, README hero, comment-law, shell,
+  hygiene, and the committed-accident audit — shared source,
+  fleet-wide teeth.
 - `godot_watch.py` — a scheduled watcher that files an issue when a
   newer stable engine ships, because the one dependency ecosystem
   with no automated watcher is a game engine.

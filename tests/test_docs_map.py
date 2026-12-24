@@ -1,9 +1,6 @@
 """test_docs_map.py — the docs-map generator's extraction rules.
-
-Produces: unittest cases for docs_map's first_heading and first_comment
-against fixture files (h1 extraction, the shebang exception, the
-fallback stem).
-Consumes: tools/docs_map.py via the tests package path.
+Cases for first_heading and first_comment against fixture files.
+The h1 extraction, the shebang exception, and the fallback stem.
 """
 import sys
 import tempfile
