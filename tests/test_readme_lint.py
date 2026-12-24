@@ -57,18 +57,59 @@ class ClassScoping(unittest.TestCase):
             self.assertEqual(readme_lint.repo_class(root), "library")
 
 
+class CategoryRead(unittest.TestCase):
+    """repo_category reads the two-token form; legacy reads empty."""
+
+    def test_two_token_form_reads_category(self) -> None:
+        """class: shipped game reads the shipped category."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "docs" / "instructions.md").write_text("class: shipped game\n")
+            self.assertEqual(readme_lint.repo_category(root), "shipped")
+
+    def test_legacy_class_reads_empty(self) -> None:
+        """The legacy single-token class carries no category claim."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "docs" / "instructions.md").write_text("class: game\n")
+            self.assertEqual(readme_lint.repo_category(root), "")
+
+
 class ActionLinks(unittest.TestCase):
     """The per-class action-link forms inside the ten-line window."""
 
-    def test_game_play_link(self) -> None:
-        """A Play line with a URL satisfies the game class."""
+    def test_shipped_game_play_link(self) -> None:
+        """A Play line with a URL satisfies a shipped game."""
         lines = ["# T", "", "Play: https://x.example"]
-        self.assertEqual(readme_lint.action_ok(lines, "game"), "")
+        self.assertEqual(readme_lint.action_ok(lines, "game", "shipped"), "")
 
-    def test_game_without_play_finds(self) -> None:
-        """A game README with no Play link is a finding."""
-        lines = ["# T", "", "Download: https://x.example"]
-        self.assertIn("no game-class action link", readme_lint.action_ok(lines, "game"))
+    def test_shipped_game_steam_link(self) -> None:
+        """A Steam store line satisfies a shipped game without the word play."""
+        lines = ["# T", "", "Wishlist on Steam: https://store.steampowered.com/app/123"]
+        self.assertEqual(readme_lint.action_ok(lines, "game", "shipped"), "")
+
+    def test_shipped_game_itch_host(self) -> None:
+        """An itch.io URL counts as a launch link on its host alone."""
+        lines = ["# T", "", "https://fixture.itch.io/fixture"]
+        self.assertEqual(readme_lint.action_ok(lines, "game", "shipped"), "")
+
+    def test_shipped_game_docs_link_finds(self) -> None:
+        """A docs link is not a launch link for a shipped game."""
+        lines = ["# T", "", "Docs: https://x.example"]
+        self.assertIn("no launch link", readme_lint.action_ok(lines, "game", "shipped"))
+
+    def test_unshipped_game_generic_link_passes(self) -> None:
+        """An undeployed game owes the generic one link, not a launch link."""
+        lines = ["# T", "", "Docs: https://x.example"]
+        self.assertEqual(readme_lint.action_ok(lines, "game", "experimental"), "")
+
+    def test_unshipped_game_without_link_finds(self) -> None:
+        """A game README with no link at all is still a finding."""
+        lines = ["# T", "", "Built with Godot 4.7."]
+        self.assertIn("no game-class action link",
+                      readme_lint.action_ok(lines, "game", "experimental"))
 
     def test_library_pip_install(self) -> None:
         """pip install satisfies the library class."""
@@ -121,6 +162,34 @@ class EndToEnd(unittest.TestCase):
             root = git_repo(Path(tmp) / "repo", {
                 "README.md": GOOD_README,
                 "docs/instructions.md": "class: infra\n",
+            })
+            proc = run_tool(TOOLS / "readme_lint.py", "--root", str(root), "--strict", cwd=root)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_shipped_game_steam_readme_passes_strict(self) -> None:
+        """A shipped game with a Steam launch link and a hero capture exits 0."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = git_repo(Path(tmp) / "repo", {
+                "README.md": "# Fixture\n\nA pitch line for the fixture repo.\n\n"
+                             "Wishlist on Steam: https://store.steampowered.com/app/123\n\n"
+                             "![What it looks like](docs/assets/hero.png)\n\n"
+                             "## Credits\n\nSelf-made.\n\n## License\n\nGPL-3.0-or-later.\n",
+                "docs/instructions.md": "class: shipped game\n",
+                "docs/assets/hero.png": "png",
+            })
+            proc = run_tool(TOOLS / "readme_lint.py", "--root", str(root), "--strict", cwd=root)
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_undeployed_game_docs_link_passes_strict(self) -> None:
+        """An experimental game needs the generic link, not a launch link."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = git_repo(Path(tmp) / "repo", {
+                "README.md": "# Fixture\n\nA pitch line for the fixture repo.\n\n"
+                             "Docs: https://fixture.example\n\n"
+                             "![What it looks like](docs/assets/hero.png)\n\n"
+                             "## Credits\n\nSelf-made.\n\n## License\n\nGPL-3.0-or-later.\n",
+                "docs/instructions.md": "class: experimental game\n",
+                "docs/assets/hero.png": "png",
             })
             proc = run_tool(TOOLS / "readme_lint.py", "--root", str(root), "--strict", cwd=root)
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)

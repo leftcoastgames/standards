@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """readme_lint.py — the README hero-law auditor (#43) with ops classes (#46).
-Audits the hero block, the required sections, and the runbook-leak classes.
+Audits the launch link, the hero block, the required sections, and ops leaks.
 --strict exits 1 on required findings; the default is warn-mode until green.
 """
 import re
@@ -38,19 +38,40 @@ DUNAWAY = re.compile(r"\b(?:[A-Za-z0-9-]+\.)+dunaway\.io\b")
 CATEGORIES = {"maintenance", "shipped", "production", "infrastructure",
               "experimental"}
 
+# The launch-link rule (2026-12-24): only a `shipped` game owes a
+# play/store URL; the line counts when it names a launch action or
+# points at a store host. Everyone else takes the generic one link.
+LAUNCH_WORD = re.compile(
+    r"\b(play|steam|store|wishlist|itch|buy|download|get it|available)\b",
+    re.IGNORECASE)
+LAUNCH_HOSTS = ("store.steampowered.com", ".itch.io")
 
-def repo_class(root: Path) -> str:
-    """The kind from the class: line's category [kind] form, or a guess."""
+
+def class_tokens(root: Path) -> list:
+    """The tokens after the class: line, or [] when absent."""
     inst = root / "docs" / "instructions.md"
     try:
         for line in inst.read_text(encoding="utf-8", errors="replace").splitlines():
             if line.strip().startswith("class:"):
-                tokens = line.split(":", 1)[1].split()
-                if tokens and tokens[0] in CATEGORIES:
-                    return tokens[1] if len(tokens) > 1 else tokens[0]
-                return tokens[0] if tokens else ""
+                return line.split(":", 1)[1].split()
     except OSError:
         pass
+    return []
+
+
+def repo_category(root: Path) -> str:
+    """The category token of the class: line, or '' on the legacy form."""
+    tokens = class_tokens(root)
+    return tokens[0] if tokens and tokens[0] in CATEGORIES else ""
+
+
+def repo_class(root: Path) -> str:
+    """The kind from the class: line's category [kind] form, or a guess."""
+    tokens = class_tokens(root)
+    if tokens and tokens[0] in CATEGORIES:
+        return tokens[1] if len(tokens) > 1 else tokens[0]
+    if tokens:
+        return tokens[0]
     if (root / "pyproject.toml").exists():
         return "library"
     if (root / "godot" / "project.godot").exists():
@@ -58,18 +79,22 @@ def repo_class(root: Path) -> str:
     return "docs-only"
 
 
-def action_ok(lines: list, rclass: str) -> str:
-    """Empty when an in-class action link sits in the first ten lines."""
+def action_ok(lines: list, rclass: str, category: str = "") -> str:
+    """Empty when the class's action link sits in the first ten lines."""
+    shipped_game = rclass == "game" and category == "shipped"
     for line in lines[:ACTION_WINDOW]:
         has_url = bool(URL.search(line))
-        if rclass == "game":
-            if re.search(r"\bplay\b", line, re.IGNORECASE) and has_url:
+        if shipped_game:
+            if has_url and (LAUNCH_WORD.search(line)
+                            or any(host in line for host in LAUNCH_HOSTS)):
                 return ""
         elif rclass == "library":
             if "pip install" in line:
                 return ""
         elif has_url or MD_LINK.search(line):
             return ""
+    if shipped_game:
+        return "no launch link in the first ten lines (a shipped game owes a play/store URL)"
     return f"no {rclass}-class action link in the first ten lines"
 
 
@@ -149,6 +174,7 @@ def main() -> int:
     required: list = []
     recommended: list = []
     rclass = repo_class(root)
+    category = repo_category(root)
     nonempty = [n for n, line in enumerate(lines, 1) if line.strip()]
     if not nonempty:
         print("README.md: empty")
@@ -167,7 +193,7 @@ def main() -> int:
         required.append(f"{PITCH_WINDOW}: no pitch line within three lines")
     elif len(pitch) > PITCH_MAX:
         required.append(f"{pitch_line}: pitch exceeds {PITCH_MAX} chars ({len(pitch)})")
-    act = action_ok(lines, rclass)
+    act = action_ok(lines, rclass, category)
     if act:
         required.append(f"1-{ACTION_WINDOW}: {act}")
     referenced, exists = hero_media(lines, root)
