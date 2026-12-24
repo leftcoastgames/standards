@@ -1,6 +1,6 @@
 """test_vendor_sh.py — the re-vendor verb's copy, add, and drift behavior.
-A fixture law repo with canonical tools against a fixture repo carrying a
-stale copy; --check reports, the refresh updates, names add explicitly.
+A fixture law repo with canonical tools meets a repo carrying a stale copy.
+--check reports drift, the refresh updates, and named tools add explicitly.
 """
 import os
 import subprocess
