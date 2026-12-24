@@ -13,7 +13,7 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 | `SECURITY.md` | from `standards/templates/SECURITY.md` — private vulnerability reporting, never public issues |
 | `LICENSE` | GPL-3.0-or-later (code-bearing repos) or CC-BY-SA-4.0 (docs/asset-only repos) |
 | `LICENSE.ASSETS` | required when the repo ships self-made assets; CC-BY-SA-4.0 + attribution table for third-party |
-| `README.md` | the hero block (`templates/README.md`): H1 + pitch ≤120 chars, hero media under `docs/assets/` (games), exactly one action link in the first ten lines, category+status, check verb, layout, credits, license — `tools/readme_lint.py` audits it (advisory until the fleet lands #43) |
+| `README.md` | the hero block (`templates/README.md`): H1 + pitch ≤120 chars, hero media under `docs/assets/` (games), exactly one action link in the first ten lines (shipped games: a play/store link — Steam, itch, or the play domain; libraries: `pip install`; everything else — undeployed games included — the one entry link), category+status, check verb, layout, credits, license — `tools/readme_lint.py` audits it (advisory until the fleet lands #43) |
 | `.gitignore` | the universal template (`templates/gitignore`) + the stack's section (`templates/gitignore-<stack>`); always ignores `deploy.local.json`, `.env`, build output |
 | `.gitattributes` | the universal template + the stack's section (eol, lfs where used) |
 | `.editorconfig` | the one true whitespace law |

@@ -8,8 +8,9 @@
      ![What <repo-name> looks like](docs/assets/hero.png) -->
 
 <!-- exactly ONE action link lives in the first ten lines:
-     games: Play: <url> — libraries: pip install <package> —
-     vaults/infra: the entry-point link -->
+     shipped games: Play: <url> or Wishlist on Steam: <url> — libraries:
+     pip install <package> — everything else (undeployed games, vaults,
+     infra): the one entry link -->
 Play: <https://where-the-game-runs.example>
 
 <!-- the docs badge rides here once the ReadTheDocs project exists (#44): -->

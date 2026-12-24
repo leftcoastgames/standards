@@ -536,3 +536,26 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   two-token form (legacy warns citing the sweep). standards informs;
   the repos fix. `tests/test_sweep.py` pins the class rule and the
   filing behavior over a stubbed gh.
+
+## 2026-12-24 — the launch-link rule, the vendor verb, the hardened fetch
+
+- #95 the fleet gitleaks config stops riding an unauthenticated raw
+  fetch: the per-IP hourly limit (60/h) met tonight's fleet volume and
+  HTML 404/429 pages poisoned the scan (four red jobs in ten minutes).
+  secrets-scan.yml now sparse-checkouts standards — authenticated, the
+  standards-check shape — validates the TOML ([extend] header) before
+  the scan trusts it, and the gitleaks download retries.
+- The launch-link rule is scoped by category (the owner's ruling):
+  `shipped` games owe a play/store URL in the hero block — Steam, itch,
+  wishlist, download, and the play domains all count — while every
+  other repo (undeployed games, docs-only, infra) owes the generic one
+  action link. `readme_lint.repo_category` reads the two-token class
+  line; `action_ok` takes the category. `tests/test_readme_lint.py`
+  pins the Steam/itch/undeployed cases end to end.
+- `tools/vendor.sh` — the re-vendor verb. Repos carry copies of the
+  canonical tools (CI executes them on a lone checkout; symlinks would
+  dangle), and the copies drift: tonight's comment-wave findings live
+  mostly in stale copies of clean tools. The verb refreshes the copies
+  a repo already carries, adds named tools explicitly, --check reports
+  drift, --all sweeps the fleet. `tests/test_vendor_sh.py` pins the
+  copy, add, and drift behavior.
