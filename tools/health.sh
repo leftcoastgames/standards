@@ -129,8 +129,21 @@ PYEOF
         for f in docs/instructions.md docs/dev_log.md docs/decisions.md; do
                 [ -f "$d/$f" ] || bad "missing $f"
         done
-        grep -qm1 -E '^class:' "$d/docs/instructions.md" >/dev/null 2>&1 \
-                && ok "class line" || bad "docs/instructions.md lacks the class: line"
+        # the class line: two-token (category [kind]); legacy warns via the sweep
+        cls="$(grep -m1 -E '^\**class:' "$d/docs/instructions.md" 2>/dev/null | tr -d '*' | sed -E 's/^class:[[:space:]]*//')"
+        cat="${cls%% *}"; kind=""
+        case "$cls" in *\ *) kind="${cls##* }" ;; esac
+        case "$cat" in
+                game|library|docs-only|infra)
+                        warn "class: $cls is legacy — the sweep's issue tracks the two-token flip" ;;
+                maintenance|shipped|production|infrastructure|experimental)
+                        case "$kind" in
+                                ''|game|library|docs-only) ok "class line ($cls)" ;;
+                                *) bad "class kind '$kind' is off the taxonomy" ;;
+                        esac ;;
+                '') bad "docs/instructions.md lacks the class: line" ;;
+                *) bad "class: '$cls' is off the taxonomy" ;;
+        esac
 
         # the README license section
         grep -q '^## License' "$d/README.md" 2>/dev/null \

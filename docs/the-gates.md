@@ -49,7 +49,9 @@ in CI) while a sweep files one issue per failing repo; the flip to
 strict is a deliberate later commit once the fleet reports clean.
 That model exists because the alternative was learned the hard way: a
 hard landing reddens every repo's required checks in one merge, and a
-red main blocks all other work.
+red main blocks all other work. The sweep is a verb —
+`standards/tools/sweep.py` walks the tree and keeps one issue open
+per failing repo and wave.
 
 ## The local mirror of the gate
 

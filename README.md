@@ -48,8 +48,9 @@ Status: infrastructure · the fleet's law repo (class: infrastructure)
   mixed Rust+GDScript workspace),
   `kebab_docs.py` (the doc rename + wikilink-relink migration tool),
   `comment_lint.py` (the comment-law auditor — every tracked script,
-  any language, #90), `health.sh`, the tree-wide drift auditor,
-  `pr.sh` — the one PR verb
+  any language, #90), `sweep.py` (the fleet sweep — one issue per
+  non-conforming repo and wave, #93), `health.sh`, the tree-wide
+  drift auditor, `pr.sh` — the one PR verb
   (start / create / status / merge; issue-linked branches; rebase-merge;
   syncs the gitea mirror), `protect.sh`, the branch-protection applier,
   `release.sh` — the tag-at-release helper (§9), and `rtd_import.sh` —

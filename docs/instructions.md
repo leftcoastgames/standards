@@ -48,5 +48,9 @@ repo's own tree — the law must pass its own court first.
   tools/<tool>.py`) and carry no exec bit; shell scripts with a shebang
   carry the bit, sourced libraries do not (AGENTS.md §2, ruled
   2026-12-24).
+- The fleet sweep is a verb: `python3 tools/sweep.py` (`--dry-run`
+  first) walks the projects tree and keeps one issue open per
+  non-conforming repo and wave — class, README, comments (#93). A
+  deliberate act like `health.sh`, never part of the check verb.
 - The reusable workflows in `.github/workflows/` are called by every repo:
   a change here is fleet-wide. Record it in `docs/dev_log.md`.
