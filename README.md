@@ -48,7 +48,9 @@ Status: infrastructure · the fleet's law repo (class: infrastructure)
   mixed Rust+GDScript workspace),
   `kebab_docs.py` (the doc rename + wikilink-relink migration tool),
   `comment_lint.py` (the comment-law auditor — every tracked script,
-  any language, #90), `sweep.py` (the fleet sweep — one issue per
+  any language, #90), `vendor.sh` (the re-vendor verb — refreshes the
+  copies repos carry of the canonical tools; `--check` reports drift),
+  `sweep.py` (the fleet sweep — one issue per
   non-conforming repo and wave, #93), `health.sh`, the tree-wide
   drift auditor, `pr.sh` — the one PR verb
   (start / create / status / merge; issue-linked branches; rebase-merge;
