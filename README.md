@@ -17,7 +17,7 @@ Status: infrastructure · the fleet's law repo (class: infrastructure)
 
 - `AGENTS.md` — the universal agent conventions. **One file, every repo**:
   each repo's `.clinerules` is a symlink to this file
-  (`../../standards/AGENTS.md`), so an edit here updates everything.
+  (`../standards/AGENTS.md`), so an edit here updates everything.
 - `LAYOUT.md` — the folder-layout law (per-stack shapes, naming).
 - `.github/workflows/secrets-scan.yml` — **reusable** gitleaks workflow;
   every repo calls it. This is the universal leak gate.

@@ -60,10 +60,10 @@ check_repo() {
         # the symlink chain + the hook path
         [ "$(readlink "$d/.clinerules" 2>/dev/null)" = "AGENTS.md" ] \
                 && ok ".clinerules -> AGENTS.md" || bad ".clinerules must symlink AGENTS.md"
-        [ "$(readlink "$d/AGENTS.md" 2>/dev/null)" = "../../standards/AGENTS.md" ] \
-                && ok "AGENTS.md -> ../../standards/AGENTS.md" || bad "the AGENTS.md symlink is off"
-        [ "$(git -C "$d" config core.hooksPath)" = "../../standards/hooks" ] \
-                && ok "hooksPath -> ../../standards/hooks" || bad "hooksPath drift"
+        [ "$(readlink "$d/AGENTS.md" 2>/dev/null)" = "../standards/AGENTS.md" ] \
+                && ok "AGENTS.md -> ../standards/AGENTS.md" || bad "the AGENTS.md symlink is off"
+        [ "$(git -C "$d" config core.hooksPath)" = "../standards/hooks" ] \
+                && ok "hooksPath -> ../standards/hooks" || bad "hooksPath drift"
 
         # the canonical dotfiles: every template line must be present
         # (appended repo extensions are legal; missing template lines are not)
@@ -368,12 +368,15 @@ GATES
         fi
 }
 
+# the tree is flat (2026-12-23): every repo sits at $PROJECTS, one level
+# per repo — the same discovery protect.sh uses. standards is audited
+# separately below; shared/ is not a repo.
 say "# health: the projects tree"
-for lane in active inactive speculative experimental; do
-        for d in "$PROJECTS/$lane"/*/; do
-                [ -d "$d" ] || continue
-                check_repo "${d%/}"
-        done
+for d in "$PROJECTS"/*/; do
+        [ -d "$d" ] || continue
+        case "$(basename "${d%/}")" in standards|shared) continue ;; esac
+        [ -d "$d/.git" ] || continue
+        check_repo "${d%/}"
 done
 
 # the standards repo: its dotfiles mirror the templates exactly

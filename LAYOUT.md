@@ -7,7 +7,7 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 
 | Entry | Law |
 |:---|:---|
-| `AGENTS.md` | symlink → `../../standards/AGENTS.md` (vendored copy only when a fork leaves the projects tree) |
+| `AGENTS.md` | symlink → `../standards/AGENTS.md` (vendored copy only when a fork leaves the projects tree) |
 | `.clinerules` | symlink → `AGENTS.md` (the Cline entry point) |
 | `CONTRIBUTING.md` | a stub linking the fleet guide, `standards/templates/CONTRIBUTING.md` |
 | `SECURITY.md` | from `standards/templates/SECURITY.md` — private vulnerability reporting, never public issues |

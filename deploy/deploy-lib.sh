@@ -1,7 +1,7 @@
 # deploy/deploy-lib.sh — the deploy ritual as a library.
 #
 # Repos source this from their own thin deploy.sh:
-#   . "$(git rev-parse --show-toplevel)/../../standards/deploy/deploy-lib.sh"
+#   . "$(git rev-parse --show-toplevel)/../standards/deploy/deploy-lib.sh"
 #   config_get blackjacko target        # repo deploy.local.json → shared
 #   announce && gitleaks_precheck && build && ship_rsync deploy/ "$TARGET" \
 #     && verify_url "$URL" && cf_purge "$TOKEN" "$ZONE"

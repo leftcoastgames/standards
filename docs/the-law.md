@@ -13,7 +13,7 @@ the fleet behaves. Each repo carries two symlinks:
 
 ```
 .clinerules -> AGENTS.md
-AGENTS.md   -> ../../standards/AGENTS.md
+AGENTS.md   -> ../standards/AGENTS.md
 ```
 
 Edit the law once, in the `standards` repo, and every repo's working

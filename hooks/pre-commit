@@ -1,6 +1,6 @@
 #!/bin/sh
 # The leak gate at the door: no staged change may introduce a secret.
-# Wired into every repo via: git config core.hooksPath ../../standards/hooks
+# Wired into every repo via: git config core.hooksPath ../standards/hooks
 # Install gitleaks (see standards README) — a missing gitleaks is a warning,
 # not an excuse. The shared config (../.gitleaks.toml) carries the fleet's
 # allowlists; fall back to the defaults if it is missing.
