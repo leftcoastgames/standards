@@ -253,6 +253,7 @@ def check_rs(rel: str, lines: list) -> list:
     while head < 4 and head < len(lines) and re.match(r"\s*#!\[", lines[head]):
         head += 1  # inner attributes may sit before the module header
     def at(offset: int) -> bool:
+        """True when the offset line opens with //!."""
         return offset < len(lines) and lines[offset].lstrip().startswith("//!")
     if not (at(head) and at(head + 1) and at(head + 2)) or at(head + 3):
         msgs.append(f"{rel}:{head + 1} — module header must be exactly 3 `//!` lines")
