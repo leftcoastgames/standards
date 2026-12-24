@@ -503,3 +503,11 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   `test_wait_for.py` invokes the one-liner directly, so the exec
   bit rides the existing cases. AGENTS.md §2's shell row and
   decisions.md carry the ruling.
+
+- #89 the no-heredocs rule gets its scope: §7 now reads "file edits
+  use the editor tools — for one-off edits", keeps the
+  preference-drift why, and sanctions the scripted pass for repeated
+  similar edits — bulk renames, mechanical migrations — where the
+  pattern is fixed and the diff is reviewable. Founding case: the
+  pykrieg 0.4.0 clean-break seam, ~250 sites, stalled mid-migration
+  on the letter of the rule (owner ruling, decisions.md).
