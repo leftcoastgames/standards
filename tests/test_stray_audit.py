@@ -89,5 +89,58 @@ class MarkdownTail(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stdout)
 
 
+class ExecBit(unittest.TestCase):
+    """The mode law (#88): the exec bit follows the shebang."""
+
+    def test_shebang_without_exec_bit_fails(self) -> None:
+        """A shebang script committed 644 is a finding — wait-for.sh's bug."""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = git_repo(Path(tmp) / "repo",
+                            {"tools/run.sh": "#!/bin/sh\necho hi\n",
+                             "README.md": "# x\n"})
+            proc = audit(repo)
+            self.assertEqual(proc.returncode, 1, proc.stdout)
+            self.assertIn("tools/run.sh", proc.stdout)
+            self.assertIn("exec bit", proc.stdout)
+
+    def test_shebang_with_exec_bit_passes(self) -> None:
+        """A shebang script committed 755 is the law's shape."""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = git_repo(Path(tmp) / "repo",
+                            {"tools/run.sh": "#!/bin/sh\necho hi\n",
+                             "README.md": "# x\n"}, execs=("tools/run.sh",))
+            proc = audit(repo)
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+
+    def test_sourced_library_without_shebang_passes(self) -> None:
+        """A sourced library carries neither shebang nor exec bit."""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = git_repo(Path(tmp) / "repo",
+                            {"deploy/lib.sh": "# lib.sh — the sourced ritual.\n",
+                             "README.md": "# x\n"})
+            proc = audit(repo)
+            self.assertEqual(proc.returncode, 0, proc.stdout)
+
+    def test_exec_bit_without_shebang_fails(self) -> None:
+        """An executable .sh without a shebang is a finding — nothing can run it."""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = git_repo(Path(tmp) / "repo",
+                            {"deploy/lib.sh": "# lib.sh — the sourced ritual.\n",
+                             "README.md": "# x\n"}, execs=("deploy/lib.sh",))
+            proc = audit(repo)
+            self.assertEqual(proc.returncode, 1, proc.stdout)
+            self.assertIn("without a shebang", proc.stdout)
+
+    def test_extensionless_hook_needs_the_bit(self) -> None:
+        """A shebang hook committed 644 is a finding — git skips it silently."""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = git_repo(Path(tmp) / "repo",
+                            {"hooks/pre-commit": "#!/bin/sh\n# the leak gate.\n",
+                             "README.md": "# x\n"})
+            proc = audit(repo)
+            self.assertEqual(proc.returncode, 1, proc.stdout)
+            self.assertIn("hooks/pre-commit", proc.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

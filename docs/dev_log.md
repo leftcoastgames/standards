@@ -487,3 +487,19 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   to `../standards/AGENTS.md` (pykrieg's `.clinerules` joins the law:
   `AGENTS.md`), and blackjacko/cd50/space-vector source `deploy-lib.sh`
   one level up; the docs_map carriers re-vendor the updated copy.
+
+## 2026-12-24 — the open-issues wave
+
+- #88 the exec bit follows the shebang: `tools/wait-for.sh` and
+  `tools/health.sh` become executable — the documented direct
+  invocation died on Permission denied, and the pykrieg 0.4.0
+  phase-2 session worked around it with `bash …`. The sourced
+  `deploy/deploy-lib.sh` loses its pointless bit; `projectmap_py.py`
+  and `projectmap_rs.py` normalize to the `python3 tools/<tool>.py`
+  convention. `stray_audit.py` pins the law (shebang ⇒ 100755,
+  sourced library ⇒ 100644; extensionless hook scripts included —
+  git skips a non-executable hook silently);
+  `tests/test_stray_audit.py` grows the ExecBit contract and
+  `test_wait_for.py` invokes the one-liner directly, so the exec
+  bit rides the existing cases. AGENTS.md §2's shell row and
+  decisions.md carry the ruling.
