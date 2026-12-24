@@ -91,7 +91,7 @@ check_repo() {
         # be valid JSON, placeholder-only (no real values), and its keys must be
         # a subset of the canonical schema's <repo-name> union
         if [ -f "$d/deploy.local.example.json" ]; then
-                ex_out="$(REPO="$repo" CANON="$PROJECTS/standards/deploy/deploy.local.example.json" python3 - "$d/deploy.local.example.json" << 'PYEOF' 2>&1
+                ex_out="$(REPO="$r" CANON="$PROJECTS/standards/deploy/deploy.local.example.json" python3 - "$d/deploy.local.example.json" << 'PYEOF' 2>&1
 import json, os, sys
 try:
     ex = json.load(open(sys.argv[1]))
