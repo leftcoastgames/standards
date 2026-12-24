@@ -1,21 +1,7 @@
 #!/usr/bin/env python3
-"""readme_lint.py — the README hero-law auditor (#43), ops classes (#46).
-
-Produces: findings for README.md against the hero block (LAYOUT.md) —
-H1 first, pitch (<=120 chars) within three lines, one class-appropriate
-action link within ten lines, hero media under docs/assets/ (games:
-required; other classes: recommended; referenced media must exist on
-disk), a Status line, License and Credits sections, no trailing junk,
-and the ops-leak classes (#46): internal dunaway.io hosts beyond the
-public allowlist, restic repository ids, crontab lines — RFC1918 stays
-in hygiene_lint, one owner per rule. The docs-site pair (#44), the
-.readthedocs.yaml + RTD badge, rides as recommended until the fleet
-lands that law.
-Consumes: README.md plus docs/instructions.md (the class: line scopes
-the action-link and media rules) under --root (default: cwd). --strict
-exits 1 on required findings; the default is warn-mode (exit 0) until
-the fleet lands the hero law. A `readme: stub(#N)` comment marker
-skips the content checks (tracked debt, gates-stub style).
+"""readme_lint.py — the README hero-law auditor (#43) with ops classes (#46).
+Audits the hero block, the required sections, and the runbook-leak classes.
+--strict exits 1 on required findings; the default is warn-mode until green.
 """
 import re
 import sys

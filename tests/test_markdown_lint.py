@@ -1,9 +1,6 @@
 """test_markdown_lint.py — the docs gate's directive-line skipping.
-
-Produces: subprocess cases proving commented-out links and images carry
-no lint weight while the live forms still fail the broken-link check.
-Consumes: tools/markdown_lint.py via subprocess and
-tests.helpers.git_repo for the throwaway repos.
+Commented-out links and images carry no lint weight in the gate.
+The live forms still fail the broken-link check, via subprocess cases.
 """
 import tempfile
 import unittest

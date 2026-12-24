@@ -1,10 +1,6 @@
 """test_release_sh.py — the tag-at-release helper's contract.
-
-Produces: subprocess cases for release.sh — plan reads the manifest
-version, verify enforces the tag–manifest agreement and the annotated
-form, cut refuses a dirty tree.
-Consumes: tools/release.sh under bash, tests.helpers.git_repo fixtures
-(no origin remote — the plan/verify paths are remote-optional).
+plan reads the manifest; verify enforces the tag agreement.
+cut refuses a dirty tree; the fixtures are remote-optional.
 """
 import subprocess
 import tempfile

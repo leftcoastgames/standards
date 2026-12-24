@@ -1,15 +1,15 @@
-// projectmap.mjs — the house-style linter + the project map generator.
-// Parses the comment law (CONVENTIONS §3): 3-line module headers, one-line
-// doc above every public item / func, inline comment runs of at most one
-// line.  STRICT: violations exit 1 and the map is not written.
-//   node tools/projectmap.mjs            → lint + write docs/PROJECT_MAP.md
-//   node tools/projectmap.mjs --check    → lint + verify the map is fresh
+/**
+ * projectmap.mjs — the house-style linter and the project map generator.
+ * Parses the comment law: 3-line module headers, one-line docs, short inline runs.
+ * STRICT: violations exit 1 and the map is not written (node tools/projectmap.mjs).
+ */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs"
 import { join, relative } from "node:path"
 
 const ROOT = process.cwd().replace(/\\/g, "/")
 const MODULE_LINES = 3
 
+/** Collect the files under dir matching exts, skipping the noise dirs. */
 function walk(dir, exts, out) {
 	let entries
 	try {
@@ -36,6 +36,7 @@ const paths = [...rustPaths.sort(), ...gdPaths.sort()]
 
 // ---------- the rust parser ----------
 
+/** Parse one .rs file into its map entry, collecting the violations. */
 function parseRust(path, rel) {
 	const lines = readFileSync(path, "utf8").split("\n")
 	const violations = []
@@ -99,6 +100,7 @@ function parseRust(path, rel) {
 
 // ---------- the gdscript parser ----------
 
+/** Parse one .gd file into its map entry, collecting the violations. */
 function parseGd(path, rel) {
 	const lines = readFileSync(path, "utf8").split("\n")
 	const violations = []
@@ -153,6 +155,7 @@ function parseGd(path, rel) {
 	return { rel, doc: lines.slice(0, MODULE_LINES).map((s) => s.replace(/^##\s?/, "")), items, violations }
 }
 
+/** The parameter text between the parens of one declaration line. */
 function signatureParams(line) {
 	const open = line.indexOf("(")
 	if (open === -1) return ""
@@ -172,6 +175,7 @@ for (const p of paths) {
 	violations.push(...parsed.violations)
 }
 
+/** Render the whole map as markdown from the parsed modules. */
 function renderMap(mods) {
 	const out = [
 		"# Project Map — generated module map",

@@ -1,10 +1,6 @@
 """test_rtd_import.py — the RTD verb's secret-law guards and badge render.
-
-Produces: subprocess cases — the token-absent and loose-mode refusals,
-the list count, and the badge markdown rendered from the slug a stubbed
-API returns (no network: curl rides a PATH stub, the token a fixture).
-Consumes: tools/rtd_import.sh under bash, RTD_TOKEN_FILE pointed at the
-fixtures.
+The token-absent and loose-mode refusals, the list count, the badge text.
+No network: curl rides a PATH stub and the token a fixture file.
 """
 import os
 import subprocess

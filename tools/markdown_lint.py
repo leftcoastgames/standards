@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
 """markdown_lint.py — the docs-stack gate: naming, links, a11y, structure.
-
-The docs repos' tests and a11y in one pass:
-  - the naming law: every non-canonical document is kebab-case .md
-  - link integrity: relative links and [[wikilinks]] must resolve
-  - a11y: every image carries non-empty alt text
-  - structure: headings never skip a level (h1 -> h3 is a violation)
-  - html comments: directive lines carry no lint weight (templates
-    annotate; commented-out drafts never fail the link checks)
-Usage: markdown_lint.py [--skip DIR]...
-  --skip DIR   exclude a directory prefix (vendored trees, generated docs)
-Exit 1 on any violation. Exit 0 on a clean tree.
+Kebab-case names, resolvable links and wikilinks, alt text, heading order.
+HTML comment directives carry no lint weight; --skip drops directory prefixes.
 """
 import re
 import subprocess
@@ -38,12 +29,14 @@ HEADING = re.compile(r"^(#{1,6})\s")
 
 
 def tracked_md():
+    """The sorted tracked markdown paths."""
     out = subprocess.run(["git", "ls-files", "--", "*.md", "**/*.md"],
                          capture_output=True, text=True, check=True)
     return sorted(set(line for line in out.stdout.splitlines() if line))
 
 
 def main():
+    """Lint every document and exit 1 on any violation."""
     argv = sys.argv[1:]
     skips = []
     i = 0

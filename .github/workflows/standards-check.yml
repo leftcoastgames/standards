@@ -30,6 +30,7 @@ jobs:
           sparse-checkout: |
             tools/hygiene_lint.py
             tools/readme_lint.py
+            tools/comment_lint.py
           path: .standards-law
       - name: Check the law's required files
         run: |
@@ -112,6 +113,10 @@ jobs:
           echo "standards conformance: OK (class: ${class:-unset}, gates: $gates_line)"
       - name: Hygiene — no tracked junk, no machine shapes
         run: python3 .standards-law/tools/hygiene_lint.py
+      # the comment law (#90) — advisory until the fleet sweep lands
+      # clean (the compliance model; the flip is a later deliberate commit)
+      - name: Comment law — advisory
+        run: python3 .standards-law/tools/comment_lint.py || true
       # the README hero law (#43) — advisory until the fleet is green:
       # the compliance model files issues per failing repo, it does not
       # redden the gate (the flip to --strict is a later commit)

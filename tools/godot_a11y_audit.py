@@ -1,17 +1,7 @@
 #!/usr/bin/env python3
 """godot_a11y_audit.py — the Godot scene a11y audit (tscn text parser).
-
-Godot has no off-the-shelf a11y linter, so this is the hand-rolled
-form: every interactive Control node in a tracked .tscn scene must
-carry an accessibility_name (the Godot 4.5+ property). Instanced
-nodes carry no type attribute and are skipped (their roots own the
-property). Run from the repo root:
-
-    python3 tools/godot_a11y_audit.py [--project-dir godot]
-
-Interactive set: Button, TextureButton, LinkButton, CheckBox,
-CheckButton, OptionButton, ItemList, LineEdit, TextEdit, HSlider,
-VSlider, SpinBox, TabContainer, MenuBar.
+Every interactive Control node in a tracked .tscn carries accessibility_name.
+Instanced nodes are skipped; --project-dir scopes the scan (default godot).
 """
 import argparse
 import re
@@ -29,6 +19,7 @@ PROP = re.compile(r"^\s*accessibility(_name|_description|_extra)\s*=")
 
 
 def scenes(project_dir):
+    """The sorted tracked .tscn paths under the project dir."""
     out = subprocess.run(
         ["git", "ls-files", "--", f"{project_dir}/**/*.tscn", f"{project_dir}/*.tscn"],
         capture_output=True, text=True, check=True)
@@ -57,6 +48,7 @@ def audit_scene(path):
 
 
 def main():
+    """Audit every scene and exit 1 naming each bare interactive node."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--project-dir", default="godot")
     args = parser.parse_args()

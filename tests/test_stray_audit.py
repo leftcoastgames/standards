@@ -1,12 +1,6 @@
 """test_stray_audit.py — the committed-accident audit's contract.
-
-Produces: subprocess cases for stray_audit.py — the chess-the-rts
-`bool` (a 0-byte junk-named root file) is a finding naming the path,
-the declared empties and conventional root files pass, junk names
-with content still fail, and the pykrieg README tail ('test' alone)
-is a finding; a clean tree exits 0.
-Consumes: tools/stray_audit.py via tests.helpers.run_tool over
-git_repo fixtures.
+The chess-the-rts bool is a finding; declared empties and roots pass.
+The pykrieg tail and the #88 mode law fail; a clean tree exits 0.
 """
 import subprocess
 import tempfile

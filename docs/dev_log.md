@@ -511,3 +511,19 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   pattern is fixed and the diff is reviewable. Founding case: the
   pykrieg 0.4.0 clean-break seam, ~250 sites, stalled mid-migration
   on the letter of the rule (owner ruling, decisions.md).
+
+- #90 the comment law goes universal: `tools/comment_lint.py` audits
+  every tracked script — any language, any directory (python, gd,
+  rust, ts/js, shell; vendored code exempt) — mirroring the canonical
+  courts: projectmap_py's strict three-line Python (no keyword
+  framing), build_project_map's gd rules, projectmap_mjs's rust rules
+  with the wider pub-item set, projectmap.ts's ts regexes, and shell
+  gaining the per-function rule, the indented-run rule, and bash -n.
+  standards conforms to itself: 23 module headers rewritten to three
+  lines, 39 def one-liners added, projectmap.ts/mjs headers fixed,
+  the health/pr/protect comment runs compressed. shell_lint leaves
+  the check verb (bash -n folded into comment_lint) but stays in the
+  tree for the fleet repos still calling it. Advisory in
+  standards-check + health.sh per the compliance model; the flip is
+  a later deliberate commit. `tests/test_comment_lint.py` pins the
+  skins and the parity with projectmap_py and build_project_map.

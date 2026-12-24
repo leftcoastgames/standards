@@ -1,12 +1,6 @@
 """test_wait_for.py — the background-wait one-liner's contract.
-
-Produces: subprocess cases for wait-for.sh — the sentinel present at
-rest exits immediately, the sentinel landing mid-wait exits the
-moment it appears, the spent budget fails pointing at the file, and
-missing arguments print the usage.
-Consumes: tools/wait-for.sh invoked directly (the documented form —
-the exec bit is part of the contract, #88), WAIT_FOR_INTERVAL=1 so
-the cases run in seconds instead of the 5s field default.
+The sentinel at rest exits now; a late sentinel exits the moment it lands.
+A spent budget fails pointing; missing arguments print usage; direct exec.
 """
 import os
 import subprocess

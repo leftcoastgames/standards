@@ -1,18 +1,6 @@
 """stray_audit.py — the committed-accident audit for the fleet.
-
-Produces: a report of tracked-file accidents — 0-byte files (the
-declared empties excepted), junk-named root files (single token, no
-extension, not one of the conventional root files), bare
-placeholder tails on markdown documents (a lone test/TODO line at
-the end), and shell scripts whose index mode contradicts their
-shebang (the exec bit follows the shebang — #88) — with exit 1
-naming each hit, or exit 0 when the tree is clean.
-Consumes: `git ls-files` (and `--stage`, for the index modes) under
-the audit root (tracked files only — the targets are committed
-accidents like chess-the-rts's `bool`, not ignored noise) and the
-rule tables below; advisory in standards-check and health.sh until
-the fleet sweep lands clean (the compliance model, decisions.md
-2026-12-22).
+Reports 0-byte files, junk-named root files, placeholder md tails, and mode-law breaks.
+Exit 1 naming each hit; the exec bit follows the shebang (#88); a clean tree exits 0.
 """
 import subprocess
 import sys

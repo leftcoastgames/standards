@@ -1,15 +1,6 @@
 """hygiene_lint.py — the machine-hygiene gate for the fleet.
-
-Produces: exit 0 when every tracked file is free of generated junk
-(*.log, __pycache__/, *.pyc, .aider*) and machine shapes (home-dir
-paths, RFC1918 + tailscale addresses, the shared denylist literals);
-otherwise a report naming file, line, and rule, and exit 1.
-Consumes: `git ls-files` (tracked files only — ignored files are where
-machine truth is supposed to live), the rule table below, and
-shared/hygiene-denylist.txt (one literal per line, # comments — the
-strings that identify this operator's machines never ride any repo;
-the lint warns loudly when the file is absent and never echoes a
-matched literal).
+Scans every tracked file for generated junk and machine shapes, denylist included.
+Exit 1 with one line per hit; the gate never scans itself and never echoes a hit.
 """
 import re
 import subprocess

@@ -16,6 +16,7 @@ sentinel="${2:-}"
 budget="${3:-25}"
 interval="${WAIT_FOR_INTERVAL:-5}"
 
+# usage — print the invocation and exit 2.
 usage() {
 	echo "usage: wait-for.sh <file> <sentinel> [budget-seconds]" >&2
 	exit 2

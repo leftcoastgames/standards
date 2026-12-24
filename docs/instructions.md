@@ -25,8 +25,9 @@ The law repo's gate is the leak scan plus the conformance loop:
 
 plus the fleet tooling run on itself: `python3 tools/markdown_lint.py`
 (the docs gate doubles as this repo's a11y lint), `python3
-tools/docs_map.py --check` (the map), `python3 tools/shell_lint.py`
-(the shell skin), `python3 tools/hygiene_lint.py` (the machine-hygiene
+tools/docs_map.py --check` (the map), `python3 tools/comment_lint.py`
+(the comment law — every script, strict here), `python3
+tools/hygiene_lint.py` (the machine-hygiene
 gate — no tracked junk, no machine shapes), `python3
 tools/readme_lint.py --strict` (the README hero law — this repo
 carries it today; the fleet runs it advisory until green), `python3

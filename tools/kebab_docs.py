@@ -1,17 +1,7 @@
 #!/usr/bin/env python3
-"""kebab_docs.py — rename non-kebab-case doc files and rewrite the
-[[wikilinks]] pointing at them (the display text survives as a piped
-alias). One-shot migration tool — the kotoralike design sections,
-2026-12-18. Run from the repo root:
-
-    python3 tools/kebab_docs.py --root docs
-
-The rename rule (LAYOUT.md naming law): every run of non-kebab
-characters folds to a single hyphen, lowercased; the extension survives
-lowercased. Wikilinks of the form [[Name]], [[Name#section]] and
-[[Name#section|alias]] are rewritten to the new name; a link with no
-alias gains one so the prose display survives. Idempotent: a second run
-finds nothing to do. Only .md/.txt documents are renamed.
+"""kebab_docs.py — rename non-kebab doc files and rewrite the wikilinks.
+The display text survives as a piped alias; the canonical set never renames.
+One-shot migration tool over --root, idempotent, .md and .txt only.
 """
 import argparse
 import re
@@ -37,16 +27,19 @@ CANONICAL = {
 
 
 def kebab_name(name: str) -> str:
+    """The kebab-case form of a document name, extension preserved."""
     p = Path(name)
     new = re.sub(KEBAB, "-", p.stem).strip("-").lower()
     return new + p.suffix.lower()
 
 
 def should_rename(name: str) -> bool:
+    """True when a non-canonical name is not already kebab."""
     return name not in CANONICAL and name.lower() not in CANONICAL and kebab_name(name) != name
 
 
 def main():
+    """Run the rename-and-rewrite pass over --root and report the counts."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="docs")
     args = ap.parse_args()
@@ -62,6 +55,7 @@ def main():
     link = re.compile(r"\[\[([^\]#|]+)(#[^\]|]*)?(\|[^\]]*)?\]\]")
 
     def rewrite(m):
+        """Rewrite one wikilink to the renamed target, alias preserved."""
         target, anchor, alias = m.group(1).strip(), m.group(2) or "", m.group(3) or ""
         new_target = mapping.get(target) or mapping.get(target.lower())
         if not new_target:

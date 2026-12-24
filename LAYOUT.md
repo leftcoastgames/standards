@@ -84,7 +84,7 @@ it. The per-stack meanings:
 |:---|:---|:---|:---|:---|:---|:---|
 | tests | vitest (+playwright where e2e) | headless regression | cargo test | pytest | `markdown_lint.py` | compose config + `bash -n` + smoke |
 | map | `projectmap.ts` | `build_project_map.py` | `projectmap_rs.py` | `projectmap_py.py` | `docs_map.py` | `docs_map.py` |
-| comments | the docstring audit | the `##` audit | the `///` audit | ruff + mypy | n/a (prose) | `shell_lint.py` |
+| comments | `comment_lint.py` | `comment_lint.py` | `comment_lint.py` | `comment_lint.py` | `comment_lint.py` | `comment_lint.py` |
 | a11y | kit-law lint + axe | `godot_a11y_audit.py` | stub until a surface exists | stub (library) | the markdown a11y rules | stub |
 | credits | the credits auditor | `asset_attribution_check.py` | `asset_attribution_check.py` | license metadata | the attribution file | asset check (brand/) |
 
@@ -92,3 +92,8 @@ it. The per-stack meanings:
 map (the code mappers for code, `docs_map.py` for everything else).
 A repo whose manifest stubs `map` owes the map when the hand-roll
 lands; until then the stub excuses it.
+
+The comments family audits **every tracked script** (`comment_lint.py`);
+the per-stack auditors (the TS docstring audit, the Godot `##` audit,
+the Rust `///` audit, ruff + mypy, `shell_lint.py`) stay as the skin
+reference and the map generators' strictness (#90).

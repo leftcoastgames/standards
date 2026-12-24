@@ -1,9 +1,6 @@
 """test_hygiene_lint.py — the machine-shape rule table's edge cases.
-
-Produces: unittest cases over hygiene_lint's compiled patterns — the
-address forms fire, the CIDR and published-image-convention exemptions
-hold.
-Consumes: tools/hygiene_lint.py via the tests package path.
+Cases run against the compiled patterns, no subprocess needed.
+The address forms fire; the CIDR and image-convention exemptions hold.
 """
 import sys
 import unittest

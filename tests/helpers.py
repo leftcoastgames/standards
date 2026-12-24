@@ -1,4 +1,7 @@
-"""Shared fixture helpers: throwaway git repos for the auditor tests."""
+"""helpers.py — throwaway git repos and runner helpers for the auditor tests.
+git_repo commits a file dict (execs chmodded +x first) into a fresh repo.
+run_tool and run_sh drive the auditors by subprocess, capturing without failing.
+"""
 import subprocess
 import sys
 from pathlib import Path
@@ -16,6 +19,7 @@ def git_repo(path: Path, files: dict, message: str = "fixture",
         (path / name).chmod(0o755)
 
     def run(*args: str) -> None:
+        """Run one git argument list in the fixture repo."""
         subprocess.run(args, cwd=path, check=True, capture_output=True)
 
     run("git", "init", "-b", "main")
