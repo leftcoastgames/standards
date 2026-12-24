@@ -32,10 +32,10 @@ jobs:
       - run: python3 tools/asset_attribution_check.py
 
   secrets:
-    uses: leftcoastgames/standards/.github/workflows/secrets-scan.yml@main
+    uses: ./.github/workflows/secrets-scan.yml
 
   standards:
-    uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main
+    uses: ./.github/workflows/standards-check.yml
 
   flow:
-    uses: leftcoastgames/standards/.github/workflows/flow-check.yml@main
+    uses: ./.github/workflows/flow-check.yml
