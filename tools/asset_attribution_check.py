@@ -4,6 +4,7 @@ Cross-references the attribution ledger (LICENSE.ASSETS) against disk.
 Every tracked asset must be documented; every documented path must exist.
 """
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -71,12 +72,59 @@ def matches(disk_name, ledger_entry):
     return a.endswith(b) or b.endswith(a)
 
 
+def catalog_paths(catalog_path, assets_dir):
+    """The catalog's claimed asset paths, anchored to the assets root.
+
+    A catalog.json entry claims files via "path" (a string) or "paths"
+    (a list); the catalog file itself is exempt and entries may be
+    fileless — claims may predate the files, never the reverse."""
+    entries = json.loads(Path(catalog_path).read_text(encoding="utf-8"))
+    claimed = set()
+    for entry in entries:
+        paths = list(entry.get("paths", []))
+        if entry.get("path"):
+            paths.append(entry["path"])
+        for rel in paths:
+            claimed.add((Path(assets_dir) / rel).as_posix())
+    return claimed
+
+
 def main():
     """Compare disk against the ledger and exit 1 on any gap."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--ledger", default="LICENSE.ASSETS")
     parser.add_argument("--generated", action="append", default=[])
+    parser.add_argument("--catalog", default=None,
+                        help="a JSON catalog claiming assets via path/paths — "
+                             "an alternative to the ledger (streamslop's grammar)")
+    parser.add_argument("--assets", default="godot/assets",
+                        help="with --catalog: the assets root the catalog's "
+                             "claims are relative to")
     args = parser.parse_args()
+
+    if args.catalog:
+        on_disk = [p for p in tracked_assets(args.generated)
+                   if str(p).startswith(args.assets)]
+        if not Path(args.catalog).exists():
+            print(f"asset_attribution: FAIL — catalog missing: {args.catalog}",
+                  file=sys.stderr)
+            return 2
+        try:
+            claimed = catalog_paths(args.catalog, args.assets)
+        except Exception as exc:
+            print(f"asset_attribution: FAIL — catalog unreadable: {exc}",
+                  file=sys.stderr)
+            return 2
+        uncredited = sorted(p for p in on_disk if p not in claimed)
+        if uncredited:
+            for p in uncredited:
+                print(f"asset_attribution: FAIL — undocumented asset: {p}",
+                      file=sys.stderr)
+            print(f"asset_attribution: {len(uncredited)} failure(s)",
+                  file=sys.stderr)
+            return 1
+        print(f"asset_attribution: {len(on_disk)} asset file(s), all credited. Good.")
+        return 0
 
     on_disk = tracked_assets(args.generated)
     in_ledger = documented_paths(args.ledger)
