@@ -3,7 +3,8 @@
 #
 #   rtd_import.sh list              validate the token; list the account's projects
 #   rtd_import.sh import <repo>     create the project if missing + sync versions
-#   rtd_import.sh build <repo>      trigger a build (the default branch needs .readthedocs.yaml)
+#   rtd_import.sh build <repo> [v]  trigger a build of version v (default
+#                                   latest; that version needs .readthedocs.yaml)
 #   rtd_import.sh badge <repo>      print the badge markdown with the real slug
 #
 # The token rides ~/projects/shared/rtd-token (chmod 600 — §5 secret law);
@@ -32,6 +33,13 @@ api() {
 	local t
 	t="$(load_token)"
 	curl -sf -H "Authorization: Token $t" "$@"
+}
+
+# One POST with the auth header; the body surfaces on non-2xx (#103).
+api_post() {
+	local t
+	t="$(load_token)"
+	curl -sS -X POST -H "Authorization: Token $t" "$@"
 }
 
 # find_slug <repo> — the slug whose project name matches the repo, empty when not imported; limit=100 (the fleet sorts past page one).
@@ -85,24 +93,26 @@ cmd_import() {
 	else
 		echo "==> $repo already imported (slug: $slug)"
 	fi
-	if api -X POST "$API/projects/$slug/versions/sync/" >/dev/null; then
-		echo "==> versions synced from main"
-	else
-		echo "WARN: the versions sync failed — trigger the first build from the web if latest is missing"
-	fi
+	body="$(api_post -w '\n%{http_code}' "$API/projects/$slug/sync-versions/")"
+	code="${body##*$'\n'}"
+	case "$code" in
+		20*) echo "==> versions synced from main" ;;
+		*) echo "WARN: the versions sync failed (HTTP $code): ${body%$'\n'*} — trigger the first build from the web if latest is missing" ;;
+	esac
 	echo "badge it: tools/rtd_import.sh badge $repo"
 }
 
-# Trigger a build; the default branch must carry .readthedocs.yaml.
+# Trigger a build of version (default: latest); that version needs .readthedocs.yaml.
 cmd_build() {
-	local repo="$1" slug
+	local repo="$1" version="${2:-latest}" slug body code
 	slug="$(find_slug "$repo")"
 	[ -n "$slug" ] || die "$repo is not imported — run: rtd_import.sh import $repo"
-	if api -X POST "$API/projects/$slug/builds/" >/dev/null; then
-		echo "==> build triggered: https://readthedocs.org/projects/$slug/builds/"
-	else
-		die "the build trigger failed for $slug (is .readthedocs.yaml on main?)"
-	fi
+	body="$(api_post -w '\n%{http_code}' "$API/projects/$slug/versions/$version/builds/")"
+	code="${body##*$'\n'}"
+	case "$code" in
+		20*) echo "==> build triggered ($code): https://readthedocs.org/projects/$slug/builds/" ;;
+		*) die "the build trigger failed for $slug version $version (HTTP $code): ${body%$'\n'*}" ;;
+	esac
 }
 
 # Print the badge markdown using the slug the API assigned.
@@ -118,7 +128,7 @@ cmd="${1:-}"; shift || true
 case "$cmd" in
 	list) cmd_list ;;
 	import) [ "${1:-}" ] || die "usage: rtd_import.sh import <repo>"; cmd_import "$1" ;;
-	build) [ "${1:-}" ] || die "usage: rtd_import.sh build <repo>"; cmd_build "$1" ;;
+	build) [ "${1:-}" ] || die "usage: rtd_import.sh build <repo> [version]"; cmd_build "$1" "${2:-latest}" ;;
 	badge) [ "${1:-}" ] || die "usage: rtd_import.sh badge <repo>"; cmd_badge "$1" ;;
 	*) die "usage: rtd_import.sh list | import <repo> | build <repo> | badge <repo>" ;;
 esac
