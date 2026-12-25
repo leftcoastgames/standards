@@ -43,6 +43,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
+# Print the usage text.
 usage() { grep -E '^#' "$0" | sed 's/^# \{0,1\}//' | tail -n +2; }
 
 if [ "$all" -eq 1 ]; then

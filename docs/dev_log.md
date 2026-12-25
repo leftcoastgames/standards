@@ -567,3 +567,12 @@ batch on one question. The ask-first law keeps its teeth — the batch's
 go covers the work it names; the protocol carries everything it
 doesn't. Adopted with the fleet cleanup session as the founding
 incident.
+
+**2026-12-25** — the fleet tools go single-source (#105): vendored
+copies become symlinks to standards via `link.sh`, CI materializes
+`../standards/tools` through the sibling-tools composite action, and
+protect.sh/release.sh resolve the repo from the github remote while
+protect.sh reads required contexts from each repo's latest successful
+main run (#100/#101/#103 ride the same PR). vendor.sh and its test
+retire; the "never symlink" doctrine dies with the materialized
+sibling.
