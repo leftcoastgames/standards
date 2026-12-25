@@ -8,8 +8,12 @@ from pathlib import Path
 
 
 def git_repo(path: Path, files: dict, message: str = "fixture",
-             execs: tuple = ()) -> Path:
-    """A git repo at path with files committed; execs are chmodded +x first."""
+             execs: tuple = (),
+             remote: str = "https://github.com/leftcoastgames/fixture") -> Path:
+    """A git repo at path with files committed; execs are chmodded +x first.
+
+    Every fixture carries an origin remote — release and protection resolve
+    their slugs from it (#101); pass remote=None for a remote-less repo."""
     path.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
         target = path / name
@@ -25,6 +29,8 @@ def git_repo(path: Path, files: dict, message: str = "fixture",
     run("git", "init", "-b", "main")
     run("git", "config", "user.name", "fixture")
     run("git", "config", "user.email", "fixture@example.com")
+    if remote:
+        run("git", "remote", "add", "origin", remote)
     run("git", "add", "-A")
     run("git", "commit", "-m", message)
     return path

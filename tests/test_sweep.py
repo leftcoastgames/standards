@@ -117,16 +117,12 @@ def fixture_projects(tmp: Path) -> Path:
     clean = git_repo(projects / "clean", {
         "README.md": GOOD_README,
         "docs/instructions.md": "class: experimental docs-only\n",
-    })
+    }, remote="git@github.com:leftcoastgames/clean.git")
     failing = git_repo(projects / "fail", {
         "README.md": "# broken\n\nno action link here\n",
         "docs/instructions.md": "**mode: build**\nclass: game\n",
         "tools/broken.py": "x = 1\n",
-    })
-    for repo, name in ((clean, "clean"), (failing, "fail")):
-        subprocess.run(["git", "-C", str(repo), "remote", "add", "origin",
-                        f"git@github.com:leftcoastgames/{name}.git"],
-                       check=True, capture_output=True)
+    }, remote="git@github.com:leftcoastgames/fail.git")
     return projects
 
 

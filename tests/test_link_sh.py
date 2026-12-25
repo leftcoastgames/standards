@@ -1,7 +1,6 @@
 """test_link_sh.py — the single-source verb's link, check, and scope behavior.
-A fixture law repo with canonical tools meets a repo carrying a copy and a
-repo-specific tool: --check reports the copy, conversion links it (and only
-it), the repo-specific tool stays put, and --check passes clean after.
+A fixture law repo with canonical tools meets a repo carrying a stale copy and a repo-specific tool.
+--check reports the copy; conversion links canonical-backed copies and spares repo-specific tools.
 """
 import os
 import subprocess
@@ -42,6 +41,7 @@ class Check(unittest.TestCase):
     """--check reports the copy and exits 1 without touching anything."""
 
     def test_check_reports_copy_and_exits_1(self):
+        """--check reports the copy and exits 1 without touching anything."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             law, repo = make_world(tmp)
@@ -56,6 +56,7 @@ class Convert(unittest.TestCase):
     """Conversion links canonical-backed copies and leaves the rest alone."""
 
     def test_convert_links_copy_and_spares_repo_specific(self):
+        """Conversion links the canonical-backed copy and spares the repo-specific tool."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             law, repo = make_world(tmp)
@@ -72,6 +73,7 @@ class Convert(unittest.TestCase):
             self.assertEqual(x.read_text(encoding="utf-8"), "canonical x\n")
 
     def test_named_convert_leaves_others(self):
+        """Named conversion links only the named tool."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             law, repo = make_world(tmp)
@@ -82,6 +84,7 @@ class Convert(unittest.TestCase):
             self.assertTrue((repo / "tools" / "x.py").is_file())
 
     def test_check_clean_after_conversion(self):
+        """After conversion, --check passes clean."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             law, repo = make_world(tmp)
@@ -90,6 +93,7 @@ class Convert(unittest.TestCase):
             self.assertEqual(result.returncode, 0)
 
     def test_dangling_link_is_drift(self):
+        """A link whose target went missing reports as drift."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             law, repo = make_world(tmp)
