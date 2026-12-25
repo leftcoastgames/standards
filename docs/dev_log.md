@@ -559,3 +559,11 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   a repo already carries, adds named tools explicitly, --check reports
   drift, --all sweeps the fleet. `tests/test_vendor_sh.py` pins the
   copy, add, and drift behavior.
+
+**2026-12-25** — §7 gains the decision-batching protocol: batched
+independent work pins blocking decisions for one review pass (draft
+PRs, question-labeled issues, held merges) instead of stalling the
+batch on one question. The ask-first law keeps its teeth — the batch's
+go covers the work it names; the protocol carries everything it
+doesn't. Adopted with the fleet cleanup session as the founding
+incident.
