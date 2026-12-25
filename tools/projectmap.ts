@@ -1,7 +1,7 @@
 /**
- * projectmap.ts — the project map generator for the TS stacks (strict).
- * Reads every src/ module, audits the docstring convention, writes docs/PROJECT_MAP.md.
- * The canonical copy lives in standards/tools/; repos carry identical copies.
+ * The project map generator — reads every src/ module and writes docs/PROJECT_MAP.md.
+ * Produces: the rendered module map from the parsed docstring convention; strict — exits 1 and writes nothing on any missing or malformed docstring.
+ * Consumes: every src/ module's 3-line module blocks and 1-line function one-liners; the canonical copy lives in standards/tools/ (fresh-clone CI runs it in place; health.sh guards the drift).
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -185,7 +185,7 @@ function renderMap(modules: ModuleEntry[]): string {
   return parts.join("\n")
 }
 
-/** Parse, lint, and write the map; exits nonzero on any violation. */
+/** The entry: list, parse, render — any violation aborts the write. */
 function main(): void {
   const results = listModules().map(parseFile)
   const violations = results.filter((r) => r.kind === "undocumented")
