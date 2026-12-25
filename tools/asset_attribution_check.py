@@ -13,7 +13,8 @@ ASSET_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".glb", ".gltf",
               ".ogg", ".mp3", ".wav", ".flac", ".ttf", ".otf", ".woff", ".woff2",
               ".kra", ".ase", ".aseprite", ".blend"}
 PATH_TOKEN = re.compile(
-    r"[\w./ -]+\.(?:" + "|".join(ext.lstrip(".") for ext in ASSET_EXTS) + r")",
+    r"[\w./ -]+\.(?:" + "|".join(sorted((ext.lstrip(".") for ext in ASSET_EXTS),
+                                        key=len, reverse=True)) + r")",
     re.IGNORECASE)
 
 
@@ -31,12 +32,37 @@ def tracked_assets(generated):
     return sorted(files)
 
 
+def expand_range(entry):
+    """A 'first.ext .. last.ext' row expands to the files it documents."""
+    if " .. " not in entry:
+        return [entry]
+    start, end = (part.strip() for part in entry.split(" .. ", 1))
+    sdir = Path(start).parent.as_posix()
+    edir = Path(end).parent.as_posix()
+    if edir == ".":
+        edir = sdir
+    sstem, sext = Path(start).stem, Path(start).suffix
+    estem, eext = Path(end).stem, Path(end).suffix
+    snum = re.match(r"(\d+)(.*)", sstem)
+    enum_ = re.match(r"(\d+)(.*)", estem)
+    if sdir != edir or sext != eext or not snum or not enum_:
+        return [entry]
+    if snum.group(2) != enum_.group(2) or len(snum.group(1)) != len(enum_.group(1)):
+        return [entry]
+    lo, hi = int(snum.group(1)), int(enum_.group(1))
+    if hi < lo:
+        return [entry]
+    width = len(snum.group(1))
+    return [f"{sdir}/{i:0{width}}{snum.group(2)}{sext}" for i in range(lo, hi + 1)]
+
+
 def documented_paths(ledger_path):
     """The ledger's documented asset paths, or an empty set when absent."""
     if not Path(ledger_path).exists():
         return set()
     text = Path(ledger_path).read_text(encoding="utf-8", errors="replace")
-    return {match.strip().strip("`*()") for match in PATH_TOKEN.findall(text)}
+    entries = {match.strip().strip("`*()") for match in PATH_TOKEN.findall(text)}
+    return {path for entry in entries for path in expand_range(entry)}
 
 
 def matches(disk_name, ledger_entry):
