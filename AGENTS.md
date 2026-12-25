@@ -225,6 +225,29 @@ outside contributor sees, and it is written for them:
     every check-in is paired with *different* useful work (reading
     prior artifacts, doc edits, lint runs), which varies the calls and
     never trips the loop detector.
+- **Batched work follows the decision-batching protocol** (adopted
+  2026-12-25; founding incident: the 2026-12-25 fleet cleanup — eleven
+  pins crossed one review pass instead of eleven mid-batch stalls).
+  When an agent works a batch of tasks that do not depend on each
+  other, a blocking decision on one task must not stall the rest:
+  **pin it and move on.** A pin records the question, the evidence,
+  the options, and the agent's recommendation — and it rides the whole
+  flow:
+  - **issue** — file it with the open question in the body; wear the
+    `question` label when the answer changes the work;
+  - **branch** — commit the covered work; only the uncovered part
+    waits;
+  - **PR** — open as a **draft** with the pin in the body: visible,
+    reviewable, never mergeable by accident; flip to ready when the
+    ruling lands;
+  - **merge** — a green PR that waits on a ruling stays unmerged, its
+    body stating the merge is one command after the ruling.
+  The batch ends with **one review pass**: every pin presented with its
+  evidence and recommendation; the human rules them in a single pass,
+  and the rulings become the next batch's inputs. **A pin without a
+  written record did not happen** — every pin leaves a report line or
+  an issue/PR comment. The batch's explicit go covers the work it
+  names; the protocol carries everything it doesn't.
 - Design ambiguities: ask, never assume. The canon docs are the canonical
   vision, updateable by the human at any time.
 - **File edits use the editor tools — for one-off edits.** Every single
