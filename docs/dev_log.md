@@ -576,3 +576,9 @@ protect.sh reads required contexts from each repo's latest successful
 main run (#100/#101/#103 ride the same PR). vendor.sh and its test
 retire; the "never symlink" doctrine dies with the materialized
 sibling.
+
+**2026-12-25** — §3 gains the home-lab rule: CI/CD-shaped work defers
+to the runners whenever possible; the dev machine edits, commits,
+pushes, and reads the verdict. Full gates go local only when the lab
+cannot answer (no runner, secrets-bound steps, or a red needing a fast
+local loop); lightweight passes stay local — editing, not CI.
