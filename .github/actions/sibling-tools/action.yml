@@ -1,0 +1,18 @@
+name: 'sibling-tools'
+description: |
+  Materialize ../standards with the tools/ tree, so the fleet's tool
+  symlinks (tools/<tool> -> ../../standards/tools/<tool>) resolve on a
+  lone CI checkout exactly as they do on a fleet laptop (#105).
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: |
+        set -euo pipefail
+        cd "${GITHUB_WORKSPACE}/.."
+        rm -rf standards
+        git clone --depth 1 --filter=blob:none --sparse \
+          https://github.com/leftcoastgames/standards standards
+        cd standards
+        git sparse-checkout set tools
+        ls tools/
