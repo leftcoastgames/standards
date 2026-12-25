@@ -64,7 +64,10 @@ gen_notes() {
 }
 
 cmd="${1:-plan}"; shift || true
-repo="$(basename "$(git rev-parse --show-toplevel)")"
+# the slug rides the github remote — never the folder name (#101)
+remote="$(git remote -v | awk '$3 == "(fetch)" && $2 ~ /github\.com/ {print $2; exit}')"
+[ -n "$remote" ] || die "no github.com remote found — the repo slug cannot be resolved"
+repo="${remote##*/}"; repo="${repo%.git}"
 branch="$(git branch --show-current)"
 manifest="$(manifest_file)" || die "no manifest found (package.json | pyproject.toml | Cargo.toml)"
 
