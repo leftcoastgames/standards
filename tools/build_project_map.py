@@ -8,11 +8,27 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent   # repo root (the copy lives in tools/)
+
+def _repo_root() -> Path:
+    """The checkout the tool runs against — git's toplevel, not __file__'s.
+
+    Through a symlink, __file__ resolves into the standards clone (#105);
+    the checkout is the court. The __file__ chain stays as the fallback
+    for non-git contexts."""
+    try:
+        out = subprocess.run(["git", "rev-parse", "--show-toplevel"],
+                             capture_output=True, text=True, check=True)
+        return Path(out.stdout.strip())
+    except Exception:
+        return Path(__file__).resolve().parent.parent
+
+
+ROOT = _repo_root()
 OUTPUT_FILE = ROOT / "docs" / "PROJECT_MAP.md"
 SCAN_GLOB = "*.gd"
 
