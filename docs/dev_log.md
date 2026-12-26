@@ -612,3 +612,12 @@ local loop); lightweight passes stay local — editing, not CI.
   Touchdown period, dashes to colons in the short status strings).
   space-vector#51 and leftcoastgames#8 carry the coverage reports and
   close on the v1.2.0 live verification.
+- 2026-12-26 (night) — **home-lab goes public** (the safety review's
+  sequence, complete): the Brevo relay key rotated, revoked in Brevo,
+  and the test mail arrived; the gitea compose publishes the live ssh
+  port (51723); the fork PR approval firewall swept to
+  all_external_contributors on all seventeen repos by API (the manual
+  UI pass died); secret scanning and push protection enabled at
+  publication; the visibility flipped. The burned-identifiers rule
+  already rode .gitleaks.toml. The history policy stands: rotate it
+  stale, the gate catches resurrection.
