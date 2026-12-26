@@ -17,7 +17,9 @@ Every repo declares its **category** on the `class:` line at the top of
 - `maintenance` — shipped, but no longer being actively developed
   (reserved; nothing carries it today).
 - `shipped` — a shipped or deployed product, still actively developed.
-- `production` — plans to ship or deploy in the future.
+- `in-development` — plans to ship or deploy in the future (ruled
+  2026-12-25: was `production`, which outsiders read as "finished
+  product" — the archive review's finding).
 - `infrastructure` — supports the fleet (the old `class: infra`).
 - `experimental` — no current plans to ship anything.
 

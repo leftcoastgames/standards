@@ -13,7 +13,7 @@ from pathlib import Path
 OWNER = "leftcoastgames"
 WAVES = ("class", "readme", "comments")
 SKIPS = {"standards", "shared"}
-CATEGORIES = {"maintenance", "shipped", "production", "infrastructure", "experimental"}
+CATEGORIES = {"maintenance", "shipped", "in-development", "infrastructure", "experimental"}
 KINDS = {"game", "library", "docs-only"}
 LEGACY = {"game", "library", "docs-only", "infra"}
 TITLES = {
