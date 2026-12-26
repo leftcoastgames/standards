@@ -25,11 +25,26 @@ useDefault = true
   regex = '''\b(lab-alerts|lab-digest|kotor-bot|vault\.dunaway\.io)\b'''
   keywords = ["lab-alerts", "lab-digest", "kotor-bot", "vault.dunaway.io"]
 
-  [rules.allowlists]
+  [[rules.allowlists]]
   # The rule's own definitions and the prose that documents the policy —
   # path-scoped exemptions, never secret-class ones.
   paths = [
     '''(^|/)tools/recon_lint\.py$''',
     '''(^|/)\.gitleaks\.toml$''',
     '''^docs/''',
+  ]
+
+  [[rules.allowlists]]
+  # History by policy: "rotate it stale" keeps the dead strings in
+  # home-lab's past, and detect() scans full history — so the commits
+  # that carried them are exempted BY SHA. Anything new that introduces
+  # the strings trips this rule instantly (that is the regression gate).
+  # 200af3c/aa673db/b3fe06b — the vaultwarden DOMAIN era (2026-12-25);
+  # b7ec245/e7d56ff — the ntfy topic names, born and scrubbed.
+  commits = [
+    '200af3c2641629f73c3a3cff861782b8d1c2fabd',
+    'aa673db613d034b656014fefa74d3ec0db47cc7c',
+    'b3fe06b4c94d2615c4c284e5c13c3af2aef75cff',
+    'b7ec245c7c3ea2eff36a2fb9f3fa6b708aa8096b',
+    'e7d56ff607d6659f3148f97b0efae4c30c1d4248',
   ]
