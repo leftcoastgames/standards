@@ -12,6 +12,12 @@ name: Standards
 
 on:
   workflow_call:
+    inputs:
+      runner:
+        description: "runner label — PR callers keep the default (hosted, §3); push-to-main callers pass 'self-hosted'"
+        type: string
+        required: false
+        default: ubuntu-latest
 
 permissions:
   contents: read
@@ -19,7 +25,7 @@ permissions:
 jobs:
   conformance:
     name: conformance
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ inputs.runner }}
     steps:
       - uses: actions/checkout@v7
       # the law rides along: the hygiene gate is maintained in standards

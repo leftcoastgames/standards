@@ -19,9 +19,14 @@ permissions:
 
 jobs:
   check:
-    runs-on: [self-hosted, linux, x64]
+    # §3 (#113): untrusted refs never touch the lab — PR jobs run hosted;
+    # the lab lane serves push-to-main (post-review code).
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
     steps:
       - uses: actions/checkout@v7
+      - name: Install gitleaks (hosted lane — the lab ships it)
+        if: ${{ github.event_name == 'pull_request' }}
+        run: curl --retry 4 --retry-delay 3 --retry-all-errors -fsSL -o /tmp/gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz && tar xzf /tmp/gitleaks.tgz -C /tmp gitleaks && sudo mv /tmp/gitleaks /usr/local/bin/gitleaks && gitleaks version
       - run: gitleaks detect --no-banner --redact
       - run: python3 tools/markdown_lint.py
       - run: python3 tools/docs_map.py --check
@@ -33,9 +38,13 @@ jobs:
 
   secrets:
     uses: ./.github/workflows/secrets-scan.yml
+    with:
+      runner: ${{ github.event_name == 'push' && 'self-hosted' || 'ubuntu-latest' }}
 
   standards:
     uses: ./.github/workflows/standards-check.yml
+    with:
+      runner: ${{ github.event_name == 'push' && 'self-hosted' || 'ubuntu-latest' }}
 
   flow:
     uses: ./.github/workflows/flow-check.yml

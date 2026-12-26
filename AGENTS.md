@@ -85,6 +85,13 @@ gate fails on violation.
   repo, a secrets-bound step, or a red that needs a fast local loop to
   iterate. Lightweight passes — a single linter, one test file — stay
   local: they are editing, not CI.
+- **Untrusted refs never touch the lab** (ruled 2026-12-25, standards
+  #113): PR-triggered jobs — including fork PRs, whose workflow YAML
+  the PR author controls — run on hosted runners; the home-lab lane
+  serves push-to-main, tags, schedules, and trusted branches only.
+  The per-repo approval firewall ("require approval for all external
+  contributors") is the backstop for the attacker-controlled-yaml
+  case routing cannot cover.
 - Long deliberate runs (20M-hand sims, full regression batteries) are
   separate deliberate acts, never part of `check`.
 - **The universal gates (ruled 2026-12-19 — no exemptions):** every
