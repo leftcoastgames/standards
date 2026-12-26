@@ -592,3 +592,11 @@ local loop); lightweight passes stay local — editing, not CI.
   LICENSE to the canonical GPL-3.0 text — GitHub classifies it now
   (NOASSERTION dies); the dual-license note stays in the README and
   `licenses/`.
+
+- 2026-12-26 (evening) — **the authorship law** (§10, standards#118):
+  every user-facing sentence is human-authored from here on. The em
+  dash is the first detected signature: the linters flag it advisory,
+  the flow gate bans it in titles and bodies, and all seventeen repos
+  carry an authorship issue listing the user-facing files. The issues
+  close only on human authorship; the strict flip follows the last
+  clear.

@@ -350,5 +350,26 @@ exists.
 
 ---
 
+## 10. The authorship law
+
+**The author must write every single user-facing sentence. No
+exceptions, no laziness.** User-facing text is every sentence a reader
+meets: READMEs, websites, UI strings, published docs, profiles, the
+front door. AI systems may edit code, configuration, comments, and
+structure; AI systems never author user-facing text. Not by generation,
+not by rewrite, not by polish: an agent rewriting the sentence is still
+AI authorship, and it does not clear the debt.
+
+The em dash (U+2014) is the first detected signature of AI-authored
+text. The linters flag it (advisory while the per-repo authorship
+issues are open; strict after), and the flow gate rejects it in PR
+titles and bodies. Every repo carries an authorship issue listing its
+user-facing files; the issue closes only on human authorship.
+
+Ruled 2026-12-26 (standards#118), after the archive review found the
+fleet's public voice carrying the signature at scale.
+
+---
+
 *Left Coast Games · Corey Dunaway · corey@dunaway.io*
 *This file is the single source of truth: one edit updates every repo.*
