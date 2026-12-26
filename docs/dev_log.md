@@ -600,3 +600,15 @@ local loop); lightweight passes stay local — editing, not CI.
   carry an authorship issue listing the user-facing files. The issues
   close only on human authorship; the strict flip follows the last
   clear.
+- 2026-12-26 (night) — **the authored copy lands** (S10's first clearings):
+  the user wrote every user-facing sentence for space-vector and the
+  front door; the agent placed it mechanically. space-vector: the
+  About/privacy/terms pages, the seven list one-liners, the hub ABOUT
+  panel (framed from the same about.html), the six ruled announce
+  lines, the ruled game strings, the README. leftcoastgames: the
+  profile README (tagline, Start here, the catalog minus the status
+  column, socials/email/licenses/credits). Trivial spelling and
+  punctuation fixes were logged (leter to later, etc, to etc., the
+  Touchdown period, dashes to colons in the short status strings).
+  space-vector#51 and leftcoastgames#8 carry the coverage reports and
+  close on the v1.2.0 live verification.
