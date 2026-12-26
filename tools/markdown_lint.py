@@ -55,6 +55,7 @@ def main():
         stems.setdefault(p.stem.lower(), doc)
         stems.setdefault(p.name.lower(), doc)
     violations = []
+    emdash_docs: set = set()
 
     for doc in docs:
         p = Path(doc)
@@ -67,6 +68,12 @@ def main():
         except OSError:
             continue
         lines = text.splitlines()
+        # the authorship law (2026-12-26): the em dash is the first
+        # detected signature of AI-authored text. Advisory while the
+        # per-repo authorship issues are open; the flip to strict is a
+        # later deliberate commit. Directive lines stay exempt.
+        if "\u2014" in text:
+            emdash_docs.add(doc)
         prev_level = 0
         in_comment = False
         for number, line in enumerate(lines, 1):
@@ -104,6 +111,9 @@ def main():
                         f"{doc}:{number}: heading skips a level (h{prev_level} -> h{level})")
                 prev_level = level
 
+    if emdash_docs:
+        print(f"emdashes: advisory ({len(emdash_docs)} document(s) carry the signature; "
+              "strict after the authorship issues clear)", file=sys.stderr)
     if violations:
         for violation in violations:
             print(f"markdown_lint: {violation}", file=sys.stderr)

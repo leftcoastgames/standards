@@ -64,6 +64,14 @@ jobs:
             fail=1
           fi
 
+          # the authorship law (ruled 2026-12-26): the em dash is the first
+          # detected signature of AI-authored text; titles and bodies carry
+          # none. The character is matched literally below.
+          if printf '%s' "$PR_TITLE$PR_BODY" | grep -q '—'; then
+            echo "::error::the em dash is banned (the authorship law): rewrite the title and body without it"
+            fail=1
+          fi
+
           # issue linkage: the body cites #N, or the PR carries no-issue
           case " $PR_LABELS " in
             *" no-issue "*)

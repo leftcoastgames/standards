@@ -459,6 +459,20 @@ def main() -> int:
     inventory = ", ".join(f"{lang}={n}" for lang, n in sorted(counts.items()))
     if args.summary:
         print(f"comment_lint: {len(pairs)} scripts in scope: {inventory}")
+    # the authorship law (2026-12-26): the em dash is the first detected
+    # signature of AI-authored text. Advisory while the per-repo
+    # authorship issues are open; the flip to strict is a later
+    # deliberate commit.
+    signed: list = []
+    for rel, _language in pairs:
+        try:
+            if "\u2014" in (root / rel).read_text(encoding="utf-8", errors="replace"):
+                signed.append(rel)
+        except OSError:
+            pass
+    if signed:
+        print(f"emdashes: advisory ({len(signed)} script(s) carry the signature; "
+              "strict after the authorship issues clear)")
     if violations:
         print(f"comment_lint: {len(violations)} violation(s) in {len(broken)} of {len(pairs)} scripts")
         for violation in violations:

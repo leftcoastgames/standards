@@ -52,6 +52,13 @@ PATTERNS = [
 
 DENYLIST = Path.home() / "projects/shared/hygiene-denylist.txt"
 
+# the authorship law (2026-12-26): the em dash is the first detected
+# signature of AI-authored text. Advisory while the per-repo authorship
+# issues are open; the flip to strict is a later deliberate commit.
+# The gate does not scan itself (the rule table IS shape text, the
+# docs_map precedent).
+EMDASH = "\u2014"
+
 # placeholder carriers are exempt by design: *.example files hold the
 # shape with fake values. The lint does not scan itself — its rule
 # table IS the shape text (the docs_map/recon_lint precedent).
@@ -122,6 +129,23 @@ def scan(files: list, deny: list) -> list:
     return hits
 
 
+def emdash_files(files: list) -> list:
+    """Tracked text files carrying the em-dash signature (advisory)."""
+    flagged: list = []
+    for name in files:
+        if name.endswith("tools/hygiene_lint.py"):
+            continue
+        if EXEMPT_MARKER in Path(name).name:
+            continue
+        try:
+            text = Path(name).read_text(encoding="utf-8", errors="replace")
+        except (OSError, FileNotFoundError, UnicodeDecodeError):
+            continue
+        if EMDASH in text:
+            flagged.append(name)
+    return flagged
+
+
 def main() -> int:
     """Run the gate; print the report; return the exit code."""
     hits = scan(tracked_files(), denylist())
@@ -130,6 +154,12 @@ def main() -> int:
         for hit in hits:
             print(f"  {hit}")
         return 1
+    flagged = emdash_files(tracked_files())
+    if flagged:
+        print(f"emdashes: advisory ({len(flagged)} file(s) carry the signature; "
+              "strict after the authorship issues clear)")
+    else:
+        print("emdashes: clean")
     print("hygiene_lint: clean — no junk, no machine shapes")
     return 0
 
