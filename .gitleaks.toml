@@ -5,9 +5,31 @@
 # rules in CI copies this file to its repo root as .gitleaks.toml — the
 # gitleaks action auto-detects it there.
 #
-# No allowlist entries: the example configs carry placeholder-shaped values
-# the default rules do not flag, and a full-file path allowlist would let a
-# real secret ride an example filename past the gate (audit finding).
+# Allowlists live only under the burned-identifiers rule: they exempt the
+# rule's own definitions (the lint table, this file) and the history-policy
+# prose — never a class of secret (the audit finding below stands).
 
 [extend]
 useDefault = true
+
+# History-leaked home-lab identifiers (the 2026-12-25 safety review): the
+# vault hostname and the ntfy topic names were committed and later scrubbed.
+# Policy is "rotate it stale, prevent regressions" — dead names, never
+# recreated (not for the vault tunnel, not as topic names, not as examples).
+# home-lab's tools/recon_lint.py carries the canonical table; this rule is
+# the fleet-wide mirror (a git revert of the vaultwarden commit anywhere
+# trips this instantly).
+[[rules]]
+  id = "burned-lab-identifiers"
+  description = "history-leaked home-lab identifier — rotated stale, never recreate"
+  regex = '''\b(lab-alerts|lab-digest|kotor-bot|vault\.dunaway\.io)\b'''
+  keywords = ["lab-alerts", "lab-digest", "kotor-bot", "vault.dunaway.io"]
+
+  [rules.allowlists]
+  # The rule's own definitions and the prose that documents the policy —
+  # path-scoped exemptions, never secret-class ones.
+  paths = [
+    '''(^|/)tools/recon_lint\.py$''',
+    '''(^|/)\.gitleaks\.toml$''',
+    '''^docs/''',
+  ]
