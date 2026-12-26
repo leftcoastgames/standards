@@ -10,6 +10,8 @@ name: Flow
 # Bot-authored PRs (dependabot[bot], github-actions[bot]) are exempt.
 # Push events skip the job: the gate is a PR gate; main is PR-only
 # anyway (§9).
+# Always hosted (§3, #113): the gate is a PR gate by definition, and
+# untrusted refs never touch the lab.
 #
 #   flow:
 #     uses: leftcoastgames/standards/.github/workflows/flow-check.yml@main
@@ -23,7 +25,7 @@ permissions:
 jobs:
   gate:
     name: gate
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     if: ${{ github.event_name == 'pull_request' }}
     env:
       PR_TITLE: ${{ github.event.pull_request.title }}
