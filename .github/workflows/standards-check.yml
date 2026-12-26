@@ -47,7 +47,7 @@ jobs:
           kind="$(grep -m1 -E '^class:' docs/instructions.md 2>/dev/null | awk '{print $3}' || true)"
           case "$class" in
             game|library|docs-only|infra)
-              echo "::warning::legacy class '$class' — set class: <category> [<kind>] (maintenance|shipped|production|infrastructure|experimental)"
+              echo "::warning::legacy class '$class' — set class: <category> [<kind>] (maintenance|shipped|in-development|infrastructure|experimental)"
               kind="$class"; class="" ;;
           esac
           required="$universal"

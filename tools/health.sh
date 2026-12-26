@@ -136,7 +136,7 @@ PYEOF
         case "$cat" in
                 game|library|docs-only|infra)
                         warn "class: $cls is legacy — the sweep's issue tracks the two-token flip" ;;
-                maintenance|shipped|production|infrastructure|experimental)
+                maintenance|shipped|in-development|infrastructure|experimental)
                         case "$kind" in
                                 ''|game|library|docs-only) ok "class line ($cls)" ;;
                                 *) bad "class kind '$kind' is off the taxonomy" ;;

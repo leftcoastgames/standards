@@ -582,3 +582,13 @@ to the runners whenever possible; the dev machine edits, commits,
 pushes, and reads the verdict. Full gates go local only when the lab
 cannot answer (no runner, secrets-bound steps, or a red needing a fast
 local loop); lightweight passes stay local — editing, not CI.
+
+- 2026-12-25 (late) — **the category `production` retires to
+  `in-development`** (D1, the archive-review pass): same gloss, none
+  of the "finished product" misread. readme_lint, sweep, health.sh,
+  the glossary, and the conformance warning follow; the fleet-side
+  rename rides cd50 and witchgame, the two repos carrying the old
+  token. This PR also lands the count fix (seventeen) and swaps
+  LICENSE to the canonical GPL-3.0 text — GitHub classifies it now
+  (NOASSERTION dies); the dual-license note stays in the README and
+  `licenses/`.

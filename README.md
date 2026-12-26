@@ -6,7 +6,7 @@ CI, deploy machinery, licenses, and the leak gate.
 Adopt: [AGENTS.md](AGENTS.md) is the law — every other file here serves it.
 
 New to the fleet? [The standards story](docs/the-law.md) explains how
-fifteen repos run on one law file: [the law](docs/the-law.md) ·
+seventeen repos run on one law file: [the law](docs/the-law.md) ·
 [the gates](docs/the-gates.md) · [the machinery](docs/the-machinery.md).
 
 Status: infrastructure · the fleet's law repo (class: infrastructure)

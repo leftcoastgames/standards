@@ -6,7 +6,7 @@ carries the full law — the glossary indexes, it does not restate.
 - **atom** — an issue-sized unit of work; issues are the dev flow's atoms (AGENTS.md §7).
 - **the bank** — `docs/`, the fleet's memory (AGENTS.md §6).
 - **canonical set** — the bank's five fixed files: instructions, dev_log, decisions, ROADMAP, PROJECT_MAP (AGENTS.md §6).
-- **category** — a repo's shipping status — maintenance, shipped, production, infrastructure, experimental — the `class:` line's first token, mirrored as topics (AGENTS.md §0).
+- **category** — a repo's shipping status — maintenance, shipped, in-development, infrastructure, experimental — the `class:` line's first token, mirrored as topics (AGENTS.md §0).
 - **check verb** — the one command that runs the gate — `npm run check` / `./tools/check.sh` / `make check` (AGENTS.md §3).
 - **class** — the two-token line: `class: <category> [<kind>]` — the kind (game, library, docs-only) carries the asset bindings (AGENTS.md §0).
 - **the court** — github itself: where issues adjudicate and PRs ratify; the gitea remotes are only the mirror (decisions.md, 2026-12-18).

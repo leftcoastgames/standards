@@ -35,7 +35,7 @@ CRON = re.compile(
 DUNAWAY = re.compile(r"\b(?:[A-Za-z0-9-]+\.)+dunaway\.io\b")
 
 
-CATEGORIES = {"maintenance", "shipped", "production", "infrastructure",
+CATEGORIES = {"maintenance", "shipped", "in-development", "infrastructure",
               "experimental"}
 
 # The launch-link rule (2026-12-24): only a `shipped` game owes a
