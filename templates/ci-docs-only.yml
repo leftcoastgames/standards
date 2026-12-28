@@ -7,11 +7,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   check:
     name: check (markdown lint + docs map)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'self-hosted' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
       - run: python3 tools/markdown_lint.py

@@ -16,7 +16,8 @@ env:
 
 jobs:
   push:
-    runs-on: [self-hosted, linux, x64]
+    # the verdict lane (§3): hosted — a release never waits on the lab
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Set up Godot
