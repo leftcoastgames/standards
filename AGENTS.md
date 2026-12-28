@@ -361,10 +361,11 @@ not by rewrite, not by polish: an agent rewriting the sentence is still
 AI authorship, and it does not clear the debt.
 
 The em dash (U+2014) is the first detected signature of AI-authored
-text. The linters flag it (advisory while the per-repo authorship
-issues are open; strict after), and the flow gate rejects it in PR
-titles and bodies. Every repo carries an authorship issue listing its
-user-facing files; the issue closes only on human authorship.
+text; the word rides is banned with it. The linters flag both (advisory
+while the per-repo authorship issues are open; strict after), and the
+flow gate rejects both in PR titles and bodies. Every repo carries an
+authorship issue listing its user-facing files; the issue closes only
+on human authorship.
 
 **The bounds are root-level markdown.** The authorship surface in every
 repo is the markdown at the repo root: the README, SECURITY,

@@ -10,7 +10,7 @@ a repo's own specifics live in its `docs/instructions.md`.
 1. **Read the bank**: `docs/instructions.md` (the mode, the canon docs,
    the check verb), then `docs/current_plan.md` (this turn), then the
    canon docs it names.
-2. **Branch, never main.** Work rides a feature branch (AGENTS.md §9):
+2. **Branch, never main.** Work is done on a feature branch (AGENTS.md §9):
    bare `X.Y.Z` for a version branch, kebab-case for an experiment.
    Self-contained agents branch per change and push there; IDE agents
    ask before committing and pushing (§7).
