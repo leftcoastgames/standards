@@ -225,23 +225,31 @@ outside contributor sees, and it is written for them:
   (`standards/tools/pr.sh start <issue>` names and links it) → PR → main.
   The flow gate enforces the PR leg: a conventional title, a kebab-case
   branch, and an issue in the body unless the PR carries `no-issue`.
-- **Background tasks follow the background-wait protocol** (adopted
-  2026-12-23; founding incident: the 2026-12-22 blackjacko 0.5.0 e2e
-  hunt died polling a background run with five identical calls in a
-  row). The three laws:
-  - **Bounded internal loops, early exit** — each wait command loops
-    internally (a few seconds between checks, a bounded budget) and
-    returns the moment the sentinel appears, never one fixed sleep
-    per call; `standards/tools/wait-for.sh <file> <sentinel>
-    [budget-seconds]` is the one-liner.
-  - **Chain follow-ups into the background job** — deterministic next
-    steps (write the verdict, kick the next test, switch the branch)
-    run inside the job itself, so every check-in advances the
-    pipeline rather than idling.
-  - **Never two identical calls in a row** — while anything long runs,
-    every check-in is paired with *different* useful work (reading
-    prior artifacts, doc edits, lint runs), which varies the calls and
-    never trips the loop detector.
+- **A repeated result changes the action.** When a call returns what
+  the previous one returned — the same unchanged file, the same red,
+  the same empty search — the next move is a different tool, a
+  different argument, a fix, or a question to the human; a near-copy
+  of the last call is never next.
+- **Long-running jobs follow the wait-once protocol** (ruled
+  2026-12-28; it supersedes the background-wait protocol — the why
+  lives in `docs/decisions.md`). A wait is a tool call, not a
+  conversation: the whole sequence for a long job is kick, one wait,
+  read, report.
+  - **Kick it chained** — the job carries its own follow-ups (the
+    verdict line, the next test, the artifact move), so what it
+    leaves behind is a finished artifact, not a progress feed.
+  - **Wait once, inside the call** — one blocking command absorbs
+    the entire wait: `standards/tools/wait-for.sh <file> <sentinel>
+    [budget-seconds]` loops internally and returns the moment the
+    sentinel lands. The budget stays under the command timeout; a
+    job that outlives one call gets a bigger chained job, never a
+    second wait.
+  - **A spent budget ends the turn** — a wait that returns without
+    its sentinel closes the turn with a report (the job, the
+    elapsed time, what it awaits), after at most one liveness check.
+    The next look at that job is a new turn. One wait per job per
+    turn — a count the agent can keep, not a similarity it must
+    judge.
 - **Batched work follows the decision-batching protocol** (adopted
   2026-12-25; founding incident: the 2026-12-25 fleet cleanup — eleven
   pins crossed one review pass instead of eleven mid-batch stalls).
