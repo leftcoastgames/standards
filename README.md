@@ -1,19 +1,23 @@
 # standards — Left Coast Games conventions
 
-The single source of truth for every LCG repository: agent law, layout law,
-CI, deploy machinery, licenses, and the leak gate.
-
-Adopt: [AGENTS.md](AGENTS.md) is the law — every other file here serves it.
-
-New to the fleet? [The standards story](docs/the-law.md) explains how
-seventeen repos run on one law file: [the law](docs/the-law.md) ·
+Adopt: [AGENTS.md](AGENTS.md) is the law; every other file here serves
+it. New to the fleet? [The standards story](docs/the-law.md) explains
+how seventeen repos run on one law file: [the law](docs/the-law.md) ·
 [the gates](docs/the-gates.md) · [the machinery](docs/the-machinery.md).
 
-Status: infrastructure · the fleet's law repo (class: infrastructure)
+Status: infrastructure · the fleet's law repo
 
 [![Documentation Status](https://readthedocs.org/projects/standards-lcg/badge/?version=latest)](https://standards-lcg.readthedocs.io/en/latest/)
 
-## What lives here
+## CI/CD
+
+The gate is the leak scan plus the conformance check; both run on every
+PR, and the push-to-main CI rides the self-hosted runner (home-lab).
+
+## Usage
+
+The single source of truth for every LCG repository: agent law, layout
+law, CI, deploy machinery, licenses, and the leak gate.
 
 - `AGENTS.md` — the universal agent conventions. **One file, every repo**:
   each repo's `.clinerules` is a symlink to this file
@@ -38,19 +42,19 @@ Status: infrastructure · the fleet's law repo (class: infrastructure)
   `.editorconfig`), the per-stack gitignore/gitattributes sections
   (`gitignore-node|python|rust|godot`, `gitattributes-godot`),
   `dependabot.yml` (the update-watcher template), `CONTRIBUTING.md`
-  (the fleet contributor guide repos stub-link), the ROADMAP skeleton
-  and the current_plan stub, the docs-only CI, and the docs stubs; the
-  canonical text this repo's own dotfiles mirror.
+  (the fleet contributor guide every repo carries verbatim), the ROADMAP
+  skeleton and the current_plan stub, the docs-only CI, and the docs
+  stubs; the canonical text this repo's own dotfiles mirror.
 - `tools/` — the canonical map generators (`projectmap.ts` for TS,
   `build_project_map.py` for GDScript with `--project-dir/--skip/--palette`,
   `projectmap_rs.py` for Rust with `--roots/--title/--audit/--check`,
   `projectmap_py.py` for Python codebases, `projectmap_mjs.mjs` for the
   mixed Rust+GDScript workspace),
   `kebab_docs.py` (the doc rename + wikilink-relink migration tool),
-  `comment_lint.py` (the comment-law auditor — every tracked script,
-  any language, #90), `vendor.sh` (the re-vendor verb — refreshes the
+  `comment_lint.py` (the comment-law auditor: every tracked script,
+  any language, #90), `vendor.sh` (the re-vendor verb: refreshes the
   copies repos carry of the canonical tools; `--check` reports drift),
-  `sweep.py` (the fleet sweep — one issue per
+  `sweep.py` (the fleet sweep: one issue per
   non-conforming repo and wave, #93), `health.sh`, the tree-wide
   drift auditor, `pr.sh` — the one PR verb
   (start / create / status / merge; issue-linked branches; rebase-merge;
@@ -63,10 +67,10 @@ Status: infrastructure · the fleet's law repo (class: infrastructure)
   (`GITLEAKS_CONFIG`) — one rule set for both gates.
 - `licenses/` — license texts and the attribution template.
 
-## How a repo adopts the standards
+**How a repo adopts the standards**
 
-1. `.clinerules` → symlink `AGENTS.md`; carry the `CONTRIBUTING.md`
-   stub linking the fleet guide.
+1. `.clinerules` → symlink `AGENTS.md`; carry `CONTRIBUTING.md` and
+   `SECURITY.md` verbatim from `templates/`.
 2. `docs/instructions.md` declares the **class**
    (`class: <category> [<kind>]` — categories: maintenance, shipped,
    production, infrastructure, experimental; the optional kind is
@@ -95,9 +99,8 @@ Status: infrastructure · the fleet's law repo (class: infrastructure)
 
 The law, the workflows, and the tooling are self-made. Third-party
 tools (gitleaks) keep their own licenses and ride as external
-binaries — never vendored, never forked into a repo.
+binaries: never vendored, never forked into a repo.
 
-## License
+## Licenses
 
-Code and workflows: GPL-3.0-or-later. Prose law (AGENTS.md, LAYOUT.md,
-README): CC-BY-SA-4.0 — see `licenses/`.
+All code is GPL-3.0-or-later.  All creative work made by LCG is CC-BY-SA-4.0.

@@ -37,6 +37,10 @@ jobs:
             tools/hygiene_lint.py
             tools/readme_lint.py
             tools/comment_lint.py
+            tools/template_lint.py
+            templates/README.md
+            templates/CONTRIBUTING.md
+            templates/SECURITY.md
           path: .standards-law
       - name: Check the law's required files
         run: |
@@ -128,3 +132,7 @@ jobs:
       # redden the gate (the flip to --strict is a later commit)
       - name: README hero law — advisory
         run: python3 .standards-law/tools/readme_lint.py || true
+      # the template law (the canon blocks) — advisory until the fleet
+      # stamp lands (the compliance model; the flip is a later commit)
+      - name: Template law — advisory
+        run: python3 .standards-law/tools/template_lint.py || true

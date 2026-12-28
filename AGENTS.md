@@ -374,7 +374,11 @@ decisions, roadmaps, generated maps, and developer guides are
 development-side records; the linter and future issue creation ignore
 them. AGENTS.md is the exception by nature: it is the law's own file,
 it lives in every repo as a symlink to this document, and it is never
-user-facing debt.
+user-facing debt. Within the surface, the templates directory carries
+the canon blocks: the README, CONTRIBUTING, and SECURITY shapes every
+repo mirrors verbatim. A template's commented blocks are the flexible
+slots; its uncommented text is the law, and the linter checks every
+copy against it.
 
 Ruled 2026-12-26 (standards#118), after the archive review found the
 fleet's public voice carrying the signature at scale. The bounds ruled
