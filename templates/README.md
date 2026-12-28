@@ -15,7 +15,7 @@
 
 <!-- ""[![Documentation Status](https://readthedocs.org/projects/<repo>/badge/?version=latest)](https://<repo>.readthedocs.io/en/latest/)"" -->
 
-Status: <category> · <one-line state>
+Status: <state>
 
 ## CI/CD
 
