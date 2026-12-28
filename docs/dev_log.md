@@ -645,3 +645,16 @@ profile.
   the last call. The founding-incident story leaves the law (the
   records carry it): the law states the rule, never demonstrates the
   failure.
+- 2026-12-28 — **the lane flip** (#131): verdicts move to hosted
+  runners and the home lab becomes the on-demand dev-loop gate. The
+  founding evidence, both from today: the lab went down and 19 runs
+  queued silently across five repos (nothing gates work on a queued
+  lab), while chess-the-rts gate slices ground the laptop CPU for an
+  hour at a time (exactly the work #108 wanted off the dev machine).
+  The new shape: one lane expression fleet-wide — workflow_dispatch
+  serves the lab (the repo's own check workflow, dispatched on a
+  branch), every gating event runs ubuntu-latest; schedules move
+  hosted so godot_watch survives lab death; the c16 deploy runner and
+  deliberate compute stay on the lab; #113's security ruling stands
+  with a narrower lane. The fallback for a lab-less loop: push and
+  let the hosted PR gate answer, or run locally for a fast red.

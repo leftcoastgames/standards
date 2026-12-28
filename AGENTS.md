@@ -79,21 +79,27 @@ gate fails on violation.
   "it works on my machine" is not a verdict.
 - CI runs the same gate on GitHub for every push and PR. A red CI on `main`
   blocks all other work until fixed.
-- **The home lab runs the gate, whenever possible** (ruled 2026-12-25).
-  CI/CD-shaped work — the full check verb, builds, test batteries,
-  exports, releases — defers to the home-lab runners; the dev machine
-  edits, commits, and pushes, and reads the verdict from CI. Run a
-  full gate locally only when the lab cannot answer: no runner for the
-  repo, a secrets-bound step, or a red that needs a fast local loop to
-  iterate. Lightweight passes — a single linter, one test file — stay
-  local: they are editing, not CI.
+- **Verdicts run hosted; the lab serves the dev loop** (ruled
+  2026-12-28, superseding the 2026-12-25 home-lab rule). Every check
+  that gates work — the PR gate, the push-to-main verification, tag
+  releases — runs on GitHub-hosted runners: a verdict never waits on
+  owned infrastructure, and the public fleet's hosted minutes are
+  free. The home lab's CI job is the on-demand gate run: the full
+  check verb, builds, and headless batteries that would otherwise
+  grind the laptop for an hour per slice dispatch to the lab when a
+  runner is available (`gh workflow run ci.yml --ref <branch>`);
+  when no runner picks the job up, cancel the dispatch and take the
+  fallback — push the branch and let the hosted PR gate answer, or
+  run locally when a red needs a fast loop. The laptop stays the
+  editing surface; lightweight passes — a single linter, one test
+  file — stay local: they are editing, not CI.
 - **Untrusted refs never touch the lab** (ruled 2026-12-25, standards
-  #113): PR-triggered jobs — including fork PRs, whose workflow YAML
-  the PR author controls — run on hosted runners; the home-lab lane
-  serves push-to-main, tags, schedules, and trusted branches only.
-  The per-repo approval firewall ("require approval for all external
-  contributors") is the backstop for the attacker-controlled-yaml
-  case routing cannot cover.
+  #113; the lane narrowed 2026-12-28): the lab serves workflow_dispatch
+  and the colocated deploy runners (space-vector's c16 — the copy IS
+  the deploy) only; PRs, pushes, tags, and schedules all run hosted.
+  Dispatch requires write access, so the actor is trusted; the
+  per-repo approval firewall ("require approval for all external
+  contributors") remains the backstop.
 - Long deliberate runs (20M-hand sims, full regression batteries) are
   separate deliberate acts, never part of `check`.
 - **The universal gates (ruled 2026-12-19 — no exemptions):** every

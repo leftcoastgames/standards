@@ -8,6 +8,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 env:
   GODOT_VERSION: "4.7.2"
@@ -15,7 +16,7 @@ env:
 jobs:
   check:
     name: check (comment law, map, headless smoke)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'self-hosted' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
