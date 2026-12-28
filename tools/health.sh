@@ -156,7 +156,7 @@ PYEOF
         # the map-generator copies match the canonical md5s
         local canon=""
         case "$r" in
-                blackjacko|kon-kon) canon="scripts/projectmap.ts projectmap.ts" ;;
+                blackjacko) canon="scripts/projectmap.ts projectmap.ts" ;;
                 streamslop-digging-game|witchgame) canon="tools/build_project_map.py build_project_map.py" ;;
                 chess-the-rts) canon="tools/projectmap.mjs projectmap_mjs.mjs" ;;
         esac

@@ -658,3 +658,13 @@ profile.
   deliberate compute stay on the lab; #113's security ruling stands
   with a narrower lane. The fallback for a lab-less loop: push and
   let the hosted PR gate answer, or run locally for a fast red.
+
+## 2026-12-28 — kon-kon retires
+
+kon-kon was deleted outright (the owner call: the learning-mode
+experiment ends, the project will not return). The health canon map
+drops the kon-kon case; the sweep rediscovers the fleet at thirteen
+repos. The runner service and env slot rode the media-agent compose,
+the catalog prune rode the org profile, and the runbook and roadmap
+notes rode home-lab; the gitea mirror and the RTD project die in the
+same sweep, and the repo's open issues die with the deletion.
