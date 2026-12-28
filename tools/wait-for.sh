@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# wait-for.sh — the background-wait one-liner (§7): bounded loop, early exit.
+# wait-for.sh — the wait-once one-liner (§7): bounded loop, early exit.
 #
 #   wait-for.sh <file> <sentinel> [budget-seconds]
 #
-# Law 1 of the background-wait protocol (AGENTS.md §7): the wait loops
+# The wait-once protocol (AGENTS.md §7): the wait loops
 # internally (a few seconds between checks, a bounded budget) and exits
 # the moment the sentinel appears in the file — never one fixed sleep
 # per call. Exit 0 when the sentinel is seen; exit 1 when the budget is

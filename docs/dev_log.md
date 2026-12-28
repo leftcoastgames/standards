@@ -621,3 +621,27 @@ local loop); lightweight passes stay local — editing, not CI.
   publication; the visibility flipped. The burned-identifiers rule
   already rode .gitleaks.toml. The history policy stands: rotate it
   stale, the gate catches resurrection.
+
+## 2026-12-28 — the three repos retire
+
+kotoralike, sand-game-with-n-body-gravity, and vector-swarm were
+deleted outright (the owner call: the experiments ended, fewer gits
+beat archived ones). The health canon map drops the sand-game row;
+the sweep rediscovers the fleet at thirteen repos. The runner
+retirement rode the media-agent compose; the catalog prune rode the
+profile.
+- 2026-12-28 — **the wait-once protocol** (#128): the background-wait
+  protocol's third law dies; §7 carries the wait-once protocol plus a
+  standing repeated-result law. The finding: the old rule backfired —
+  a "never" law narrating the polling pattern in every session's
+  context (AGENTS.md is fleet-wide by symlink), licensing decorative
+  check-ins, and testing call identity while the editor's stop matches
+  similarity, so agents polled more and tripped the stop anyway. The
+  redesign is mechanical and countable: one wait per job per turn,
+  absorbed inside one blocking command (`tools/wait-for.sh`, behavior
+  unchanged); the job carries its own follow-ups; a spent budget ends
+  the turn with a report after at most one liveness check; and a
+  repeated result changes the action, never re-issues a near-copy of
+  the last call. The founding-incident story leaves the law (the
+  records carry it): the law states the rule, never demonstrates the
+  failure.

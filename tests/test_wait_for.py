@@ -1,4 +1,4 @@
-"""test_wait_for.py — the background-wait one-liner's contract.
+"""test_wait_for.py — the wait-once one-liner's contract.
 The sentinel at rest exits now; a late sentinel exits the moment it lands.
 A spent budget fails pointing; missing arguments print usage; direct exec.
 """
