@@ -334,6 +334,11 @@ exists.
   (`package.json` / `pyproject.toml` / `Cargo.toml`), tag `vX.Y.Z`
   (annotated) on `main`, dev_log entry, the plan rewritten.
 - The tag and the manifest must agree.
+- Versions are semver increments, never regressions: the version lint
+  (`tools/version_lint.py`) validates the version against the highest
+  `vX.Y.Z` tag and scrubs every `vX.Y.Z` reference in the root markdown,
+  so the published docs never carry a stale number. The docs directory
+  is exempt (the authorship bounds, §10).
 - **Tag at release, by the helper — never by memory** (ruled
   2026-12-22, #45): every published version gets its annotated
   `v{version}` tag and its GitHub release at publish time, cut by

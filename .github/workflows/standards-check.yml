@@ -38,6 +38,7 @@ jobs:
             tools/readme_lint.py
             tools/comment_lint.py
             tools/template_lint.py
+            tools/version_lint.py
             templates/README.md
             templates/CONTRIBUTING.md
             templates/SECURITY.md
@@ -136,3 +137,7 @@ jobs:
       # stamp lands (the compliance model; the flip is a later commit)
       - name: Template law — advisory
         run: python3 .standards-law/tools/template_lint.py || true
+      # the version law — advisory until the fleet stamps (the compliance
+      # model; the flip is a later commit)
+      - name: Version law — advisory
+        run: python3 .standards-law/tools/version_lint.py || true
