@@ -366,8 +366,20 @@ issues are open; strict after), and the flow gate rejects it in PR
 titles and bodies. Every repo carries an authorship issue listing its
 user-facing files; the issue closes only on human authorship.
 
+**The bounds are root-level markdown.** The authorship surface in every
+repo is the markdown at the repo root: the README, SECURITY,
+CONTRIBUTING, the changelog, the rules, the public reference. The docs/
+directory is exempt: planning documents, brainstorm notes, the dev log,
+decisions, roadmaps, generated maps, and developer guides are
+development-side records; the linter and future issue creation ignore
+them. AGENTS.md is the exception by nature: it is the law's own file,
+it lives in every repo as a symlink to this document, and it is never
+user-facing debt.
+
 Ruled 2026-12-26 (standards#118), after the archive review found the
-fleet's public voice carrying the signature at scale.
+fleet's public voice carrying the signature at scale. The bounds ruled
+2026-12-27 (standards#119 prep, the fleet sweep): root markdown is the
+surface, the docs directory is ignored.
 
 ---
 
