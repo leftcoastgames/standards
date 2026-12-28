@@ -56,6 +56,7 @@ def main():
         stems.setdefault(p.name.lower(), doc)
     violations = []
     emdash_docs: set = set()
+    rides_docs: set = set()
 
     for doc in docs:
         p = Path(doc)
@@ -74,6 +75,8 @@ def main():
         # later deliberate commit. Directive lines stay exempt.
         if "\u2014" in text:
             emdash_docs.add(doc)
+        if re.search(r"\brides\b", text):
+            rides_docs.add(doc)
         prev_level = 0
         in_comment = False
         for number, line in enumerate(lines, 1):
@@ -113,6 +116,9 @@ def main():
 
     if emdash_docs:
         print(f"emdashes: advisory ({len(emdash_docs)} document(s) carry the signature; "
+              "strict after the authorship issues clear)", file=sys.stderr)
+    if rides_docs:
+        print(f"rides: advisory ({len(rides_docs)} document(s) carry the word; "
               "strict after the authorship issues clear)", file=sys.stderr)
     if violations:
         for violation in violations:

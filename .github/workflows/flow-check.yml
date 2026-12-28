@@ -65,10 +65,15 @@ jobs:
           fi
 
           # the authorship law (ruled 2026-12-26): the em dash is the first
-          # detected signature of AI-authored text; titles and bodies carry
-          # none. The character is matched literally below.
+          # detected signature of AI-authored text, and the word rides is
+          # banned with it; titles and bodies carry neither. The character
+          # is matched literally below.
           if printf '%s' "$PR_TITLE$PR_BODY" | grep -q '—'; then
             echo "::error::the em dash is banned (the authorship law): rewrite the title and body without it"
+            fail=1
+          fi
+          if printf '%s' "$PR_TITLE$PR_BODY" | grep -qw rides; then
+            echo "::error::the word rides is banned (the authorship law): rewrite the title and body without it"
             fail=1
           fi
 
