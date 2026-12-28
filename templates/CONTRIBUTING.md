@@ -1,8 +1,7 @@
 # Contributing — the Left Coast Games fleet guide
 
-Every LCG repository follows the same law. Repos carry a short
-`CONTRIBUTING.md` stub that links here; this file is the guide it points
-to. The universal agent conventions live in
+Every LCG repository carries this guide verbatim. The universal agent
+conventions live in
 [`AGENTS.md`](https://github.com/leftcoastgames/standards/blob/main/AGENTS.md);
 a repo's own specifics live in its `docs/instructions.md`.
 
@@ -15,8 +14,6 @@ a repo's own specifics live in its `docs/instructions.md`.
    bare `X.Y.Z` for a version branch, kebab-case for an experiment.
    Self-contained agents branch per change and push there; IDE agents
    ask before committing and pushing (§7).
-3. **The gate decides.** Run the repo's one `check` verb — nothing
-   lands red. CI runs the same gate on every push and PR.
 
 ## How to work
 
@@ -34,16 +31,15 @@ a repo's own specifics live in its `docs/instructions.md`.
   in `LICENSE.ASSETS` / attribution files). Never relicense
   third-party work.
 - **No secrets, ever** (§5): no keys in code, no tokens in scripts, no
-  `.env` committed. Gitleaks guards the door (pre-commit + CI).
-- **Docstrings are the documentation** (§2): one house style per
-  language, audited fleet-wide by `standards/tools/comment_lint.py`
-  (and by the repo's map generator).
+  `.env` committed.
+- **Docstrings are the documentation** (§2): code comments have a house
+  style, audited fleet-wide by `standards/tools/comment_lint.py`.
 
 ## Pull requests
 
 1. Branch from `main`; keep the diff scoped to one concern.
 2. `check` green locally before you push.
-3. CI must be green on the PR; a red gate blocks the merge.
+3. Run the repo's CI/CD, if it's green you're good.
 4. Describe what changed and why; link the ruling or plan item when one
    exists.
 

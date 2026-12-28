@@ -1,7 +1,6 @@
 # <repo-name>
 
-<The one-line pitch: what this is and who it is for. Plain language,
-120 characters at most.>
+<!-- a 120 character max line describing what the project is -->
 
 <!-- games: a screenshot or a short webm under docs/assets/ — keep the
      repo root clean; libraries and vaults drop the media line:
@@ -11,27 +10,27 @@
      shipped games: Play: <url> or Wishlist on Steam: <url> — libraries:
      pip install <package> — everything else (undeployed games, vaults,
      infra): the one entry link -->
-Play: <https://where-the-game-runs.example>
 
-<!-- the docs badge rides here once the ReadTheDocs project exists (#44): -->
-<!-- [![Documentation Status](https://readthedocs.org/projects/<repo>/badge/?version=latest)](https://<repo>.readthedocs.io/en/latest/) -->
+<!-- "Play: https://where-the-game-runs.example" -->
+
+<!-- ""[![Documentation Status](https://readthedocs.org/projects/<repo>/badge/?version=latest)](https://<repo>.readthedocs.io/en/latest/)"" -->
 
 Status: <category> · <one-line state>
 
-## Check
+## CI/CD
 
-<the one check verb>
+<!-- Put the exact commands to CI/CD the repo here. -->
 
-## Layout
+## Usage
 
-<the shape in a few lines — or: see docs/PROJECT_MAP.md>
+<!-- how to use the repo in question, what commands to run, what dependencies
+     to install, etc. -->
 
 ## Credits
 
-Self-made assets CC-BY-SA-4.0; third-party assets keep their own
-license (documented in LICENSE.ASSETS).
+<!-- "Third-party assets keep their own license (documented in LICENSE.ASSETS)."
+     OR list each third party asset with its license and source -->
 
-## License
+## Licenses
 
-<GPL-3.0-or-later for code, CC-BY-SA-4.0 for docs/assets-only —
-see LICENSE>
+All code is GPL-3.0-or-later.  All creative work made by LCG is CC-BY-SA-4.0.
