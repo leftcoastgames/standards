@@ -28,8 +28,17 @@ Status: <state>
 
 ## Credits
 
-<!-- "Third-party assets keep their own license (documented in LICENSE.ASSETS)."
-     OR list each third party asset with its license and source -->
+<!-- CREDITS LAW:
+     No third-party assets: exactly this line and nothing else:
+       "Third-party assets keep their own license (documented in LICENSE.ASSETS)."
+     Third-party assets exist: one line per author,
+       single asset:  - <use>: ["<name>"](<source>) by <author>, licensed [<license>](<license URL>).
+       multiple assets from one author:  - <author>, <license>: <the kinds of files used>;
+         the full asset-by-asset list lives in LICENSE.ASSETS.
+     Then the AI tooling line, universal in every repo:
+       AI tooling: [GLM](https://z.ai) by z-ai: code and tooling assistance throughout.
+     Special thanks (inspired-by) lines may follow: the originals that inspired
+     the work carry no license weight; mechanics are not copyrightable. -->
 
 ## Licenses
 

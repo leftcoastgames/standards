@@ -101,6 +101,8 @@ law, CI, deploy machinery, licenses, and the leak gate.
 
 Third-party assets keep their own license (documented in LICENSE.ASSETS).
 
+AI tooling: [GLM](https://z.ai) by z-ai: code and tooling assistance throughout.
+
 ## Licenses
 
 All code is GPL-3.0-or-later.  All creative work made by LCG is CC-BY-SA-4.0.
