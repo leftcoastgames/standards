@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """sweep.py — the fleet sweep verb: one issue per non-conforming repo.
-Walks the projects tree and runs the three wave rules per repo, then dedupes.
+Walks the projects tree and runs the four wave rules per repo, then dedupes.
 The standards repo informs; the repos themselves fix (the compliance model).
 """
 import argparse
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 OWNER = "leftcoastgames"
-WAVES = ("class", "readme", "comments")
+WAVES = ("class", "readme", "comments", "lane")
 SKIPS = {"standards", "shared"}
 CATEGORIES = {"maintenance", "shipped", "in-development", "infrastructure", "experimental"}
 KINDS = {"game", "library", "docs-only"}
@@ -20,13 +20,15 @@ TITLES = {
     "class": "Set class: {category} and drop the mode line — the category taxonomy landed",
     "readme": "Bring the README to the hero law + stand up the docs site",
     "comments": "Bring every script under the extended comment-law audit",
+    "lane": "Adopt the unified lane expression in ci.yml — verdicts hosted, the lab serves dispatch",
 }
 PREFIXES = {
     "class": "Set class:",
     "readme": "Bring the README to the hero law",
     "comments": "Bring every script under the extended comment-law audit",
+    "lane": "Adopt the unified lane expression",
 }
-LABELS = {"class": "", "readme": "documentation", "comments": ""}
+LABELS = {"class": "", "readme": "documentation", "comments": "", "lane": ""}
 TOOLS = Path(__file__).resolve().parent
 
 
@@ -61,10 +63,48 @@ def class_findings(root: Path) -> list:
     return msgs
 
 
+LANE_DISPATCH = re.compile(
+    r"github\.event_name\s*==\s*'workflow_dispatch'\s*&&\s*'self-hosted[^']*'"
+    r"\s*\|\|\s*'ubuntu-[^']*'")
+
+
+def lane_findings_text(text: str) -> list:
+    """The lane rule over one ci.yml body: self-hosted only under dispatch."""
+    msgs: list = []
+    for line in text.splitlines():
+        if not re.search(r"\b(runs-on|runner):\s*", line):
+            continue
+        value = line.split(":", 1)[1].strip()
+        if "self-hosted" not in value:
+            continue
+        if LANE_DISPATCH.search(value):
+            continue
+        msgs.append(f"ci.yml: {value} — self-hosted must ride the unified dispatch"
+                    " expression (the lane flip, standards#131)")
+    return msgs
+
+
+def lane_findings(root: Path) -> list:
+    """The lane rule against the default branch's ci.yml, the checkout as fallback."""
+    proc = subprocess.run(
+        ["git", "-C", str(root), "show", "origin/main:.github/workflows/ci.yml"],
+        capture_output=True, text=True)
+    if proc.returncode == 0:
+        return lane_findings_text(proc.stdout)
+    ci = root / ".github" / "workflows" / "ci.yml"
+    try:
+        return lane_findings_text(ci.read_text(encoding="utf-8", errors="replace"))
+    except OSError:
+        return ["no ci.yml on main to audit — every repo carries the check workflow"]
+
+
 def run_wave(wave: str, root: Path):
     """(ok, report lines) for one wave rule against one repo."""
     if wave == "class":
         msgs = class_findings(root)
+        return not msgs, msgs
+    if wave == "lane":
+        msgs = lane_findings(root)
         return not msgs, msgs
     if wave == "readme":
         proc = subprocess.run(
@@ -159,6 +199,22 @@ def body_for(wave: str, root: Path, lines: list, category: str) -> str:
             " PR via the flow\n\n## Why it matters\n\nThe verifier accepts both forms today"
             " (legacy warns); the strict flip lands once the fleet reports clean — this issue"
             " is the pressure (the compliance model).")
+    if wave == "lane":
+        finding_text = "\n".join(lines) or "the lane rule produced no detail"
+        return (
+            "## What & why\n\nThe lane flip (leftcoastgames/standards#131, ruled"
+            " 2026-12-28) is law: every gating event (push, pull_request, tag,"
+            " schedule) runs hosted, and only `workflow_dispatch` reaches the lab. The"
+            " unified lane expression in `ci.yml` is the shape:\n\n```yaml\nruns-on:"
+            " ${{ github.event_name == 'workflow_dispatch' && 'self-hosted' ||"
+            " 'ubuntu-latest' }}\n```\n\nThe sweep's lane wave read this repo's default"
+            " branch and found drift:\n\n```\n" + finding_text + "\n```\n\n## Do\n\n- [ ]"
+            " every `runs-on:` and reusable-call `runner:` carrying self-hosted adopts"
+            " the unified expression\n- [ ] no legacy mapping survives (`'pull_request'"
+            " && 'ubuntu-latest'` or push-to-self-hosted)\n- [ ] run the repo's check"
+            " verb green; PR via the flow\n\n## Done when\n\n- [ ]"
+            " `python3 standards/tools/sweep.py --wave lane --dry-run` reports this"
+            " repo clean")
     if wave == "readme":
         finding_text = "\n".join(lines) or "readme_lint produced no detail"
         return (
@@ -217,7 +273,7 @@ def main() -> int:
     ap.add_argument("--projects", default=str(Path.home() / "projects"),
                     help="the projects tree root (default: ~/projects)")
     ap.add_argument("--wave", choices=list(WAVES) + ["all"], default="all",
-                    help="one wave or all three (default: all)")
+                    help="one wave or all (default: all)")
     ap.add_argument("--dry-run", action="store_true",
                     help="report and dedupe only — never file")
     args = ap.parse_args()
