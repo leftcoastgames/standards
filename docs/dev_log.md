@@ -668,3 +668,18 @@ repos. The runner service and env slot rode the media-agent compose,
 the catalog prune rode the org profile, and the runbook and roadmap
 notes rode home-lab; the gitea mirror and the RTD project die in the
 same sweep, and the repo's open issues die with the deletion.
+
+## 2026-12-28 — the lab-check verb lands (#133)
+
+The lane flip got its verb. tools/lab-check.sh checks the repo's
+runners first (an offline lab declines before dispatching), dispatches
+ci.yml on the named branch, and waits once on the conclusion: one
+bounded poll, early exit, the wait-for.sh loop shape. A run still
+queued at budget end is cancelled and the §3 fallback prints; a run
+already in progress is left alive and named — the budget tells no
+pickup from a slow green. The verdict lane stays hosted; the verb
+only ever touches the workflow_dispatch lane. tests/test_lab_check.py
+drives a stubbed gh through green, red, refusal, no-pickup, and
+in-progress paths; docs/instructions.md names the verb next to the
+sweep.
+
