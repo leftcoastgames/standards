@@ -1,6 +1,6 @@
 """test_lab_check.py — the dev-loop verb's contract.
-An offline lab declines before dispatching; green exits 0; red names
-the local rerun; a queued run at budget end cancels and falls back.
+An offline lab declines before dispatching; green exits 0; red exits 1.
+A queued run at budget end cancels and falls back; usage exits 2.
 """
 import subprocess
 import tempfile
