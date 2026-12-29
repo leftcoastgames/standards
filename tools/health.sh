@@ -286,6 +286,18 @@ PYEOF
                 && ok "ci wires the flow gate" \
                 || bad ".github/workflows/ci.yml does not call flow-check.yml"
 
+        # the lane law (standards#134): self-hosted only rides the dispatch expression
+        lane_ci="$(git -C "$d" show origin/main:.github/workflows/ci.yml 2>/dev/null \
+                || cat "$d/.github/workflows/ci.yml" 2>/dev/null || true)"
+        lane_hits="$(printf '%s\n' "$lane_ci" | grep -E '(runs-on|runner):' \
+                | grep 'self-hosted' \
+                | grep -v "github.event_name == 'workflow_dispatch' && 'self-hosted' || 'ubuntu-latest'" || true)"
+        if [ -n "$lane_hits" ]; then
+                bad "ci lane drift (self-hosted off the unified dispatch expression): $lane_hits"
+        else
+                ok "ci lane expression conforms"
+        fi
+
         # the universal map + the gate manifest (2026-12-19): the map is required unless stubbed
         gates_line="$(grep -m1 -E '^\**gates:' "$d/docs/instructions.md" 2>/dev/null | tr -d '*' | sed -E 's/^gates:[[:space:]]*//')"
         map_stub=0

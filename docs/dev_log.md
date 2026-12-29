@@ -683,3 +683,18 @@ drives a stubbed gh through green, red, refusal, no-pickup, and
 in-progress paths; docs/instructions.md names the verb next to the
 sweep.
 
+## 2026-12-28 — the sweep learns the lane (#134)
+
+The lane flip got its enforcement leg. The sweep gains the lane wave:
+it reads each repo's default-branch ci.yml (origin/main, the checkout
+as fallback) and fails any runs-on or reusable runner input that puts
+self-hosted anywhere but the unified dispatch expression — the legacy
+pull_request mapping and bare self-hosted arrays are the drift shapes
+it hunts. health.sh carries the same check over the working tree's
+default branch, strict, since the fleet main branches are provably
+clean today. A repo parked on a feature branch reports its main
+truth, not its checkout. tests/test_sweep.py drives the rule through
+the conforming shapes (the expression, hosted literals) and the drift
+shapes (bare self-hosted, the pull_request mapping, push-conditional
+self-hosted), and the filing e2e now covers four waves.
+

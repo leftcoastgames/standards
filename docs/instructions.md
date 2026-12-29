@@ -50,7 +50,8 @@ repo's own tree — the law must pass its own court first.
   2026-12-24).
 - The fleet sweep is a verb: `python3 tools/sweep.py` (`--dry-run`
   first) walks the projects tree and keeps one issue open per
-  non-conforming repo and wave — class, README, comments (#93). A
+  non-conforming repo and wave — class, README, comments, lane
+  (#93, #134). A
   deliberate act like `health.sh`, never part of the check verb.
 - The dev-loop dispatch is a verb: `tools/lab-check.sh <repo> <branch>
   [budget-seconds]` checks the repo's runners, dispatches `ci.yml` on
