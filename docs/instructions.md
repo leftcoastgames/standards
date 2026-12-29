@@ -52,6 +52,10 @@ repo's own tree — the law must pass its own court first.
   first) walks the projects tree and keeps one issue open per
   non-conforming repo and wave — class, README, comments (#93). A
   deliberate act like `health.sh`, never part of the check verb.
+- The dev-loop dispatch is a verb: `tools/lab-check.sh <repo> <branch>
+  [budget-seconds]` checks the repo's runners, dispatches `ci.yml` on
+  the named branch, waits once on the conclusion, and takes the §3
+  fallback when the lab never picks the run up (#133).
 - The reusable workflows in `.github/workflows/` are called by every repo:
   a change here is fleet-wide. Record it in `docs/dev_log.md`.
 
