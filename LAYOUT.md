@@ -21,6 +21,7 @@ monorepos (the monorepo pattern IS part of the law) and archives.
 | `.github/workflows/` | `ci.yml` (stack gates + secrets-scan + standards-check + flow-check) · `release.yml` where releases exist |
 | `.github/pull_request_template.md` + `.github/ISSUE_TEMPLATE/` | from `standards/templates/` — the PR gate checklist and the bug/feature forms |
 | `.clineignore` | the universal base (`templates/clineignore`) + the repo's stack noise |
+| `.zai/` | optional, always ignored — where unsupervised-agent patch deliveries land (`<repo>-<issue>-<slug>.patch`, AGENTS.md §7); never tracked |
 | `.github/dependabot.yml` | `github-actions` entry everywhere + the stack's ecosystem (`templates/dependabot.yml`); there is no godot ecosystem — engine bumps are manual |
 | `.readthedocs.yaml` + `mkdocs.yml` | the docs-site law (#44, RTD everywhere — no exemptions): the scaffold is `templates/readthedocs.yaml` + `templates/mkdocs.yml`; `tools/rtd_import.sh` (list / import / build / badge) is the import verb — the token rides `shared/rtd-token`; `readme_lint.py` audits the pair (advisory until the fleet is green) |
 

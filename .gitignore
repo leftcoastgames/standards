@@ -15,6 +15,9 @@ nohup.out
 .coverage.*
 coverage.xml
 
+# Unsupervised-agent patch drops (AGENTS.md §7) — downloaded, never tracked
+.zai/
+
 # Secrets never enter the repo (universal secret law)
 .env
 deploy.local.json
