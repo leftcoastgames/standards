@@ -724,3 +724,21 @@ stand-in: the decline, the landed no-op, the one-ping landing, the
 unbounded wait, the detached registration, the dedupe.
 
 
+## 2026-12-30 — the lab lane carries the full gate (#142)
+
+The §3 lab clause sharpened by one sentence of owner ruling: the
+lab's on-demand run is the FULL check verb — a repo's dispatch lane
+executes the complete gate (the build, the headless batteries, the
+smokes), never a partial mirror — and local compute serves exactly
+two lanes: the short in-development checks (editing, not CI) and
+the fallback when the lab is offline; the full gate never grinds
+the laptop while a runner waits. The founding drift is the
+chess-the-rts close-out: its ci.yml header kept the gameplay
+smokes "local via check.sh" while its ~3 h gate (D55) faced an
+online idle runner and a self-hosted lane that had never yet
+executed. The hosted-verdicts sentence and the untrusted-refs
+bullet stand unchanged; repos whose dispatch lanes mirror `check`
+partially owe amendments — chess-the-rts carries the first on its
+close-out branch.
+
+
