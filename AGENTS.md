@@ -79,20 +79,25 @@ gate fails on violation.
   "it works on my machine" is not a verdict.
 - CI runs the same gate on GitHub for every push and PR. A red CI on `main`
   blocks all other work until fixed.
-- **Verdicts run hosted; the lab serves the dev loop** (ruled
-  2026-12-28, superseding the 2026-12-25 home-lab rule). Every check
-  that gates work — the PR gate, the push-to-main verification, tag
-  releases — runs on GitHub-hosted runners: a verdict never waits on
-  owned infrastructure, and the public fleet's hosted minutes are
-  free. The home lab's CI job is the on-demand gate run: the full
-  check verb, builds, and headless batteries that would otherwise
-  grind the laptop for an hour per slice dispatch to the lab when a
-  runner is available (`gh workflow run ci.yml --ref <branch>`);
-  when no runner picks the job up, cancel the dispatch and take the
-  fallback — push the branch and let the hosted PR gate answer, or
-  run locally when a red needs a fast loop. The laptop stays the
-  editing surface; lightweight passes — a single linter, one test
-  file — stay local: they are editing, not CI.
+- **Verdicts run hosted; the lab carries the full check** (ruled
+  2026-12-28, superseding the 2026-12-25 home-lab rule; sharpened
+  2026-12-30 — the lane is the full verb, never a partial mirror).
+  Every check that gates work — the PR gate, the push-to-main
+  verification, tag releases — runs on GitHub-hosted runners: a
+  verdict never waits on owned infrastructure, and the public
+  fleet's hosted minutes are free. The home lab's CI job is the
+  on-demand gate run, and it runs the FULL CHECK VERB: a repo's
+  dispatch lane executes `check`'s every leg — the build, the
+  headless batteries, the smokes — never a partial mirror (a
+  workflow that keeps a leg "local via check.sh" owes an amendment).
+  The long gate dispatches to the lab whenever a runner is available
+  (`gh workflow run ci.yml --ref <branch>`, or `tools/lab-check.sh`).
+  Local compute serves exactly two lanes: the short in-development
+  checks — a single linter, one test file — (they are editing, not
+  CI) and the fallback when the lab is offline; the full gate never
+  grinds the laptop while a runner waits. When no runner picks the
+  job up, cancel the dispatch and take the fallback — run locally,
+  or push and let the hosted PR gate answer.
 - **Untrusted refs never touch the lab** (ruled 2026-12-25, standards
   #113; the lane narrowed 2026-12-28): the lab serves workflow_dispatch
   and the colocated deploy runners (space-vector's c16 — the copy IS
