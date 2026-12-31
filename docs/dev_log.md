@@ -698,3 +698,29 @@ the conforming shapes (the expression, hosted literals) and the drift
 shapes (bare self-hosted, the pull_request mapping, push-conditional
 self-hosted), and the filing e2e now covers four waves.
 
+## 2026-12-30 — the wait split and the patch lane (#140)
+
+Two §7 laws moved in one pass, both from the same day's evidence.
+The wait-once protocol splits at five minutes: waits judged under
+the remembered runtime stay terminal (one in-call wait-for.sh);
+waits over it take tools/nudge.sh — one call that returns at once
+and leaves an unbounded detached watcher that pings the owner
+through ntfy when the sentinel lands, however long that takes (the
+chess-the-rts multi-hour e2e epic is the founding case). The
+2026-12-28 spent-budget rule made the human the timer; the watcher
+makes the ping the timer, and the check's observed runtime now
+lives in docs/instructions.md next to the check verb so budgets
+come from memory, not guesses. The self-contained lane went
+patch-first: clone, all work in the clone, local commits, nothing
+asked mid-turn, the patch delivered to
+.zai/<repo>-<issue>-<slug>.patch (.zai/ entered the universal root
+and the universal gitignore), and branch, push, and PR deferred to
+the explicit go — the stavka z.ai run was the founding shape. The
+editor extension cannot self-wake (scheduling is CLI/SDK/Kanban-
+only; hooks SDK-only), so the ntfy ping is the wake mechanism; the
+topic rides shared/.env and is never echoed.
+tests/test_nudge.py drives the contract against a local ntfy
+stand-in: the decline, the landed no-op, the one-ping landing, the
+unbounded wait, the detached registration, the dedupe.
+
+
