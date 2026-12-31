@@ -206,12 +206,22 @@ outside contributor sees, and it is written for them:
 
 - Small, scoped diffs; one concern per change.
 - **How work reaches git depends on where the agent runs:**
-  - **Self-contained environments** (z.ai and the like): the agent
-    **creates a new feature branch for every change and does all of its
-    work locally — it pushes that branch only when told**. A push can
-    stall on verification while the human believes the agent is working
-    in the background; the branch waits for the go instead. Never
-    commits straight to `main` or a version branch.
+  - **Self-contained environments** (z.ai and the like): the
+    working turn is approval-free and ends in a patch (ruled
+    2026-12-30). The agent clones the repo, does ALL of its work in
+    the clone — edits, local commits, every check the sandbox can
+    run — and asks nothing mid-turn: a blocking question is pinned
+    with a recommendation (the decision-batching protocol below)
+    and the turn still delivers. The deliverable is **the patch** —
+    the complete diff of the finished work, written to
+    `.zai/<repo>-<issue>-<slug>.patch` in the workspace — and a
+    report naming what it covers and what it pins; the human picks
+    up from there at leisure. **Branch, push, and PR are one
+    deferred leg**: they run only on the explicit go to push, in a
+    later turn — the babysat leg. The clone's history is
+    disposable; the remote is not — nothing reaches it before the
+    go, and `main` and version branches are never pushed to
+    directly (§9).
   - **Coding IDEs** (the Cline plugin and the like): **ask before
     committing and pushing**; nothing is committed and nothing is pushed
     without an explicit human go.
@@ -237,25 +247,39 @@ outside contributor sees, and it is written for them:
   different argument, a fix, or a question to the human; a near-copy
   of the last call is never next.
 - **Long-running jobs follow the wait-once protocol** (ruled
-  2026-12-28; it supersedes the background-wait protocol — the why
+  2026-12-28; the split and the nudge ruled 2026-12-30 — the why
   lives in `docs/decisions.md`). A wait is a tool call, not a
-  conversation: the whole sequence for a long job is kick, one wait,
-  read, report.
+  conversation, and the human is never the timer: kick, one wait or
+  one nudge, read, report.
   - **Kick it chained** — the job carries its own follow-ups (the
     verdict line, the next test, the artifact move), so what it
     leaves behind is a finished artifact, not a progress feed.
-  - **Wait once, inside the call** — one blocking command absorbs
-    the entire wait: `standards/tools/wait-for.sh <file> <sentinel>
-    [budget-seconds]` loops internally and returns the moment the
-    sentinel lands. The budget stays under the command timeout; a
-    job that outlives one call gets a bigger chained job, never a
-    second wait.
-  - **A spent budget ends the turn** — a wait that returns without
-    its sentinel closes the turn with a report (the job, the
-    elapsed time, what it awaits), after at most one liveness check.
-    The next look at that job is a new turn. One wait per job per
-    turn — a count the agent can keep, not a similarity it must
-    judge.
+  - **The split is five minutes, judged on the remembered
+    duration** — `docs/instructions.md` carries the check's
+    observed runtime next to the check verb (the memory duty keeps
+    it honest; a run that disagrees by half or double corrects the
+    line).
+  - **Under five minutes — the terminal wait**: one blocking
+    `standards/tools/wait-for.sh <file> <sentinel> [budget-seconds]`
+    absorbs the whole wait inside the call, returning the moment
+    the sentinel lands; the budget stays under the command
+    timeout. A budget spent here hands the job to the nudge —
+    never a second wait.
+  - **Over five minutes — the nudge**: one
+    `standards/tools/nudge.sh <file> <sentinel>` returns at once
+    and leaves a detached watcher that pings the human through
+    ntfy the moment the sentinel lands, however long that takes —
+    the watch is unbounded, built for the multi-hour epic. The
+    agent then closes the turn with its report (the job, what it
+    awaits, and that the nudge reopens it) or works on something
+    else — never a second wait on the nudged job this turn. The
+    ping reopens the turn, never a person polling. Where no ntfy
+    config exists — the shared/ secret law means an unsupervised
+    sandbox carries none — the report alone closes the turn.
+  - **One wait per job per turn** — a count the agent can keep,
+    not a similarity it must judge; at most one liveness check
+    precedes a closing report, and the next look at a job is a
+    new turn.
 - **Batched work follows the decision-batching protocol** (adopted
   2026-12-25; founding incident: the 2026-12-25 fleet cleanup — eleven
   pins crossed one review pass instead of eleven mid-batch stalls).

@@ -57,6 +57,11 @@ repo's own tree — the law must pass its own court first.
   [budget-seconds]` checks the repo's runners, dispatches `ci.yml` on
   the named branch, waits once on the conclusion, and takes the §3
   fallback when the lab never picks the run up (#133).
+- The long-lane wait is a verb: `tools/nudge.sh <file> <sentinel>`
+  returns at once and leaves an unbounded detached watcher that pings
+  the owner through ntfy when the sentinel lands — the topic rides
+  `shared/.env`; the five-minute split and the lanes live in
+  AGENTS.md §7 (#140).
 - The reusable workflows in `.github/workflows/` are called by every repo:
   a change here is fleet-wide. Record it in `docs/dev_log.md`.
 
